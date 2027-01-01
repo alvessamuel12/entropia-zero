@@ -2,6 +2,8 @@
 
 Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos.
 
+**Jogue:** [Entropia Zero no GitHub Pages](https://alvessamuel12.github.io/entropia-zero/)
+
 Tudo fica em um único arquivo, `index.html`, sem bibliotecas nem etapa de build. Só as fontes vêm do Google Fonts.
 
 ## Como jogar

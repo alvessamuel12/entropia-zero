@@ -14,13 +14,17 @@ Jogo em um único arquivo: `index.html`, com CSS e JavaScript embutidos. Textos 
 
 - `ROOMS`, `DOORS`, `DECOR`: mapa e colisão
 - `LOGS`, `CARDS`: história e explicações científicas
+- `MEM`, `lose()`: lembranças que as inversões apagam (`S.lost`)
+- `ENDS`, `finale()`: os três finais
+- `GR`, `stepGhosts()`, `drawGhosts()`: tripulação invertida, pegadas e sons
+- `CEIL`, `LAMPS`, `drawMap()`, `spr()`: luz, cenário e volume das peças
 - `O`: objetos, com custo de energia (`e`), entropia (`s`), textos e efeito do conserto (`done`)
 - `S`: estado salvo. `S.step` vai de 0 a 9 e define a missão
 - `goal()`: objetivo atual e alvo da seta
 - `m1`, `m2`, `rebreak`, `vent`, `fail`: regras das missões e da entropia
 - `update(dt)` e `draw()`: laço do jogo
-- `openLog`, `openOrb`: painéis do registro e da órbita
+- `openLog`, `openSol`, `openOrb`: painéis do registro, do espectro e da órbita
 
 ## Antes de concluir uma mudança
 
-Jogue do início ao fim em 390x664 e 750x342, sem erros no console. Teste também consertar o reator antes do incêndio: ele deve quebrar de novo.
+Jogue do início ao fim em 390x664 e 750x342, sem erros no console. Teste também consertar o reator antes do incêndio: ele deve quebrar de novo. Abra os três finais: reator, Esclusa e, com todos os registros, a foto e a planta, a cápsula do Dormitório.

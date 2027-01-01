@@ -1,6 +1,6 @@
 # Entropia Zero
 
-Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos.
+Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos. Cada inversão importante apaga uma lembrança sua. São sete missões e três finais, um deles secreto.
 
 **Jogue:** [Entropia Zero no GitHub Pages](https://alvessamuel12.github.io/entropia-zero/)
 
@@ -26,4 +26,4 @@ Abra `index.html` no navegador. Para publicar pelo GitHub Pages: **Settings → 
 
 ## Ciência e ficção
 
-Entropia, conservação de energia, pressão, radiação e órbitas seguem a física real, em linguagem simples. O inversor de entropia e a sonda que volta no tempo são ficção.
+Entropia, conservação de energia, pressão, radiação e órbitas seguem a física real, em linguagem simples. O inversor, a sonda e as pessoas que andam para trás no tempo são ficção.

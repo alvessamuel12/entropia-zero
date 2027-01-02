@@ -1,15 +1,10 @@
 # Entropia Zero
 
-Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos. Cada inversão importante apaga uma lembrança sua. São dez missões e quatro finais.
+Jogo de ficção científica em 3D, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos. Cada inversão importante apaga uma lembrança sua.
 
-Há duas versões, com a mesma história e o mesmo progresso salvo, e nenhuma etapa de build:
+São cinco capítulos salvos e quatro finais. Nenhum relógio corre contra quem para para pensar.
 
-- `index.html`: 2D, sem bibliotecas. Roda em qualquer celular.
-- `3d.html`: 3D com [Three.js](https://threejs.org) r160 (licença MIT), carregado pelo jsDelivr. Precisa de internet para abrir.
-
-O som mistura gravações reais (`sons.js`, todas CC0, com origem em `CREDITOS-SOM.md`) e síntese no navegador. As fontes vêm do Google Fonts.
-
-**Jogue:** [Versão 2D](https://alvessamuel12.github.io/entropia-zero/) · [Versão 3D](https://alvessamuel12.github.io/entropia-zero/3d.html)
+**Jogue:** https://alvessamuel12.github.io/entropia-zero/
 
 ## Como jogar
 
@@ -18,19 +13,22 @@ O som mistura gravações reais (`sons.js`, todas CC0, com origem em `CREDITOS-S
 | Andar | Joystick à esquerda | WASD, setas ou clique |
 | Interagir | Botão claro | E |
 | Inverter entropia | Segurar o botão verde | Segurar Q |
-| Girar a câmera (3D) | Arrastar fora do joystick | Arrastar com o mouse, ou Z e X |
-| Aproximar (3D) | Pinça com dois dedos | Roda do mouse |
+| Girar a câmera | Arrastar fora do joystick | Arrastar com o mouse, ou Z e X |
+| Aproximar | Pinça com dois dedos | Roda do mouse |
 
 - Cada inversão gasta energia e aumenta a entropia da nave. Em 100, outro sistema quebra.
-- O radiador, na Engenharia, baixa a entropia. O dínamo recarrega a energia.
-- Examine antes de inverter: a ordem dos consertos importa.
+- O jogo avisa, antes de você confirmar, quando um conserto vai ter consequência.
+- O ar só gasta quando você se move numa sala ruim. Encha a reserva e planeje o caminho.
+- As ondas da Maré contam consertos, não segundos.
 
-O progresso fica salvo no navegador.
+## O que se aprende jogando
 
-## Rodar
+Segunda lei, conservação de energia e de fluxo, pressão e vazão, pressão parcial e CO₂, série e paralelo, redundância contra radiação, órbitas, espectro e Doppler, triangulação, refrigeração, cifras e seta do tempo. O inversor de entropia, a sonda e as pessoas que andam para trás no tempo são ficção.
 
-Abra `index.html` no navegador. Para publicar pelo GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root)**.
+## Arquivos
 
-## Ciência e ficção
+- `index.html`: o jogo, com CSS e JavaScript embutidos
+- `sons.js`: gravações CC0 (origem em `CREDITOS-SOM.md`). Sem ele, o jogo usa sons sintetizados
+- `3d.html`: redireciona o endereço antigo
 
-Entropia, conservação de energia, pressão, radiação e órbitas seguem a física real, em linguagem simples. O inversor, a sonda e as pessoas que andam para trás no tempo são ficção.
+Usa [Three.js](https://threejs.org) r160 (MIT) pelo jsDelivr e fontes do Google. Precisa de internet para abrir. Não há etapa de build.

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a1214">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&family=Saira:wght@200;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&family=Saira:wght@200;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a1214;--ink:#e9efec;--dim:#a3b3b1;--mint:#9ff3dc;--hot:#ff6a4d;--panel:#142125;--line:#33474c;
 --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
@@ -126,8 +126,18 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-o
   <div><h2>Qual destas é o Sol?</h2><p id="ss" class="s"></p><div id="stars"></div>
   <div class="sl"><button id="zm" aria-label="Menos desvio">−</button><input id="zv" type="range" min="0" max="1000" aria-label="Corrigir desvio para o vermelho"><button id="zp" aria-label="Mais desvio">+</button></div>
   <button class="big p" id="zg">É esta</button><button class="big" id="zx">Sair do telescópio</button></div></div></div></div>
+<style>
+#tg{min-height:5.2em;margin:10px 0 12px;padding:16px 18px;border-radius:14px;border:2px solid #8fb7bd;background:linear-gradient(135deg,#1b3a40,#10262b 60%,#1a3439);color:#d9fff4;font:600 27px/1.25 Caveat,"Bradley Hand",cursive;text-shadow:0 0 12px #7ff0d680}
+#tg.treme{animation:tr .12s 4;color:#ffb199}@keyframes tr{50%{transform:translateX(5px)}}
+#tq .big{text-align:left;font-weight:500;min-height:50px;margin-top:8px}#tm{min-height:1.5em;margin:0}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#hc{width:100%;max-height:52dvh;object-fit:contain;border-radius:14px;touch-action:none}#hl p{margin:0 0 5px;font-size:15px;color:#ffb5a2}#hl .on{color:#9ff3dc}#holom .duo{gap:10px}
+@media (orientation:landscape) and (max-height:520px){#talkm .sheet,#holom .sheet{max-width:740px}#talkm .td{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}#hc{max-height:calc(100dvh - 70px)}#tq .big{min-height:48px;margin-top:6px}}
+</style>
+<div class="modal" id="talkm" hidden><div class="sheet scroll"><div class="th"><h2 id="tw"></h2><span class="s" id="tn_"></span></div><div class="td"><div><p id="tg"></p><p class="s" id="tm" role="status"></p></div><div><div id="tq"></div><button class="big" id="tx" style="background:none">Afastar-se do vidro</button></div></div></div></div>
+<div class="modal" id="holom" hidden><div class="sheet scroll"><div class="duo"><canvas id="hc" width="440" height="560" aria-label="Planta da nave"></canvas><div><h2>De onde veio o clarão?</h2><p class="s">O som anda 5 metros no metal a cada milésimo de segundo. Arraste o ponto até os três tempos baterem.</p><div id="hl"></div><button class="big p" id="hg">Veio daqui</button><button class="big" id="hx">Sair da mesa</button></div></div></div></div>
 <div class="modal" id="menu" hidden><div class="sheet scroll"><h2>Diário</h2><button class="big p" id="mr">Voltar ao jogo</button>
-  <button class="big" id="ms"></button><div id="diary"></div><button class="big" id="mt">Salvar e ir ao título</button></div></div>
+  <button class="big" id="ms"></button><button class="big" id="mu"></button><div id="diary"></div><button class="big" id="mt">Salvar e ir ao título</button></div></div>
 
 <style>
 #title{position:absolute;inset:0;padding:calc(var(--t) + 9vh) calc(var(--r) + 26px) calc(var(--b) + 26px) calc(var(--l) + 26px);display:flex;flex-direction:column;justify-content:space-between}
@@ -142,6 +152,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-o
 <section id="title"><div><h1>Entropia Zero</h1><small>Versão 3D</small><p>Uma nave em silêncio. Alguém acorda. Falta lembrar quem.</p><p id="te"></p></div>
 <div id="tb"><button class="big p" id="tc" hidden>Continuar</button><button class="big p" id="tn">Novo jogo</button><button class="big" id="th">Como jogar</button><a href="index.html">Jogar a versão 2D</a></div></section>
 
+<script src="sons.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous"></script>
 <script>
 function falta3d(t){const d=document.createElement('p');d.style.cssText='position:absolute;inset:auto 20px 20px;padding:16px;border-radius:14px;background:#5c2116;z-index:9;margin:0';d.textContent=t;document.body.append(d)}
@@ -153,7 +164,7 @@ const KEY='entropia-zero-v1';
 
 /* ---------- Mapa ---------- */
 const ROOMS={ponte:[320,40,360,240,'Ponte'],dorm:[80,360,320,240,'Dormitório'],lab:[600,360,320,240,'Laboratório'],eng:[80,680,320,280,'Engenharia'],
-carga:[600,680,320,280,'Carga'],corr:[440,320,120,680,''],esc:[280,1040,440,280,'Esclusa'],cry:[80,80,200,200,'Criogenia'],obs:[720,80,200,200,'Observatório']};
+carga:[600,680,320,280,'Carga'],corr:[440,320,120,680,''],esc:[280,1040,440,280,'Esclusa'],cry:[80,80,200,200,'Criogenia'],obs:[720,80,200,200,'Observatório'],cam:[40,1040,200,280,'Câmara'],hid:[760,1040,200,280,'Hidroponia']};
 const DOORS={
  dorm:{r:[400,456,40,88],open:()=>S.ok.motor,why:'O motor da porta está em pedaços.'},
  eng:{r:[400,786,40,88],open:()=>true},
@@ -162,6 +173,8 @@ const DOORS={
  ponte:{r:[456,280,88,40],open:()=>S.step>=6,why:'“Ponte bloqueada. Só a tripulação identificada entra.”'},
  cry:{r:[280,136,40,88],open:()=>S.step>=7,why:'Criogenia. O gelo prendeu a porta, e a nave não quer abrir agora.'},
  obs:{r:[680,136,40,88],open:()=>S.step>=6,why:'O observatório está trancado.'},
+ cam:{r:[240,1056,40,88],open:()=>S.step>7||S.step===7&&!!S.fl.see,why:'Câmara de inversão. Selada por dentro.'},
+ hid:{r:[720,1056,40,88],open:()=>!!S.fl.dupla,why:'Duas chaves, longe uma da outra, giradas ao mesmo tempo.'},
  esc:{r:[456,1000,88,40],open:()=>S.step>=5,why:'A esclusa está selada. Algo bate lá dentro, em ritmo.'}};
 for(const k in DOORS)DOORS[k].a=0;
 const DECOR=[[90,362,56,76],[164,362,56,76],[238,362,56,76],[852,684,60,54],[608,896,56,54],[470,196,60,44]];
@@ -174,17 +187,19 @@ const LOGS={
  tome:['Tomé, médico','Quatro a bordo, quatro xícaras. Alguém sempre esquece a sua pela nave. Desta vez não fui eu.'],
  davi:['Davi, piloto','O inversor refaz metal, água e fogo. Testei um segundo em mim. Meu joelho parou de doer. Não lembro mais como o machuquei.'],
  iara:['Iara, comandante','Umbra não tem estrela. Fria, escura, quieta. O lugar certo para guardar uma coisa para sempre.'],
- pao:['Tomé, médico','O clarão atravessou todos nós. Dois dias, talvez três. Noa não dorme, só faz contas.'],
+ pao:['Tomé, médico','O clarão atravessou todos nós, e o lado do corpo que queimou foi o de trás. Como se a luz estivesse indo embora. Dois dias, talvez três. Noa não dorme, só faz contas.'],
  orb:['Iara, comandante','Lá no alto quase não há ar para frear nada. O que ficar naquela órbita dura mais do que existe gente.'],
  obs:['Davi, piloto','A luz do Sol que chega aqui saiu de lá faz quatro dias. Toda noite eu olho para casa e vejo o passado.'],
- cri:['Iara, comandante','Noa vai nos inverter. O corpo desfaz a doença, passo a passo. Mas quem anda para trás não enxerga quem anda para frente.'],
+ cri:['Iara, comandante','Noa vai nos inverter. Entro primeiro, depois Tomé, depois Davi. O corpo desfaz a doença, passo a passo. Mas quem anda para trás não enxerga quem anda para frente.'],
+ mare:['Iara, comandante','Em Recife, um copo quebrado se refez sozinho. Depois uma ponte. Depois um cemitério. Aí as pessoas pararam de achar bonito. Chamaram de Maré.'],
+ noa1:['Noa','Se eu estiver lendo isto, deu certo e eu esqueci. Não acredite na Véspera quando ela disser que não sabe o seu nome.'],
  dec:['Iara, último registro','A radiação acabou com o nosso tempo, não com a nave. Três entram primeiro. Noa ficou por último, para terminar a entrega.'],
  sonda:['Sonda, sua voz','Você é Noa. A radiação ia matar você, então você inverteu o próprio corpo. Ele sarou, e a memória andou para trás junto. Cada inversão leva mais um pedaço.']};
 /* lembranças: cada inversão importante apaga uma */
-const MEM={motor:'Uma rua em descida, com uma padaria na esquina.',fogo:'Alguém assobiando enquanto lava a louça.',reator:'O primeiro rádio que consertei. Eu tinha nove anos.',furo:'Nadar de olhos abertos.',filtro:'O cheiro de terra depois da chuva.',agua:'Uma piada que só eu achei ruim.',planta:'Uma voz calma me ensinando a podar.',sonda:'A última noite antes do lançamento.',tele:'O caminho da escola até em casa.',he:'A voz de quem me esperava.',x1:'Manga verde com sal.',x2:'A cor da porta de casa: amarelo.'};
+const MEM={motor:'Uma rua em descida, com uma padaria na esquina.',fogo:'Alguém assobiando enquanto lava a louça.',reator:'O primeiro rádio que consertei. Eu tinha nove anos.',furo:'Nadar de olhos abertos.',filtro:'O cheiro de terra depois da chuva.',agua:'Uma piada que só eu achei ruim.',planta:'Uma voz calma me ensinando a podar.',sonda:'A última noite antes do lançamento.',tele:'O caminho da escola até em casa.',he:'A voz de quem me esperava.',bomba:'O peso de um cachorro dormindo no meu pé.',luz:'Um domingo sem nada para fazer.',x1:'Manga verde com sal.',x2:'A cor da porta de casa: amarelo.'};
 const left=()=>Object.keys(MEM).filter(k=>!S.lost.includes(k));
 function lose(id){let k=MEM[id]&&!S.lost.includes(id)?id:null;if(!k&&S.fails&&/fuse|duct|rad|fogo/.test(id))k=['x1','x2'].find(i=>!S.lost.includes(i)&&i!==S.fl.arkm);if(!k||k===S.fl.arkm)return;const n=S.lost.push(k),m=$('mem');m.textContent='“'+MEM[k]+'”';const q=document.createElement('small');q.textContent='Lembrança apagada';m.append(q);m.className='';void m.offsetWidth;m.className='go';later(.5,()=>sfx('lose'));
- if(n===1)say([[V,'Eu lembrava de uma rua. Agora só sei que lembrava.'],[N,'O inversor usa você como molde. O que ele refaz aí fora, ele desfaz em você.'],[N,'Sobraram onze lembranças. Estão no diário.']])}
+ if(n===1)say([[V,'Eu lembrava de uma rua. Agora só sei que lembrava.'],[N,'O inversor usa você como molde. O que ele refaz aí fora, ele desfaz em você.'],[N,'Sobraram '+left().length+' lembranças. Estão no diário.']])}
 const CARDS={
  seg:['Segunda lei da termodinâmica','O reator ficou em ordem, mas a nave ganhou mais desordem do que ele perdeu. Dá para organizar uma parte; a entropia do conjunto nunca diminui sozinha. A sua geladeira funciona assim: esfria dentro e esquenta a cozinha.'],
  cons:['Conservação de energia','O calor não sumiu: saiu da nave como luz infravermelha. Energia não se cria nem se destrói, só muda de forma ou de lugar. No vácuo, irradiar é o jeito de uma nave se resfriar.'],
@@ -195,7 +210,11 @@ const CARDS={
  orb:['Órbitas e gravidade','Orbitar é cair sem parar e errar o chão, porque se anda rápido de lado. A gravidade continua forte lá em cima. Para subir, acelera-se duas vezes: uma para esticar a órbita, outra para arredondá-la.'],
  luz:['Espectro e efeito Doppler','Cada elemento absorve cores próprias, e as linhas escuras na luz são a assinatura da estrela. Quando a distância aumenta, a luz chega esticada e as linhas andam para o vermelho. O painel ampliou esse desvio, que na vida real é bem menor.'],
  frio:['Como se faz frio','Frio não entra: é o calor que sai. Ele só vai sozinho do quente para o frio. Para forçar o contrário gasta-se trabalho, e o lado quente recebe mais calor do que o lado frio perdeu. O vácuo na capa ajuda: sem ar, quase nada leva calor até a arca.'],
- zero:['Entropia zero','Perto do zero absoluto, a entropia de um cristal perfeito chega quase a zero. Quase: ninguém alcança o zero em um número finito de passos. A arca só chega perto, e isso basta para durar.']};
+ vida:['Vida e ordem','A planta não escapa da segunda lei. Ela recebe luz concentrada, monta folhas e devolve calor espalhado. Viver é manter a ordem do lado de dentro e pagar com desordem do lado de fora.'],
+ tri:['Triangulação','O tempo que uma onda leva até um sensor diz a distância. Uma distância desenha um círculo, e três círculos só se cruzam em um ponto. É assim que se acha o lugar de um terremoto.'],
+ desf:['A ordem de desfazer','Para desfazer uma sequência, comece pelo último passo: os sapatos saem antes das meias. Vale para nós, para programas de computador e para a matemática.'],
+ ralo:['Para onde vai a desordem','Ela não some: para arrumar um canto, é preciso despejar mais desordem em outro. Quanto mais frio o corpo, mais entropia ele recebe com o mesmo calor. Por isso o cristal mais frio já feito serve de ralo.'],
+ zero:['Entropia zero','Perto do zero absoluto, a entropia de um cristal perfeito chega quase a zero. Quase: ninguém alcança o zero em um número finito de passos. A arca só chega perto, e isso basta para ela caber tanta desordem.']};
 const ICON={inv:'<path d="M12 4a8 8 0 1 0 8 8M4 4l8 0 -3-3M12 4l-3 3M12 8v4l3 2"/>',foto:'<path d="M3 5h18v14H3zM8 11a2 2 0 1 0 0-.1M3 17l6-4 4 3 4-5 4 4"/>',flor:'<path d="M12 21v-9M12 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6M12 18c3 0 5-2 5-4-3 0-5 1-5 4"/>',sonda:'<path d="M12 7a5 5 0 1 0 .1 0M12 2v5M12 17v5M2 12h5M17 12h5"/>'};
 const ITEM={inv:'Inversor de entropia',foto:'Foto da tripulação',flor:'Flor do laboratório',sonda:'Sonda que voltou'};
 const N='Véspera',V='Você';
@@ -205,7 +224,7 @@ const fresh=()=>({v:1,e:80,s:25,step:0,ok:{fuse:true,duct:true},it:[],lost:[],lo
 let S=fresh(),mode='title',T=0,shake=0,flash=0,holding=false,snd=true,last=0;
 try{snd=localStorage.getItem(KEY+'-som')!=='0'}catch{}
 function save(){if(mode==='title')return;S.p=[P.x,P.y];try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||d.v!==1)return null;/* progresso da primeira versão */if(!d.lost){d.lost=Object.keys(MEM).filter(k=>d.ok[k]);if(d.step>=8){d.step=8;d.fl.sol=d.fl.frio=d.fl.see=1;d.fl.end=0;if(!d.it.includes('sonda'))d.it.push('sonda')}}return Object.assign(fresh(),d)}catch{return null}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d||d.v!==1)return null;/* progresso da primeira versão */if(!d.lost){d.lost=Object.keys(MEM).filter(k=>d.ok[k]);if(d.step>=8){d.step=8;d.fl.sol=d.fl.frio=d.fl.see=1;d.fl.end=0;if(!d.it.includes('sonda'))d.it.push('sonda')}}if(d.step>=8&&!d.fl.t3){d.step=7;d.fl.end=0;d.fl.ark=d.fl.arkm=0;d.fl.see=d.fl.frio=1}return Object.assign(fresh(),d)}catch{return null}}
 const P={x:118,y:470,a:1.57,w:0,vx:0,vy:0,path:null};
 const has=i=>S.it.includes(i);
 function give(i){if(!has(i)){S.it.push(i);hud();sfx('get')}}
@@ -220,7 +239,7 @@ const O=[
  {id:'foto',x:112,y:572,w:44,h:32,n:'Porta-retrato',br:1,e:4,s:5,back:'−3 dias',spread:30,base:[[-26,-16,52,32,D,5]],pc:[[-16,-11,11,11,W],[-5,-11,10,11,'#d9c9b4'],[5,-11,11,11,W],[-16,0,11,10,'#c5d3cf'],[-5,0,10,10,W],[5,0,11,10,'#d9c9b4']],
   look:'Um porta-retrato em cacos, virado para baixo. Alguém não queria olhar.',done(){say([[V,'Estava virada para baixo. Quatro pessoas diante de um hangar. Atrás, os nomes: Iara, Tomé, Davi, Noa.'],[V,'Não há um espelho nesta nave. Qual deles sou eu?']]);give('foto')},okt:'Só a moldura. A foto está comigo.'},
  {id:'motor',x:420,y:500,w:40,h:88,n:'Motor da porta',br:1,door:1,e:8,s:10,back:'−6 dias',spread:34,pc:[[-16,-28,32,14,M,3],[-16,-13,14,26,W,3],[2,-13,14,26,D,3],[-16,14,32,14,M,3],[-5,-6,10,12,R,5]],
-  look:'O motor da porta estourou. As peças ainda estão aqui.',done(){if(S.step<2)S.step=2;say([[N,'A porta perdeu 6 de entropia. Eu ganhei 10. A conta nunca fecha em zero.'],[N,'O reator está parado. Engenharia, no fim do corredor à esquerda.']])}},
+  look:'O motor da porta estourou. As peças ainda estão aqui.',done(){if(S.step<2)S.step=2;say([[N,'A porta perdeu 6 de entropia. Eu ganhei 10. A conta nunca fecha em zero.'],[N,'O reator está parado. Engenharia, no fim do corredor à esquerda.'],[V,'Véspera. Onde está todo mundo?'],[N,'Não sei dizer.']])}},
  {id:'rad',x:240,y:697,w:96,h:30,n:'Radiador',br:1,e:10,s:10,back:'−6 dias',spread:36,verb:'Soltar calor',base:[[-50,-16,100,32,K,5]],pc:[0,1,2,3,4,5].map(i=>[-46+i*16,-11,12,22,i%2?M:W,3]),
   look:'O radiador joga o calor da nave no espaço. Está partido. Bom candidato a primeiro conserto.',done(){toast('Radiador pronto. Use-o para baixar a entropia.',0,1)},use:vent},
  {id:'fogo',x:288,y:788,w:44,h:44,n:'Incêndio',br:1,gone:1,e:14,s:25,back:'−2 horas',fire:1,
@@ -250,7 +269,7 @@ const O=[
  {id:'planta',x:628,y:572,w:36,h:36,n:'Planta seca',nk:'Planta',br:1,e:5,s:6,back:'−6 dias',plant:1,pc:[],spread:0,
   look:'Uma planta seca. Alguém cuidava dela.',done(){give('flor');say([[V,'Flor de novo. Ela não sabe que morreu.'],[V,'Deve ter esquecido alguma coisa também.']])},okt:'Uma flor a menos, um broto a mais.'},
  {id:'arca',x:800,y:890,w:136,h:80,n:'Contêiner lacrado',ark:1,verb:'Examinar',pc:[[-66,-38,132,76,K,10],[-58,-30,116,60,W,8],[-44,-16,88,32,'#cfe4e6',16]],
-  use(){if(S.step===7)return S.fl.frio?arkChoice():say([[V,'O gelo da tampa está pingando.'],[N,'Ela esquenta. O sistema de frio fica na Criogenia, à esquerda da Ponte.']]);if(S.step>7)return toast('O lugar da arca está vazio.');say(S.step===6?[[V,'Sementes, línguas, músicas. Tudo isso cabe aqui, e eu não me lembro de nenhuma.']]:[[V,'Um contêiner coberto de gelo. Um milésimo de grau acima do zero absoluto.'],[V,'Na tampa: “Entropia Zero”.']])}},
+  use(){if(conta.on)return dump();if(S.step===7)return S.fl.frio?(S.fl.t3?arkChoice():say([[V,'Gelada. Ainda não sei para quê.']])):say([[V,'O gelo da tampa está pingando.'],[N,'Ela esquenta. O sistema de frio fica na Criogenia, à esquerda da Ponte.']]);if(S.step>7)return say([[V,'Um ralo. Frio o bastante para receber três pessoas de desordem.']]);say(S.step===6?[[V,'“Entropia Zero”. Custe o que custar. E eu não me lembro do que custou.']]:[[V,'Um contêiner coberto de gelo. Um milésimo de grau acima do zero absoluto.'],[V,'Na tampa: “Entropia Zero”.']])}},
  {id:'tele',x:850,y:170,w:84,h:72,n:'Telescópio',br:1,e:14,s:20,back:'−9 dias',spread:36,verb:'Observar',base:[[-34,-26,68,60,K,20]],pc:[[-30,-16,40,32,W,8,16],[8,-13,30,26,M,6,16],[34,-15,8,30,K,3,16],[-40,-10,12,20,D,4,12],[-12,14,18,14,R,4,10]],
   look:'O telescópio desmontou no tranco. Sem ele, a nave não sabe para onde aponta.',done(){toast('Espelho inteiro, sem um risco.')},
   use(){if(S.fl.sol)return say([[V,'O Sol, pequeno como os outros. Essa luz saiu de lá faz quatro dias.']]);if(!S.ok.fuse)return toast('Sem energia. Veja o disjuntor no corredor.');openSol()}},
@@ -262,28 +281,47 @@ const O=[
  {id:'crio',x:186,y:248,w:92,h:42,n:'Criorrefrigerador',verb:'Ligar',pc:[[-44,-19,88,38,D,8,14],[-38,-13,26,26,K,13,15],[-6,-13,26,26,K,13,15],[26,-12,12,24,C,3,15]],
   use(){if(S.fl.frio)return toast('Zumbido constante. A arca está fria.');if(!S.ok.capa)return say([[V,'Não adianta gelar com a capa de vácuo rachada.']]);if(!S.ok.he)return say([[V,'Falta o hélio. O tanque está vazio.']]);
    if(S.e<20)return toast('Precisa de 20 de energia.',1);if(S.s+38>=100)return say([[N,'Para tirar calor da arca, eu recebo 38 de entropia. Não cabe.'],[N,'Solte calor no radiador antes.']]);
-   S.e-=20;S.s+=38;S.tot+=38;S.fl.frio=1;sfx('power');card('frio');S.fl.see=1;gInit();say([[N,'A arca perdeu calor. Eu ganhei mais do que ela perdeu. Ela está pronta.'],[N,'Noa. Há três fontes de frio nesta nave. Elas têm forma de gente.'],[V,'Os passos. A risada.'],[N,'Eles não morreram nem fugiram. Você os inverteu para salvá-los. Andam para trás no tempo, aqui dentro, desde o clarão.'],[V,'E não me veem.'],[N,'Para eles, quem anda ao contrário é você. Agora que sei o que procurar, consigo mostrá-los.']]);hud();save()}},
+   S.e-=20;S.s+=38;S.tot+=38;S.fl.frio=1;sfx('power');card('frio');S.fl.see=1;gInit();say([[N,'A arca perdeu calor. Eu ganhei mais do que ela perdeu. Ela está pronta.'],[N,'Noa. Há três fontes de frio nesta nave. Elas têm forma de gente.'],[V,'Os passos. A risada.'],[N,'Eles não morreram nem fugiram. Você os inverteu para salvá-los. Andam para trás no tempo, aqui dentro, desde o clarão.'],[V,'E não me veem.'],[N,'Para eles, quem anda ao contrário é você. Agora que sei o que procurar, consigo mostrá-los.'],[N,'E há alguém na Ponte, escrevendo no vidro. As letras estão sumindo.']]);hud();save()}},
  {id:'nav',x:500,y:108,w:160,h:46,n:'Navegação',verb:'Pilotar',pc:[[-78,-22,156,44,D,10],[-68,-15,44,28,K,4],[-20,-15,40,28,K,4],[24,-15,44,28,K,4],[-62,-9,30,3,C],[-62,-2,20,3,C],[-9,-8,18,14,C,7],[30,-4,32,3,R]],
   use(){if(S.step>6)return say([[N,'Órbita alta e estável.']]);if(!S.fl.sol)return say([[N,'Não sei para onde estamos virados. Preciso achar o Sol.'],[N,'Use o telescópio do observatório, à direita.']]);if(!S.ok.fuse)return toast('Sem energia no painel. Veja o disjuntor no corredor.');
    say(S.fl.nav?[]:[[N,'Estamos em órbita baixa. O pouco ar que existe aqui nos freia. Caímos em nove horas.'],[N,'O motor tem combustível para duas acelerações.']],openOrb);S.fl.nav=1}},
- ...[['tome',262,578],['davi',372,700],['iara',862,574],['pao',706,938],['orb',640,246],['obs',746,262],['cri',254,186]].map(([k,x,y])=>({id:'l_'+k,x,y,w:24,h:18,n:'Registro',verb:'Ler',flat:1,tab:k,pc:[[-11,-8,22,16,K,3],[-8,-5,16,10,C,2]],
+ ...[['tome',262,578],['davi',372,700],['iara',862,574],['pao',706,938],['orb',640,246],['obs',746,262],['cri',254,186],['mare',216,1292],['noa1',936,1290]].map(([k,x,y])=>({id:'l_'+k,x,y,w:24,h:18,n:'Registro',verb:'Ler',flat:1,tab:k,pc:[[-11,-8,22,16,K,3],[-8,-5,16,10,C,2]],
   use(){if(!S.logs.includes(k))S.logs.push(k);say([LOGS[k]]);save()}})),
  ...[[306,1180],[694,1180],[644,1066]].map(([x,y],i)=>({id:'b'+i,x,y,w:44,h:44,n:'Berço magnético',verb:'Ligar',cr:i,pc:[[-20,-20,40,40,D,10],[-12,-12,24,24,K,12]],
-  use(){if(S.step===8)return choice('Deixar o tempo seguir?','A sonda leva uma mensagem para quem você for depois. Os três continuam ao contrário.',[['Soltar a sonda',1],['Ainda não',0]],v=>{if(v){rel={i,t:1};S.it=S.it.filter(k=>k!=='sonda');finale('seguir')}});if(S.step!==5)return toast('Berço magnético. Segura o que se encaixar nele.');if(S.fl.caught!=null)return toast('O campo segura a sonda. Agora inverta-a.');probe.on=probe.on===i?-1:i;sfx('tick');toast(probe.on===i?'Campo ligado':'Campo desligado')}})),
+  use(){if(S.step===8)return choice('Deixar o tempo seguir?','Sem clarão, sem Maré. Os três continuam ao contrário, e você fica.',[['Soltar a arca e a sonda',1],['Ainda não',0]],v=>{if(v){rel={i,t:1};S.it=S.it.filter(k=>k!=='sonda');finale('seguir')}});if(S.step!==5)return toast('Berço magnético. Segura o que se encaixar nele.');if(S.fl.caught!=null)return toast('O campo segura a sonda. Agora inverta-a.');probe.on=probe.on===i?-1:i;sfx('tick');toast(probe.on===i?'Campo ligado':'Campo desligado')}})),
  {id:'sonda',x:0,y:0,w:30,h:30,n:'Sonda',br:1,flat:1,e:18,s:22,back:'de volta ao seu',pc:[],spread:0,hide:()=>S.step!==5||S.fl.caught==null,look:'Ela treme contra o campo, desfazendo o próprio caminho.',
   done(){S.step=6;S.logs.push('sonda');give('sonda');card('seta');
-   say([['Sonda','Esta voz é sua. Inverti esta sonda antes de inverter você, para a mensagem não se apagar.'],['Sonda','Você é Noa. A radiação ia matar você. Seu corpo andou para trás até sarar, e a memória foi junto.'],['Sonda','A arca, na Carga, guarda sementes, línguas e músicas de um mundo inteiro. Ela tem de chegar gelada à órbita alta, custe o que custar.'],['Sonda','Do jeito que está, não chega: a nave cai e a arca esquenta.'],['Sonda','Sobre os outros três, não conto aqui. Você largaria tudo.'],[N,'Voz confirmada. Bom dia, Noa. A Ponte está aberta.']])}},
+   say([['Sonda','Esta voz é sua. Inverti esta sonda antes de inverter você, para a mensagem não se apagar.'],['Sonda','Você é Noa. A radiação ia matar você. Seu corpo andou para trás até sarar, e a memória foi junto.'],['Sonda','A arca, na Carga, tem de chegar gelada à órbita alta de Umbra, custe o que custar. Do jeito que está, não chega: a nave cai e a arca esquenta.'],['Sonda','Não vou dizer para que ela serve. Você ia usá-la cedo demais.'],['Sonda','Sobre os outros três, também não conto. Você largaria tudo.'],[N,'Voz confirmada. Bom dia, Noa. A Ponte está aberta.']])}},
  {id:'xicara',x:336,y:576,w:26,h:26,n:'Xícara',pc:[],cup:1,use(){say(S.fl.see?[[V,'Fervendo. É o café de alguém que anda para trás.']]:S.step>=3?[[V,'O café está mais quente do que antes. Ninguém mexeu nele.']]:[[V,'O café ainda está morno.'],[V,'Alguém bebeu disto há poucos minutos.']])}},
- {id:'nucleo',x:190,y:806,w:88,h:88,n:'Inverter a nave inteira',br:1,fin:1,dur:4.5,e:40,s:0,back:'tudo de uma vez',tagx:'  traz todos de volta, apaga você',pc:[],hide:()=>S.step!==8,look:'O reator aguenta uma inversão da nave inteira. Os três voltam. Eu perco tudo o que fui desde que acordei.',done(){finale('todos')}},
+ {id:'nucleo',x:190,y:806,w:88,h:88,n:'Inverter a nave inteira',br:1,fin:1,dur:4.5,e:40,s:0,back:'tudo de uma vez',tagx:'  traz todos, acende o clarão',pc:[],hide:()=>S.step!==8,look:'Uma chave, e os três voltam agora. Eu sei o que essa luz faz. Eu já li.',done(){finale('todos')}},
  {id:'cama',x:118,y:400,w:56,h:76,n:'Inverter só a mim',br:1,fin:1,dur:4,e:20,s:0,back:'o seu',tagx:'  junta-se a eles, ao contrário',pc:[],hide:()=>S.step!==8||!secret(),look:'A minha cápsula. Se eu inverter só a mim, ando para trás com eles.',done(){finale('junto')}}
 ];
+/* objetos do terceiro ato */
+O.push(
+ {id:'portal',x:140,y:1172,w:130,h:44,n:'Câmara de inversão',verb:'Entrar',pc:[[-65,-20,18,40,M,6,16],[47,-20,18,40,M,6,16],[-50,-18,100,10,C,4,20]],use(o){portal()}},
+ {id:'ch1',x:74,y:1286,w:34,h:30,n:'Chave da esquerda',verb:'Segurar',pc:[[-15,-13,30,26,D,5],[-4,-12,8,20,R,3,16]],use(o){hold3('ch1')}},
+ {id:'ch2',x:694,y:1282,w:34,h:30,n:'Chave da direita',verb:'Segurar',pc:[[-15,-13,30,26,D,5],[-4,-12,8,20,R,3,16]],use(o){hold3('ch2')}},
+ {id:'vidro1',x:366,y:262,w:72,h:16,n:'Vidro da Ponte',verb:'Ler',pc:[[-36,-7,72,13,'#a8dbe4',3,16]],use(o){openTalk(1)}},
+ {id:'vidro2',x:822,y:1060,w:72,h:16,n:'Vidro da Hidroponia',verb:'Ler',pc:[[-36,-7,72,13,'#a8dbe4',3,16]],use(o){openTalk(2)}},
+ {id:'vidro3',x:866,y:266,w:60,h:16,n:'Vidro do Observatório',verb:'Ler',pc:[[-30,-7,60,13,'#a8dbe4',3,16]],use(o){openTalk(3)}},
+ {id:'bomba',x:792,y:1284,w:50,h:42,n:'Bomba de água',br:1,e:14,s:16,back:'−9 dias',spread:24,pc:[[-23,-18,26,36,W,10],[5,-16,18,18,M,8],[6,4,16,14,'#4fb3c4',5]],look:'A bomba rachou. O canteiro secou sem ela.',okt:'A água corre outra vez.',done(){toast('A água voltou a subir pelos canos.');m3()}},
+ {id:'luz',x:936,y:1090,w:30,h:72,n:'Painel de luz',br:1,e:12,s:14,back:'−9 dias',spread:22,pc:[0,1,2].map(i=>[-13,-34+i*23,26,20,i%2?M:'#e6c8ef',4]),look:'O painel de cultivo apagou. Planta nenhuma vive de escuro.',okt:'Um sol do tamanho de uma porta.',done(){if(!S.ok.bomba)return rebreak(this,'A luz aqueceu o canteiro seco, e o painel desarmou para não queimar as mudas. A água vem antes.');toast('O painel acendeu. As folhas viraram para ele.');m3()}},
+ {id:'canteiro',x:868,y:1196,w:128,h:62,n:'Canteiro',verb:'Examinar',pc:[[-62,-29,124,58,D,8],[-55,-22,110,44,'#3b2c22',5]],use(o){say(S.ok.bomba&&S.ok.luz?[[V,'Manjericão. O cheiro chega antes do nome.']]:S.ok.luz?[[V,'Luz sem água. As folhas vão queimar.']]:[[V,'Um canteiro seco. Alguém plantou em fileiras retas demais.']])}},
+ {id:'holo',x:762,y:508,w:92,h:52,n:'Mesa de dados',verb:'Analisar',pc:[[-44,-24,88,48,D,10],[-36,-16,72,32,K,6],[-20,-8,40,16,C,8]],use(o){if(!S.ok.fuse)return toast('Sem energia. Veja o disjuntor no corredor.');S.fl.font?say([[V,'O reator. Daqui a pouco.']]):S.fl.t2?openHolo():say([[N,'Três sensores do casco ouviram o clarão. Ainda não sei o que procurar.']])}});
+const conta={on:false,t:0,heat:0};
+const ST_=[[500,200,'Iara'],[868,1128,'Tomé'],[500,1236,'Davi']];
+ST_.forEach(([x,y,n],i)=>O.push({id:'c'+i,x,y,w:26,h:26,n,verb:'Trazer',flat:1,pc:[],hide:()=>!conta.on||solid[i],use(){pull(i)}}));
+/* inversão de si: on, e o eu do passado andando de costas */
+const inv={on:false,t:0,max:0,ghost:{x:0,y:0,a:0,w:0,vis:false}},solid=[false,false,false];
 const B={};for(const o of O){B[o.id]=o;o.u=o.br?0:1;o.seed=(o.pc||[]).map((_,i)=>{const a=(i*2.4+o.x)%TAU;return[Math.cos(a),Math.sin(a),((i*37+o.y)%10)/10*.6+.5,(i%2?1:-1)*(1+i%3)]})}
-const isOk=o=>!o.br||!!S.ok[o.id],shown=o=>!(o.hide&&o.hide())&&!(o.gone&&isOk(o)&&o.u>=1)&&!(o.ark&&S.step>7&&o.gonea);
-function sync(){for(const o of O)o.u=isOk(o)?1:0;B.arca.gonea=S.step>7;if(S.fl.caught!=null)putProbe()}
+const isOk=o=>!o.br||!!S.ok[o.id],shown=o=>!(o.hide&&o.hide())&&!(o.gone&&isOk(o)&&o.u>=1)&&!(o.ark&&o.gonea);
+function sync(){for(const o of O)o.u=isOk(o)?1:0;B.arca.gonea=false;if(S.fl.caught!=null)putProbe()}
 function putProbe(){const e=PATHS[S.fl.caught];[B.sonda.x,B.sonda.y]=e[e.length-1]}
 
 /* ---------- Regras ---------- */
-function goal(){const s=S.step,k=S.ok;
+function goal(){const s=S.step,k=S.ok,F=S.fl;
+ if(conta.on){const n=[2,1,0].find(i=>!solid[i]);return['Campo: '+Math.ceil(conta.t)+' s. '+(n==null?'Despeje tudo na arca':S.s>=68?'Entropia alta: despeje na arca':'Traga um por um. Comece pelo último que entrou'),n==null||S.s>=68?'arca':'c'+n]}
+ if(inv.on)return['Campo: '+Math.ceil(inv.t)+' s. O seu passado ainda segura a chave. Vá até a outra','ch2'];
  if(s>=2&&!k.fuse)return['Disjuntor queimado: inverta-o no corredor','fuse'];
  if(s>=3&&!k.fogo)return['O fogo voltou na Engenharia: inverta-o','fogo'];
  if(s>=3&&!k.rad)return['Radiador partido: inverta-o na Engenharia','rad'];
@@ -295,12 +333,12 @@ function goal(){const s=S.step,k=S.ok;
  ()=>k.agua?['Leia o terminal do Laboratório','term']:['Barre a radiação no Laboratório','agua'],
  ()=>S.fl.caught!=null?['Inverta a sonda presa no berço','sonda']:['Esclusa: pegue o objeto que anda ao contrário','b2'],
  ()=>!k.tele?['Conserte o telescópio do Observatório, pela Ponte','tele']:!S.fl.sol?['Ache o Sol com o telescópio','tele']:['Leve a nave a uma órbita alta, na Ponte','nav'],
- ()=>S.fl.frio?['Solte a arca, na Carga','arca']:['Esfrie a arca na Criogenia, pela Ponte',!k.capa?'capa':!k.he?'he':'crio'],
- ()=>['Decida: reator traz todos de volta, Esclusa deixa o tempo seguir'+(secret()?', sua cápsula leva você até eles':''),''],()=>['','nav']][s]()}
+ ()=>F.frio?!F.t1?['Alguém escreve no vidro da Ponte','vidro1']:!F.dupla?['Abra a Hidroponia: gire as duas chaves da Esclusa e da Câmara ao mesmo tempo','portal']:!k.bomba||!k.luz?['Reviva o canteiro da Hidroponia',!k.bomba?'bomba':'luz']:!F.t2?['Leia o vidro da Hidroponia','vidro2']:!F.font?['Descubra de onde veio o clarão, na mesa do Laboratório','holo']:!F.t3?['Davi espera no vidro do Observatório','vidro3']:['Ponha algo seu na arca, na Carga','arca']:['Esfrie a arca na Criogenia, pela Ponte',!k.capa?'capa':!k.he?'he':'crio'],
+ ()=>['Decida: o reator, a Esclusa ou a Câmara'+(secret()?'. Ou a sua cápsula':''),''],()=>['','nav']][s]()}
 function m1(){if(S.step===2&&S.ok.fogo&&S.ok.tanque&&S.ok.reator){S.step=3;sfx('power');card('seg');if(!S.cards.includes('cons'))card('cons');
- say([[N,'Reator ligado. Luzes. Portas.'],[N,'Má notícia: o ar está ficando ruim. Há um furo na Carga e um filtro quebrado no Laboratório.']])}hud()}
+ say([[N,'Reator ligado. Luzes. Portas.'],[V,'Alguém derrubou este reator. Está queimado de dentro para fora.'],[N,'Ou de fora para dentro.'],[N,'Má notícia: o ar está ficando ruim. Há um furo na Carga e um filtro quebrado no Laboratório.']])}hud()}
 function m2(){if(S.step===3&&S.ok.furo&&S.ok.ar&&S.ok.filtro){S.step=4;sfx('power');card('vac');
- say([[N,'Suporte de vida estável. Só não entendo a conta: uma pessoa gasta ar, e o ar está sobrando.'],[N,'O último registro da tripulação está no Laboratório. A radiação o corrompeu.']])}hud()}
+ say([[N,'Suporte de vida estável. Só não entendo a conta: uma pessoa gasta ar, e o ar está sobrando.'],[N,'Com a antena de volta, entrou um recado. Tem quatro dias, que é o tempo da luz de casa até aqui.'],['Rádio, de casa','Véspera, a Maré passou pelo Recife. O que estava quebrado se refez. Depois, o que era novo começou a sumir. Digam que falta pouco.'],[V,'O que é a Maré?'],[N,'O motivo de você estar aqui. O último registro da tripulação está no Laboratório, corrompido pela radiação.']])}hud()}
 function rebreak(o,msg){S.ok[o.id]=false;o.hold=.5;sfx('bad');toast(msg,1)}
 function vent(){if(S.s<=12)return toast('A nave já está fria.');if(S.e<6)return toast('A bomba do radiador pede 6 de energia. Use o dínamo.',1);S.e-=6;S.s=Math.max(8,S.s-45);ventT=2.6;sfx('vent');hud();toast('Calor irradiado para o espaço');if(!S.cards.includes('cons'))later(1.6,()=>card('cons'));save()}
 let ventT=0;
@@ -318,31 +356,117 @@ function stepProbe(dt){if(S.step!==5||S.fl.caught!=null||!S.fl.esc)return;probe.
  if(probe.t>=1){if(probe.on===probe.i){S.fl.caught=probe.i;putProbe();sfx('get');toast('Presa. Agora inverta-a para trazê-la ao seu tempo.');hud();save()}
   else{sfx('tick');toast(probe.on<0?'Ela passou por um berço desligado. Siga as marcas à frente dela.':'Berço errado. As marcas à frente mostram onde ela vai chegar.');probe.i=(probe.i+1+(Math.random()*2|0))%3;probe.t=-.3}}}
 function probePos(t){const p=PATHS[probe.i],f=clamp(t,0,1)*(p.length-1),i=Math.min(f|0,p.length-2),k=f-i;return[lerp(p[i][0],p[i+1][0],k),lerp(p[i][1],p[i+1][1],k)]}
-const CREW=['tome','davi','iara','pao','orb','obs','cri'],secret=()=>CREW.every(k=>S.logs.includes(k))&&S.ok.foto&&S.ok.planta;
-const ENDS={todos:['Todos de volta','Três pessoas acordaram do clarão. A quarta ganhou um nome, uma xícara e uma nave cheia de gente que gosta dela.'],seguir:['O tempo segue','A nave chegou. Noa ficou com o que sobrou e pôs quatro xícaras na mesa, todos os dias.'],junto:['Ao contrário','Quem passar por aqui vai achar a nave vazia, e uma risada que começa pelo fim.']};
-function finale(v){S.keep=[...S.lost];S.fl.end=v;S.step=9;sfx('inv');if(v==='todos'){S.lost=Object.keys(MEM).filter(k=>k!==S.fl.arkm);back3=1}if(v==='junto')me3=1;hud();save();const k=S.fl.arkm;
- say({todos:[['Iara','O clarão. Já passou?'],['Tomé','Passou. Olhe o Noa: nem uma cicatriz.'],[V,'Desculpe. Nós nos conhecemos?'],['Davi','Ainda não. Senta. O café está morno.'],...(k?[[N,'Guardei uma coisa sua na arca, onde nada apaga: “'+MEM[k]+'”']]:[])],
-  seguir:[[V,'Gravei uma mensagem. Para quem eu for depois.'],[N,'Chegamos ao destino, Noa. Não há mais nada para consertar.'],[V,'Então vou pôr quatro xícaras na mesa.'],[N,'Uma delas acabou de esquentar.']],
-  junto:[[V,'Primeiro o silêncio. Depois, tudo ao contrário.'],['Iara','.aoN ,iO'],[V,'Oi, Iara.'],['Davi','Demorou.'],[N,'Quatro fontes de frio a bordo. Alguém ri no corredor. Desta vez, eu entendo a piada.']]}[v],()=>later(3.5,()=>card('zero',ending)))}
+const CREW=['tome','davi','iara','pao','orb','obs','cri','mare','noa1'],secret=()=>CREW.every(k=>S.logs.includes(k))&&S.ok.foto&&S.ok.planta;
+const ENDS={todos:['O clarão','Os três voltaram. A luz que os trouxe andou para trás, seis dias, e queimou os quatro. Depois seguiu para casa, e lá a chamaram de Maré. Em algum lugar, alguém acorda sem saber o próprio nome.'],
+ seguir:['O tempo segue','Ninguém em casa vai saber. Noa põe quatro xícaras na mesa, todos os dias, e três delas esquentam sozinhas.'],
+ junto:['Ao contrário','Quem passar por aqui vai achar a nave vazia, e uma risada que começa pelo fim.'],
+ conta:['Conta paga','Os três voltaram devagar, um por um, e a desordem coube toda no cristal mais frio já feito. Ele derreteu. Noa não lembra de onde veio. Sabe com quem vai embora.']};
+function finale(v){S.keep=[...S.lost];S.keepA=S.fl.arkm;S.fl.end=v;S.step=9;sfx('inv');if(v==='todos'){S.lost=Object.keys(MEM).filter(k=>k!==S.fl.arkm);back3=1}if(v==='junto')me3=1;if(v==='seguir'){arkT=1;S.fl.arkm=0}if(v==='conta'){S.lost=Object.keys(MEM);S.fl.arkm=0;back3=1}if(v==='todos'){flash=3;sfx('clarao')}hud();save();const k=S.fl.arkm;
+say({todos:[['Iara','O clarão. Já passou?'],['Tomé','Passou. Olhe o Noa: nem uma cicatriz.'],[V,'Desculpe. Nós nos conhecemos?'],['Davi','Ainda não. Senta. O café está morno.'],...(k?[[N,'Guardei uma coisa sua na arca, onde nada apaga: “'+MEM[k]+'”']]:[]),[N,'Comandante. O clarão acabou de sair do reator. Para trás.'],['Iara','Véspera, do que você está falando?'],[N,'Ele chega há seis dias.']],
+  seguir:[[V,'Vai. Me acha quando eu precisar.'],[N,'A arca está em órbita. Se um dia alguém acender outra luz dessas, ela engole.'],[N,'Recebi um sinal de casa. É uma previsão do tempo.'],[V,'E?'],[N,'Chuva em Recife.'],[V,'Então vou pôr quatro xícaras na mesa.']],
+  junto:[[V,'Primeiro o silêncio. Depois, tudo ao contrário.'],['Iara','.aoN ,iO'],[V,'Oi, Iara.'],['Davi','Demorou.'],[N,'Quatro fontes de frio a bordo. Alguém ri no corredor. Desta vez, eu entendo a piada.']],
+  conta:[['Davi','Primeiro os sapatos.'],['Tomé','O canteiro?'],[V,'Verde. O manjericão tomou conta.'],['Iara','Noa. Você lembra da gente?'],[V,'Desta semana, lembro de tudo. Do resto, vocês me contam.'],['Davi','Se o clarão nunca aconteceu, por que a gente se lembra dele?'],['Iara','Porque alguém pagou.'],[N,'Sinal de casa. É uma previsão do tempo: chuva em Recife.'],['Tomé','Alguém mexeu na minha xícara?']]}[v],()=>later(3.5,()=>card('zero',ending)))}
 let back3=0,me3=0;
 /* ---------- A tripulação, ao contrário ---------- */
 const GR=[[[500,240],[500,330],[490,560],[490,830],[380,830],[335,760]],[[500,1180],[500,1020],[520,830],[650,830],[690,780]],[[240,200],[300,180],[400,210],[480,260],[520,420],[520,500],[650,500],[720,520]]],GH=[],FP=[];
-function gInit(){GH.length=0;if(S.fl.see)GR.forEach((p,i)=>{const L=[];for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);for(let k=0;k<n;k++)L.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n)])}GH.push({L,t:L.length*(.5-.25*i),d:1,x:0,y:0,a:0,w:0,n:['Iara','Tomé','Davi'][i]})});for(const q of GH)[q.x,q.y]=q.L[Math.floor(q.t)]}
+function gInit(){GH.length=0;if(S.fl.see)GR.forEach((p,i)=>{const L=[];for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);for(let k=0;k<n;k++)L.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n)])}GH.push({L,t:L.length*(.5-.25*i),d:1,x:0,y:0,a:0,w:0,n:['Iara','Tomé','Davi'][i]})});for(const q of GH)[q.x,q.y]=q.L[Math.floor(q.t)];gPins()}
+/* parados diante dos vidros, ou nos postos do final */
+function gPins(){if(!GH.length)return;const p=conta.on?ST_.map(([x,y],i)=>[x,y-(i===1?0:0),1.57]):[can3(1)?[424,232,2.4]:0,can3(2)?[884,1096,-2.6]:0,can3(3)?[806,238,.6]:0];GH.forEach((q,i)=>q.pin=p[i]||null)}
 let gT=9,cues=0;
-function stepGhosts(dt){if(!busy()||S.step>8)for(const q of GH){q.t+=dt*q.d*9;if(q.t<=0||q.t>=q.L.length-1){q.t=clamp(q.t,0,q.L.length-1);q.d*=-1}const i=q.t|0,a=q.L[i],b=q.L[Math.min(i+1,q.L.length-1)],f=q.t-i;q.x=lerp(a[0],b[0],f);q.y=lerp(a[1],b[1],f);/* olham para onde vieram: andam de costas */const A_=Math.atan2(b[1]-a[1],b[0]-a[0])+(q.d>0?Math.PI:0);q.a+=Math.atan2(Math.sin(A_-q.a),Math.cos(A_-q.a))*Math.min(1,dt*6);q.w-=dt*6}
+function stepGhosts(dt){if(!busy()||S.step>8)for(const q of GH){if(q.pin){q.x=q.pin[0];q.y=q.pin[1];q.a=q.pin[2];continue}q.t+=dt*q.d*9;if(q.t<=0||q.t>=q.L.length-1){q.t=clamp(q.t,0,q.L.length-1);q.d*=-1}const i=q.t|0,a=q.L[i],b=q.L[Math.min(i+1,q.L.length-1)],f=q.t-i;q.x=lerp(a[0],b[0],f);q.y=lerp(a[1],b[1],f);/* olham para onde vieram: andam de costas */const A_=Math.atan2(b[1]-a[1],b[0]-a[0])+(q.d>0?Math.PI:0);q.a+=Math.atan2(Math.sin(A_-q.a),Math.cos(A_-q.a))*Math.min(1,dt*6);q.w-=dt*6}
  for(let i=FP.length;i--;)if((FP[i].t-=dt)<=-.6)FP.splice(i,1);
- if(busy()||S.step<2||S.step>8||holding)return;if((gT-=dt)>0)return;gT=rnd(15,24);
+ if(busy()||S.step<2||S.step>8||holding||inv.on)return;if((gT-=dt)>0)return;gT=rnd(15,24);
  if(cues%3===2){sfx('laugh');toast(cues<6?'Uma risada no corredor. Ela começa pelo fim.':'A risada, outra vez');cues++;return}
  const a=Math.random()<.5?0:Math.PI/2,ps=[];for(const sd_ of[1,-1])for(const of of[46,-46,70,-70]){ps.length=0;for(let i=0;i<8;i++){const d=(i-3.5)*19*sd_,x=P.x+Math.cos(a)*d-Math.sin(a)*(of+(i%2?4:-4)),y=P.y+Math.sin(a)*d+Math.cos(a)*(of+(i%2?4:-4));if(free(x,y))ps.push([x,y])}if(ps.length===8){ps.forEach((p,i)=>FP.push({x:p[0],y:p[1],a:a+(sd_<0?Math.PI:0)+Math.PI,t:1.2+i*.42,s:0}));sfx('steps');toast(cues<5?'Passos. As pegadas somem quando o pé chega.':'Passos, ao contrário');cues++;return}}gT=4}
 function drawGhosts(){for(const f of FP){g.globalAlpha=clamp(f.t>0?.75:.75*(1+f.t/.6),0,1);g.save();g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle='#0a1a1cd0';g.beginPath();g.ellipse(2,0,5.4,3,0,0,TAU);g.ellipse(-5,0,2.8,2.5,0,0,TAU);g.fill();g.strokeStyle='#9ff3dc90';g.lineWidth=.8;g.stroke();g.restore()}g.globalAlpha=1;
  if(back3){const sv=[P.x,P.y,P.a,P.w];[[-46,-20],[44,-26],[4,-58]].forEach(([x,y],i)=>{P.x=sv[0]+x;P.y=sv[1]+y;P.a=Math.atan2(-y,-x);P.w=0;drawPlayer()});[P.x,P.y,P.a,P.w]=sv;return}
- for(const q of GH)spirit(q.x,q.y,q.a,q.w,.5+.12*Math.sin(T*2+q.y/90),q.n)}
+ const alt=(x,y,a,w)=>{const sv=[P.x,P.y,P.a,P.w];P.x=x;P.y=y;P.a=a;P.w=w;drawPlayer();[P.x,P.y,P.a,P.w]=sv};if(inv.on&&inv.ghost.vis){const q=inv.ghost;g.globalAlpha=.5;g.drawImage(gFire,q.x-40,q.y-40,80,80);alt(q.x,q.y,q.a,q.w)}
+ for(const[i,q]of GH.entries())if(solid[i])alt(q.x,q.y,q.a,0);else spirit(q.x,q.y,q.a,q.w,.5+.12*Math.sin(T*2+q.y/90),q.n)}
 function spirit(x,y,a,w,al,n){const s=Math.sin(w);g.save();g.translate(x,y);g.globalCompositeOperation='lighter';g.globalAlpha=al*.5;g.drawImage(gMint,-42,-42,84,84);g.globalAlpha=al;g.rotate(a);g.scale(1.14,1.14);g.fillStyle='#4fb8a6';for(const k of[1,-1]){rr(g,s*8*k-6,k>0?-10:2,13,8,4);g.fill();rr(g,-3-s*5*k,k>0?-17:10,13,7,3.5);g.fill()}g.beginPath();g.ellipse(-1,0,9,15.5,0,0,TAU);g.fill();g.fillStyle='#b9fff0';g.beginPath();g.arc(1,0,7.6,0,TAU);g.fill();g.restore();if(n&&Math.hypot(x-P.x,y-P.y)<95&&!busy()){g.globalAlpha=1;tag(x,y-34,n,C)}}
 let rel=null;
 function arkChoice(){const op=[];if(has('foto'))op.push(['A foto da tripulação','foto']);if(has('flor'))op.push(['A flor do laboratório','flor']);const mk_=left().slice(-1)[0];if(mk_)op.push(['Uma lembrança: “'+MEM[mk_]+'”','mem']);op.push(['Nada. Deixar o espaço vazio','nada']);
- choice('O seu lugar na arca','Há quatro compartimentos pequenos. Três estão ocupados. O último tem o seu nome.',op,v=>{S.fl.ark=v;if(v==='mem')S.fl.arkm=mk_;S.step=8;card('land');S.it=S.it.filter(k=>k!==v);arkT=1;sfx('vent');hud();
- say([[V,{foto:'Quatro rostos, para quem nunca vai saber qual era o meu.',flor:'Que alguém a regue um dia.',mem:'Lá dentro, nenhuma inversão alcança.',nada:'Um vazio também diz alguma coisa.'}[v]],[N,'Arca solta. Entregue, Noa. Restam três pessoas e uma decisão.'],[N,'O reator aguenta inverter a nave inteira, uma vez. Eles voltam. Quem você virou desde que acordou se apaga.'],[N,'Ou leve a sonda à Esclusa, com uma mensagem nova, e deixe o tempo seguir.'],...(secret()?[[V,'Ou a minha cápsula, no dormitório. Eu posso ir até eles.']]:[])]);save()})}
+ choice('O seu lugar na arca','Há quatro compartimentos pequenos. Três estão ocupados. O último tem o seu nome.',op,v=>{S.fl.ark=v;if(v==='mem')S.fl.arkm=mk_;S.step=8;card('land');S.it=S.it.filter(k=>k!==v);sfx('get');hud();
+ say([[V,{foto:'Quatro rostos, para quem nunca vai saber qual era o meu.',flor:'Que alguém a regue um dia.',mem:'Lá dentro, nenhuma inversão alcança.',nada:'Um vazio também diz alguma coisa.'}[v]],[N,'Agora ela leva os quatro. Restam três pessoas e uma decisão.'],[V,'O reator traz todos de uma vez.'],[N,'E acende o clarão. Ele anda para trás seis dias, queima vocês e segue para casa.'],[N,'Se você não fizer nada, não há clarão nem Maré. Solte a arca e a sonda pela Esclusa. Eles continuam como estão.'],[V,'E se eu pagar a conta? Um por um, com a arca de ralo.'],[N,'Você teria de ir até eles, do lado deles do tempo. Pela Câmara. Ninguém nunca fez.'],...(secret()?[[V,'Ou a minha cápsula, no dormitório. Eu posso só ir, e ficar.']]:[])]);save()})}
 let arkT=0;
+
+/* ---------- Inverter a si mesmo ----------
+ rec guarda os últimos passos, dez por segundo. Lá dentro, o tempo do mundo corre para trás e esses passos são refeitos de costas. */
+const rec=[];let recT=0,key3=null,both=0,inv0=0;
+const held3=id=>key3===id||inv.on&&!conta.on&&rec[inv0]&&rec[inv0].h===id;
+function hold3(id){if(S.fl.dupla)return toast('A chave já fez o que tinha de fazer.');stop();key3=key3===id?null:id;sfx('alav');if(key3)toast(inv.on?'Segure. O outro você precisa estar na outra chave.':S.fl.cam1?'Chave girada. Ela volta quando você sai. Quanto mais tempo segurar, mais tempo terá.':'Chave girada. Ela volta quando você sai. A outra fica longe, na Esclusa.')}
+function invReset(){inv.on=false;inv.ghost.vis=false;rec.length=0;key3=null;both=0;conta.on=false;solid.fill(false)}
+function portal(){if(conta.on)return toast('O campo só abre quando a conta fechar.');if(inv.on)return invEnd('Você voltou ao sentido normal.');
+ if(S.step===8)return choice('Câmara de inversão','Do outro lado, eles andam para frente, e o resto anda para trás.',[['Pagar a conta: trazer um por um',1],['Ainda não',0]],v=>{if(v)startConta()});
+ if(S.fl.dupla)return say([[V,'Não preciso de mais companhia minha por hoje.']]);
+ if(!S.fl.t1)return say([[V,'Um arco. O ar aqui dentro parece puxar para ontem.'],[N,'Não entre ainda. Há alguém escrevendo no vidro da Ponte.']]);
+ const go_=()=>{if(rec.length<20)return toast('Ande um pouco antes. O campo precisa de um passado para refazer.');S.fl.cam1=1;inv.on=true;inv0=rec.length-1;inv.t=inv.max=rec.length/10;inv.age=0;flash=1;sfx('inverton');stop();key3=null;hud();save()};
+ S.fl.cam1?go_():say([[N,'Lá dentro, o mundo corre para trás. Você vai ver a si mesmo refazendo, de costas, o que acabou de fazer.'],[V,'Inclusive segurando uma chave?'],[N,'Inclusive. Só não encoste em você.'],[V,'Então eu seguro a da esquerda, por um bom tempo. Entro. E vou até a da direita.']],()=>{S.fl.cam1=1;save();toast('Segure a chave da esquerda uns 12 segundos, depois entre aqui',0,1)})}
+function invEnd(m,bad){inv.on=false;inv.ghost.vis=false;rec.length=0;key3=null;both=0;flash=1;sfx('invertoff');m&&toast(m,bad);hud();save()}
+function stepInv(dt){if(mode!=='play'||S.step<7)return;if(key3&&(P.w||gap(B[key3])>50)){key3=null;if(!S.fl.dupla&&!inv.on)sfx('alav')}if(busy())return;
+ if(conta.on)return stepConta(dt);
+ if(!inv.on){if((recT+=dt)>=.1){recT=0;rec.push({x:P.x,y:P.y,a:P.a,w:P.w,h:key3});if(rec.length>450)rec.shift()}return}
+ inv.t-=dt;inv.age+=dt;inv0=Math.max(0,Math.min(rec.length-1,Math.floor(inv.t*10)));const q=rec[inv0],G=inv.ghost;G.vis=inv.age>.3;const k=Math.min(1,dt*12);if(inv.age<.35){G.x=q.x;G.y=q.y}G.x+=(q.x-G.x)*k;G.y+=(q.y-G.y)*k;G.a=q.a;G.w=q.w;
+ if(inv.age>2&&Math.hypot(G.x-P.x,G.y-P.y)<20){S.s=Math.min(99,S.s+12);shake=calm?0:1;sfx('bad');return invEnd('Vocês se tocaram. O campo fechou, e a nave pagou por isso.',1)}
+ if(held3('ch1')&&held3('ch2')){both+=dt;if(both>.9){S.fl.dupla=1;sfx('power');invEnd();
+  say([[N,'Duas chaves, dois de você. Hidroponia aberta.'],[V,'Eu me vi de costas, segurando a porta para mim.'],[N,'Foi gentil da sua parte.']]);save();return}}else both=0;
+ if(inv.t<=0)invEnd(S.fl.dupla?'':'O passado acabou antes de você chegar. Segure a primeira chave por mais tempo.',1)}
+/* ---------- Pagar a conta: trazer um por um ---------- */
+function startConta(){if(S.e<60)return toast('O campo longo pede 60 de energia. Espere recarregar.',1);if(S.s>30)return toast('Comece com a entropia abaixo de 30. Use o radiador.',1);S.e-=60;solid.fill(false);conta.on=inv.on=true;conta.t=80;conta.heat=0;rec.length=0;inv.ghost.vis=false;flash=1;sfx('inverton');gPins();say([[N,'Oitenta segundos. Cada pessoa que você trouxer deixa 32 de entropia em mim. Passou de cem, acabou.'],[N,'A arca engole tudo de uma vez. Escolha quando passar por ela.'],[V,'Do último ao primeiro. Davi, Tomé, Iara.']]);hud()}
+function pull(i){const n=[2,1,0].find(k=>!solid[k]);if(i!==n){S.s=Math.min(99,S.s+10);sfx('bad');toast(['','Tomé','Davi'][n]+' entrou depois. Comece pelo último.',1);hud();return}
+ S.s+=32;S.tot+=32;solid[i]=true;flash=1;sfx('ok');for(let k=0;k<20;k++)part(ST_[i][0],ST_[i][1],rnd(-80,80),rnd(-80,80),.7,2.4,C);toast([ 'Iara respira. “Você demorou.”','Tomé abre os olhos. “O canteiro?”','Davi solta o ar. “Sapatos primeiro.”'][i]);if(S.s>=100)return contaEnd('A entropia passou de cem. O campo caiu, e eles voltaram para o outro lado.');gPins();hud()}
+function dump(){if(S.s<15)return toast('Ainda não há o que despejar.');S.s=8;conta.heat=Math.min(3,conta.heat+1);sfx('vent');ventT=1;toast('O cristal engole a desordem e racha um pouco.');hud();if(solid.every(Boolean)){conta.on=inv.on=false;card('ralo');card('desf');finale('conta')}}
+function contaEnd(m){conta.on=inv.on=false;conta.heat=0;solid.fill(false);S.s=45;flash=1;shake=calm?0:1;sfx('invertoff');P.x=140;P.y=1225;P.path=null;gInit();toast(m+' Dá para tentar de novo.',1);hud();save()}
+function stepConta(dt){conta.t-=dt;if(conta.t<=0)contaEnd('O campo acabou.')}
+const melt3=()=>S.fl.end==='conta'?1:conta.heat/3,garden3=()=>(S.ok.bomba?.45:0)+(S.ok.luz?.55:0);
+function m3(){if(S.ok.bomba&&S.ok.luz&&!S.fl.jard){S.fl.jard=1;sfx('power');card('vida');gPins();say([[V,'As folhas se levantam. Manjericão. Alguém plantou isto para comer com pão.'],[N,'Tomé está aqui. Está escrevendo.']])}hud()}
+
+/* ---------- Conversas ao contrário: a resposta vem antes da pergunta ---------- */
+const TK={1:{w:'Iara',fim:[[V,'O oi dela foi a última coisa que eu li.'],[N,'E o seu adeus foi a primeira coisa que ela ouviu.'],[N,'A Câmara, à esquerda da Esclusa. Companhia sua, ela disse.']],q:[
+  ['Então vá. E não me conte como termina.',['Posso ir agora?','Como isto termina?','Quem é você?']],
+  ['Duas chaves, longe uma da outra, giradas juntas. Você vai precisar de companhia. A sua.',['Como abro a Hidroponia?','Quantos de vocês estão vivos?','Onde eu durmo?']],
+  ['Seis dias, para você. Para mim, foi hoje de manhã.',['Faz quanto tempo que houve o clarão?','Quanto tempo dura a viagem?','Desde quando você comanda a nave?']],
+  ['Porque em casa as coisas começaram a se desfazer ao contrário. E a onda vem daqui.',['Por que viemos até Umbra?','Por que eu não lembro de nada?','Por que o vidro se apaga?']],
+  ['Oi, Noa. Você demorou.',['Iara? Você consegue me ler?','Adeus, Iara.','Onde está Tomé?']]]},
+ 2:{w:'Tomé',fim:[[V,'Ele disse que doeu menos do que uma injeção.'],[N,'Ele diz isso a todos os pacientes.'],[N,'A mesa de dados do Laboratório guarda o que o casco ouviu.']],q:[
+  ['Coma alguma coisa. É ordem médica.',['Mais algum conselho, doutor?','Você está com fome?','Quem fez o pão?']],
+  ['A mesa grande do Laboratório. O casco ouviu o clarão chegar, e ela anotou.',['Como descubro de onde veio o clarão?','Onde você trabalha?','O que há para jantar?']],
+  ['As lembranças, não. As pessoas, talvez.',['O que eu perdi volta?','Você se lembra de mim?','Quem mais está a bordo?']],
+  ['Você trouxe manjericão escondido na mala. Foi o nosso primeiro segredo.',['Como eu era, antes?','O que tem no canteiro?','Você sabe guardar segredo?']],
+  ['Doeu menos do que uma injeção. Esquecer é que demora.',['Doeu ser invertido?','Você tem medo de agulha?','Quanto tempo eu dormi?']],
+  ['Noa! Você emagreceu.',['Tomé, é você?','Até logo, Tomé.','Como está o canteiro?']]]},
+ 3:{w:'Davi',fim:[[V,'Fui eu. Vou ser eu.'],[N,'Eu sabia o seu nome desde o primeiro minuto, Noa. Você me pediu para mentir.'],[V,'Por quê?'],[N,'Você disse: “se eu souber que eles estão vivos, corro até o reator”. E foi assim que tudo começou.'],[V,'Então eu já corri uma vez.'],[N,'Pelo menos uma. Antes de decidir, há um lugar seu na arca.']],q:[
+  ['Feche a porta quando sair. Faz frio deste lado do tempo.',['Precisa de alguma coisa antes de eu ir?','Onde você está?','Que horas são?']],
+  ['Do último ao primeiro. Como quem tira os sapatos antes das meias.',['Em que ordem eu traria vocês de volta?','Em que ordem vocês entraram?','Como você se veste?']],
+  ['Na arca. Ela nunca foi um baú, Noa. É um ralo.',['Onde eu despejaria tanta desordem?','Onde estão as suas coisas?','O que é a Maré?']],
+  ['Você. Amanhã. Para nos salvar.',['Quem acendeu o clarão?','Quem vai nos resgatar?','Quem é o piloto?']],
+  ['Vi. E no seu lugar eu teria feito igual.',['Davi, você viu o que eu fiz?','Você viu a Iara?','Você viu o Sol hoje?']],
+  ['Eu sabia que era você. Ninguém mais bate no vidro antes de ler.',['Davi? Sou eu. Você está aí?','Davi, você pode sair agora?','O que você sabia?']]]}};
+const talk={id:0,i:0,w:1,lock:0};
+/* quanto da escrita já se apagou: 0 inteira, 1 vidro limpo */
+const vidW=id=>{const n=+id.slice(5);if(!TK[n]||id[0]!=='v')return 0;return S.fl['t'+n]?1:talk.id===n?1-talk.w:can3(n)?0:1};
+const vidT=id=>{const n=+id.slice(5);if(!TK[n]||id[0]!=='v')return null;const w=TK[n].q[talk.id===n?Math.min(talk.i,TK[n].q.length-1):0][0].split(' '),L=[''];for(const x of w)(L[L.length-1]+x).length>19&&L.length<4?L.push(x+' '):L[L.length-1]+=x+' ';return L.join('\n')};
+const can3=n=>!!S.fl.see&&!S.fl['t'+n]&&(n===1||n===2&&S.fl.jard||n===3&&S.fl.font);
+function openTalk(n){if(S.fl['t'+n])return say([[V,'O vidro está limpo. Como se ninguém tivesse escrito nada.']]);if(!can3(n))return say([[V,'Um painel de vidro. Há marcas de caneta que ainda não foram feitas.']]);
+ const go_=()=>{stop();talk.id=n;talk.i=0;talk.w=1;$('talkm').hidden=false;tUi()};S.fl.tk?go_():say([[V,'Já está escrito. E eu ainda não perguntei nada.'],[N,'Para ela, a conversa acabou. Para você, vai começar. A resposta vem primeiro.'],[V,'Então eu preciso achar a pergunta.']],()=>{S.fl.tk=1;go_()})}
+function tUi(){const t=TK[talk.id],[a,q]=t.q[talk.i];$('tw').textContent=t.w+', no vidro';$('tn_').textContent=(talk.i+1)+' de '+t.q.length;$('tg').textContent=a;$('tg').className='';$('tm').textContent='Que pergunta leva a esta resposta?';const o=q.map((x,i)=>[x,i]).sort((x,y)=>(x[0].length*7+talk.i*13+x[1]*5)%11-(y[0].length*7+talk.i*13+y[1]*5)%11),b=$('tq');b.textContent='';sfx('vidro');
+ for(const[x,i]of o){const k=document.createElement('button');k.className='big';k.textContent=x;k.onclick=()=>{if(talk.lock)return;if(i){k.disabled=true;S.s=Math.min(99,S.s+4);hud();sfx('bad');$('tg').className='treme';$('tm').textContent='As letras tremem. Não foi isso que você perguntou. Entropia +4';setTimeout(()=>$('tg').className='',500);return}
+  talk.lock=1;sfx('vidro');[...b.children].forEach(z=>{if(z!==k)z.style.visibility='hidden'});$('tm').textContent='Você pergunta. As letras voltam para a caneta.';const L=[...a],st=L.length/Math.min(26,L.length),run=()=>{L.length=Math.max(0,L.length-st|0);$('tg').textContent=L.join('');talk.w=L.length/a.length;if(L.length)setTimeout(run,55);else{talk.lock=0;if(++talk.i>=t.q.length){const n=talk.id;talk.id=0;$('talkm').hidden=true;S.fl['t'+n]=1;if(n===3)card('seta');gPins();say(t.fim);hud();save()}else{talk.w=1;setTimeout(tUi,350)}}};setTimeout(run,450)};b.append(k)}}
+$('tx').onclick=()=>{if(talk.lock)return;talk.id=0;$('talkm').hidden=true};
+
+/* ---------- Mesa de dados: de onde veio o clarão ---------- */
+const SE=[[500,100,'Ponte'],[880,1200,'Hidroponia'],[120,1230,'Câmara']],SRC=[190,806],hx=$('hc').getContext('2d'),hp={x:560,y:640,ok:0};
+const ms_=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])/40/5;/* 5 km/s no metal: 5 m por milésimo de segundo */
+function openHolo(){stop();hp.x=560;hp.y=640;hp.ok=0;$('holom').hidden=false;hUi()}
+function hUi(){const c=hx,k=.4,ox=20,oy=0;c.fillStyle='#071012';c.fillRect(0,0,440,560);c.strokeStyle='#3f7f78';c.fillStyle='#10302e';c.lineWidth=2;for(const r in ROOMS){const q=ROOMS[r];c.fillRect(ox+q[0]*k,oy+q[1]*k+4,q[2]*k,q[3]*k);c.strokeRect(ox+q[0]*k,oy+q[1]*k+4,q[2]*k,q[3]*k)}
+ const X=ox+hp.x*k,Y=oy+hp.y*k+4;let n=0,h='';SE.forEach(([x,y,nm],i)=>{const d=ms_([x,y],SRC),m=ms_([x,y],[hp.x,hp.y]),e=m-d,ok=Math.abs(e)<.16;n+=ok;c.strokeStyle=ok?'#9ff3dc':'#ff8a7055';c.lineWidth=ok?3:1.5;c.beginPath();c.moveTo(ox+x*k,oy+y*k+4);c.lineTo(X,Y);c.stroke();if(ok){c.globalAlpha=.5;c.beginPath();c.arc(ox+x*k,oy+y*k+4,d*5*40*k,0,TAU);c.stroke();c.globalAlpha=1}c.fillStyle=ok?'#9ff3dc':'#ff8a70';c.beginPath();c.arc(ox+x*k,oy+y*k+4,7,0,TAU);c.fill();h+=`<p class="${ok?'on':''}"><b>${nm}</b> ouviu a ${d.toFixed(1)} ms. Daqui: ${m.toFixed(1)}. ${ok?'Bate':e>0?'Chegue mais perto':'Vá mais longe'}</p>`});
+ c.fillStyle='#fff';c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(X,Y,13+Math.sin(T*4)*2,0,TAU);c.stroke();c.beginPath();c.arc(X,Y,4,0,TAU);c.fill();$('hl').innerHTML=h;hp.ok=n===3;$('hg').disabled=!hp.ok}
+const hmv=e=>{const r=$('hc').getBoundingClientRect(),k=440/r.width;hp.x=clamp(((e.clientX-r.left)*k-20)/.4,0,1000);hp.y=clamp(((e.clientY-r.top)*k-4)/.4,0,1360);hUi()};
+$('hc').addEventListener('pointerdown',e=>{try{$('hc').setPointerCapture(e.pointerId)}catch{}e.preventDefault();hmv(e)});$('hc').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')hmv(e)});$('hx').onclick=()=>$('holom').hidden=true;
+$('hg').onclick=()=>{if(!hp.ok)return;$('holom').hidden=true;S.fl.font=1;gPins();sfx('holo');card('tri');hud();say([[N,'O reator. O clarão veio do nosso reator.'],[V,'Foi ele que explodiu?'],[N,'Não. Olhe a ordem. O sensor mais longe ouviu primeiro, e o mais perto, por último.'],[V,'A onda não saiu. Ela entrou.'],[N,'Andando para trás. O clarão ainda não aconteceu, Noa. Ele parte deste reator, no futuro, e chega há seis dias.'],[V,'Quem acende?'],[N,'Davi está no vidro do Observatório. Pergunte a ele.']],()=>later(2.5,()=>{if(S.ok.fogo&&S.step===7){S.ok.fogo=false;shake=calm?0:1;sfx('bad');hud();say([[N,'Uma onda passou pela nave. Pequena. O reator pegou fogo.'],[V,'De onde ela veio?'],[N,'De amanhã.']])}}));save()};
+
+/* ---------- Pensamentos ao entrar nas salas ---------- */
+const RL=[['corr',()=>S.step===2,'O corredor guarda um cheiro de café. Recente.'],['eng',()=>S.step===2,'As marcas de queimado apontam para dentro do reator.'],['corr',()=>S.step===3,'Com a luz acesa, a nave parece esperar alguém.'],['carga',()=>S.step===3,'O ar corre para um canto só.'],['lab',()=>S.step===3,'Quatro jalecos. Um deles ainda balança.'],['dorm',()=>S.step===4,'Três cápsulas frias por fora. E quentes por dentro?'],['esc',()=>S.step===5,'Alguém passou por aqui antes de mim. Ou vai passar.'],['ponte',()=>S.step===6,'Quatro cadeiras na foto. Uma só na Ponte.'],['obs',()=>S.step===6,'Umbra não devolve luz. Só tapa as estrelas.'],['cry',()=>S.step===7,'O frio aqui tem peso.'],['cam',()=>S.step===7&&S.fl.t1,'As marcas no chão são minhas. O tamanho bate.'],['hid',()=>S.step===7,'Cheiro de terra. Eu sabia o nome disso.'],['dorm',()=>S.step===7&&S.fl.t2,'A cama da ponta é a minha. O corpo se lembra.'],['corr',()=>S.step===8,'Três passos ao lado dos meus, na direção contrária.'],['eng',()=>S.step===8,'A chave do reator está morna, como se alguém acabasse de largar.']];let rl='';
+function think(room){if(room===rl||busy())return;rl=room;const i=RL.findIndex(([k,f],j)=>k===room&&!(S.fl.r||[]).includes(j)&&f());if(i<0||tt>0)return;(S.fl.r=S.fl.r||[]).push(i);later(.7,()=>{if(!busy()&&tt<=0)toast(RL[i][2])})}
 
 /* ---------- Fila de diálogos e janelas ---------- */
 const Q=[];let cur=null,dt0=0;
@@ -360,7 +484,7 @@ function end(){const cb=cur.cb;cur=null;$('dlg').hidden=$('cardm').hidden=true;c
 function adv(){if(!cur||!cur.l||performance.now()-dt0<220)return;cur.l.shift();sfx('tick');cur.l.length?show():end()}
 $('dlg').addEventListener('click',adv);
 let tt=0,hint=0;function toast(m,bad,h){hint=h;const t=$('toast');t.textContent=m;t.className='on'+(bad?' bad':'');tt=clamp(m.length*.065,2.4,6)}
-const busy=()=>cur||pend||!$('logm').hidden||!$('orbm').hidden||!$('solm').hidden||!$('menu').hidden||mode!=='play';
+const busy=()=>cur||pend||!$('logm').hidden||!$('talkm').hidden||!$('holom').hidden||!$('orbm').hidden||!$('solm').hidden||!$('menu').hidden||mode!=='play';
 
 /* ---------- HUD ---------- */
 let shownInv='',lastG='',lastR='';
@@ -410,8 +534,8 @@ function goTo(tx,ty){const G=10,w=100,h=140,id=(a,b)=>b*w+a,[sx,sy]=cell(P.x/G,P
 const roomOf=()=>{for(const k in ROOMS)if(inR(P.x,P.y,ROOMS[k]))return k;return''};
 const gap=o=>Math.hypot(Math.max(0,Math.abs(P.x-o.x)-o.w/2),Math.max(0,Math.abs(P.y-o.y)-o.h/2));
 function near(f,m=44){let b=null,bd=m;for(const o of O)if(shown(o)&&f(o)){const d=gap(o);if(d<bd){bd=d;b=o}}return b}
-const useful=o=>(!o.door||!isOk(o))&&!(o.cr!=null&&S.step!==5&&S.step!==8)&&!(o.ark&&S.step>7)&&!(isOk(o)&&o.br&&!o.use&&!o.okt);
-const canInv=o=>o.br&&!S.ok[o.id]&&!o.hold;
+const useful=o=>(!o.door||!isOk(o))&&!(o.cr!=null&&S.step!==5&&S.step!==8)&&!(o.ark&&o.gonea)&&!(isOk(o)&&o.br&&!o.use&&!o.okt)&&!(conta.on&&!/^c\d|arca/.test(o.id))&&!(inv.on&&!conta.on&&!/ch1|ch2|portal/.test(o.id));
+const canInv=o=>!inv.on&&o.br&&!S.ok[o.id]&&!o.hold;
 function act(){if(busy())return;const o=near(useful);
  if(!o){for(const k in DOORS){const d=DOORS[k],r=d.r;if(!d.open()&&inR(P.x,P.y,r,34))return say([[k==='ponte'?N:V,d.why.replace(/[“”]/g,'')]])}return}
  if(!isOk(o))return say([[V,o.look]]);if(o.use)return o.use(o);say([[V,o.okt||'Inteiro de novo.']])}
@@ -423,11 +547,12 @@ function startInv(){if(busy())return;if(!has('inv'))return;const o=near(canInv,5
 const PT=[];function part(x,y,vx,vy,l,s,c,home){if(PT.length>130)PT.shift();PT.push({x,y,vx,vy,l,m:l,s,c,h:home})}
 function back(o,c){const a=rnd(0,TAU),d=rnd(50,110),l=rnd(.45,.8);part(o.x+Math.cos(a)*d,o.y+Math.sin(a)*d,rnd(-60,60),rnd(-60,60),l,rnd(1.5,3.4),c,o)}
 
-/* ---------- Som: tudo calculado em memória, sem arquivos ----------
+/* ---------- Som: gravações reais (SOM_DADOS, CC0) com síntese de reserva ----------
    Cada efeito vira um buffer uma única vez; tocar custa só uma fonte e um ganho.
+   As gravações são decodificadas aos poucos depois do primeiro toque; até lá, ou sem SOM_DADOS, vale a síntese.
    Som.synth é puro (sem WebAudio), então dá para medir pico e RMS fora do navegador. */
 const Som=(()=>{
-const R=24000,TP=Math.PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v;
+const R=32000,TP=Math.PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v;
 let sem=77;const ru=()=>(sem=sem*16807%2147483647)/2147483647,rb=()=>ru()*2-1;
 const buf=s=>new Float32Array(Math.ceil(s*R));
 /* ---- ferramentas de síntese ---- */
@@ -466,8 +591,28 @@ const FX={
  final:[7.5,.38,.9,b=>{[[0,[98,146.83,246.94,293.66]],[2.1,[82.41,164.81,246.94,392]],[4,[130.81,196,329.63,493.88]]].forEach(([t,c])=>c.forEach((f,i)=>tom(b,t+i*.09,3.3,f,.34-i*.04,{p:[[1,1,1],[2,.25,1.4],[3,.1,2],[1.003,.6,1]],at:.35,q:2.6})));[587.33,493.88,783.99].forEach((f,i)=>tom(b,1+i*2,2.2,f,.16,{p:SINO}))}],
  casco:[2.6,.2,1,b=>{tom(b,0,1.3,74+ru()*30,.9,{to:58,p:FERRO,q:3,vib:.03,at:.05});tom(b,.5+ru()*.4,1.2,130+ru()*80,.5,{to:104,p:FERRO,q:4,vib:.02,at:.03});rui(b,.1,.8,300,.3,{to:170,r:.15})}],
  pulso:[.5,.4,.1,b=>{tom(b,0,.16,62,1,{to:42,q:4});tom(b,.19,.2,54,.7,{to:38,q:4})}],
- gota:[.35,.13,1,b=>tom(b,0,.3,900+ru()*500,1,{to:1500,q:7})]};
-for(let i=0;i<4;i++){FX['m'+i]=[.26,.17,.28,b=>passo(b,0,i%2,0,1)];FX['w'+i]=[.2,.17,.12,b=>passo(b,0,i%2,0,0)]}
+ gota:[.35,.13,1,b=>tom(b,0,.3,900+ru()*500,1,{to:1500,q:7})],
+ inverton:[3.2,.55,.8,b=>{tom(b,0,2.4,55,1,{to:31,q:2.2,p:[[1,1,1],[2,.5,1.4],[3.02,.2,2]]});rui(b,0,2.2,3200,.5,{to:180,r:.5,q:3});for(const f of[220,277.2,329.6,415.3])tom(b,.02,2.6,f,.16,{to:f*.94,p:SINO,q:3});inv(b);tom(b,2.75,.4,70,.9,{to:40,q:6})}],
+ invertoff:[2.6,.5,.8,b=>{tom(b,0,.5,48,1,{to:72,q:4});rui(b,0,1.6,260,.5,{to:3000,r:.5,q:3});for(const f of[261.6,329.6,392,523.3])tom(b,.06,2.4,f,.2,{p:SINO,q:3.5})}],
+ alav:[.7,.34,.35,b=>{rui(b,0,.02,2400,1);tom(b,.1,.4,180,.9,{p:FERRO,q:7});rui(b,.1,.05,900,.9)}],
+ vidro:[1.3,.16,.3,b=>{for(let i=0;i<7;i++)rui(b,.02+i*.18+ru()*.03,.1+ru()*.06,2400+ru()*900,.7,{r:.22,env:x=>Math.sin(Math.PI*x)})}],
+ bomba:[2.6,.34,.35,b=>{tom(b,0,2.5,32,.8,{to:74,q:.6,at:.5,p:[[1,1,1],[2,.5,1],[4,.2,1]]});rui(b,.3,2.2,700,.5,{r:.7,env:x=>Math.sin(Math.PI*x)})}],
+ /* reator de lâmpada: duas tentativas e o zumbido firme */
+ cultivo:[2.4,.26,.3,b=>{const z=(t,d,v)=>{tom(b,t,d,120,v,{q:.3,at:.01,p:[[1,.5,1],[2,1,1],[3,.4,1],[4,.5,1],[6,.2,1],[10,.1,1]]})};rui(b,.02,.015,3200,1.4);z(.03,.11,.8);rui(b,.42,.015,3200,1.4);z(.43,.16,.9);rui(b,.86,.02,2600,1.6);z(.88,1.5,1)}],
+ holo:[1.6,.2,.5,b=>{rui(b,0,1.2,5200,.16,{to:2400,r:.25,env:x=>Math.sin(Math.PI*x)});[659.3,987.8,1318.5].forEach((f,i)=>tom(b,.05+i*.11,1.2,f,.3,{p:[[1,1,1],[1.004,.8,1],[2,.15,2]],at:.03,q:3.4,vib:.003}));tom(b,0,1.3,110,.3,{q:2,at:.1})}],
+ /* para dentro: a explosão toca ao contrário, cresce e some num corte */
+ clarao:[3.6,.72,.9,b=>{tom(b,0,3,48,1,{to:26,q:2.6});rui(b,0,2.9,2600,1,{to:120,q:3.4,r:.7});rui(b,0,.5,5000,.8,{q:5});for(const f of[880,1174.7,1760])tom(b,0,3,f,.16,{p:SINO,q:2.4});inv(b)}],
+ bat:[1,.5,.15,b=>{tom(b,0,.16,62,1,{to:42,q:4});tom(b,.28,.2,54,.7,{to:38,q:4})}],
+ resp:[3,.2,.15,b=>{rui(b,.1,1.1,1100,.7,{to:1700,r:.8,env:x=>Math.sin(Math.PI*x)});rui(b,1.5,1.3,1300,.6,{to:700,r:.8,env:x=>Math.pow(Math.sin(Math.PI*x),1.4)})}],
+ susto:[.6,.24,.3,b=>rui(b,0,.5,1200,1,{to:2400,r:.6,env:x=>Math.sin(Math.PI*x)})],
+ faisca:[.5,.3,.3,b=>{for(let i=0;i<14;i++)rui(b,ru()*.35,.006,3800,1+ru(),{r:.4,at:.0005})}],
+ bolha:[1.4,.2,.3,b=>{for(let i=0;i<12;i++)tom(b,ru()*1.1,.09,380+ru()*500,.6,{to:900+ru()*600,q:5})}],
+ pano:[.5,.14,.08,b=>rui(b,0,.45,2200,.8,{r:.9,env:x=>Math.sin(Math.PI*x)*(.6+.4*Math.sin(x*30))})],
+ passoinv:[.4,.3,.6,b=>{passo(b,0,0,0,1);inv(b)}]};
+/* objeto quebrando, por material: o jogo toca isto de trás para a frente enquanto ele se refaz */
+const QUEBRA=['metal','vidro','agua','fogo','gas','gelo','planta','eletr'];
+QUEBRA.forEach((m,j)=>FX['q'+m]=[1.9,.42,.4,b=>{const a={metal:[420,900],vidro:[2600,3600],agua:[500,1200],fogo:[300,700],gas:[1800,2600],gelo:[2200,3000],planta:[700,1500],eletr:[1500,4200]}[m];rui(b,0,.3,a[1],1,{r:.6});rui(b,.05,1.7,a[1],m==='agua'||m==='gas'||m==='fogo'?.6:.12,{to:a[0],q:3,r:.7});if(j<2||m==='gelo')for(let i=0;i<22;i++)tom(b,Math.pow(ru(),1.8)*1.4,.2,a[0]+ru()*a[1],.14+ru()*.25,{p:FERRO,q:6});if(m==='eletr'||m==='planta')for(let i=0;i<20;i++)rui(b,ru()*1.5,.01,2500+ru()*1500,1,{r:.4,at:.0005})}]);
+for(let i=0;i<6;i++){FX['m'+i]=[.26,.17,.28,b=>passo(b,0,i%2,0,1)];FX['w'+i]=[.2,.17,.12,b=>passo(b,0,i%2,0,0)];FX['i'+i]=[.36,.17,.35,b=>{passo(b,0,i%2,0,1);inv(b)}]}
 function passo(b,t,pe,suave,metal=1){const j=.94+ru()*.12+pe*.05;rui(b,t,.05,(metal?900:420)*j,suave?.5:.8,{r:.5,m:'lo'});tom(b,t,.13,(metal?92:74)*j,.9,{to:55,q:6});if(metal){tom(b,t+.004,.22,410*j,suave?.1:.2,{p:FERRO,q:8});rui(b,t+.05,.06,2200,.12,{q:6})}else{tom(b,t,.09,210*j,.35,{q:8});rui(b,t+.045,.05,700,.2)}}
 function voz(b,t,d,f0,v){const i0=Math.max(0,t*R|0),n=Math.min(b.length-i0,d*R|0),H=[];for(let h=1;h*f0<4200;h++){const f=h*f0;let a=0;for(const[F,w,g]of[[780,110,1],[1250,130,.6],[2700,220,.2]])a+=g/(1+Math.pow((f-F)/w,2));H.push([h,a+.02])}
  let p=0;for(let i=0;i<n;i++){const x=i/n;p+=TP*f0*(1.06-.16*x+.012*Math.sin(i*.0016))/R;let y=0;for(const[h,a]of H)y+=Math.sin(p*h)*a;b[i0+i]+=y*v*.5*Math.min(1,x*9)*Math.pow(1-x,1.3)}}
@@ -482,14 +627,61 @@ const LP={
  fogo:[5,.6,a=>{rui(a,0,5.5,240,.9,{r:.8,env:x=>.7+.3*Math.sin(x*TP*7)*Math.sin(x*TP*3),m:'lo'});for(let i=0;i<95;i++){const t=ru()*5.3;rui(a,t,.008+ru()*.02,1200+ru()*3200,.4+Math.pow(ru(),4)*2.2,{r:.35,at:.0008})}}],
  vapor:[4,.5,a=>rui(a,0,4.5,3300,.7,{r:.9,env:x=>.82+.18*Math.sin(x*TP*9)})],
  furo:[5,.5,a=>{rui(a,0,5.5,1450,.5,{r:.07,env:x=>.8+.2*Math.sin(x*TP*4)});rui(a,0,5.5,2900,.14,{r:.1,env:()=>1});rui(a,0,5.5,500,.25,{r:.9,env:()=>1})}],
+ corr:[6,.4,a=>{grave(a,[[46,.8],[92.5,.5],[185,.12]],.3);rui(a,0,6.5,420,.35,{r:1.1,env:()=>1,m:'lo'})}],
+ hid:[6,.4,a=>{grave(a,[[120,.3],[240,.14]],.3);rui(a,0,6.5,1300,.3,{r:.9,env:x=>.7+.3*Math.sin(x*TP*6)})}],
+ bomba:[4,.45,a=>{grave(a,[[48,1],[96,.6],[144,.3]],.3);rui(a,0,4.5,600,.3,{r:.8,env:()=>1})}],
  contador:[4,.5,a=>{for(let i=0;i<34;i++)rui(a,ru()*4.4,.006,3000,1+ru(),{r:.5,at:.0005})}],
  crio:[3,.45,a=>{for(let i=0;i<a.length;i++){const t=i/R,c=t*2%1;a[i]+=Math.sin(TP*88*t)*.35+Math.sin(TP*176*t)*.12+Math.sin(TP*52*t)*Math.exp(-c*9)*1.1}}],
  /* inversão: acorde cintilante que o jogo acelera conforme o objeto se refaz */
  volta:[2,.5,a=>{for(let i=0;i<a.length;i++){const t=i/R,c=1-t*6%1;for(const[f,g]of[[110,.7],[165,.5],[220,.45],[330.5,.3],[660,.16],[991,.1]])a[i]+=Math.sin(TP*f*t)*g*(.45+.55*Math.exp(-c*3.2))}rui(a,0,2.5,1900,.3,{r:.6,env:x=>.3+.7*Math.pow(x*7.5%1,2)})}]};
-const synth=k=>{if(FX[k]){const[s,pk,,f]=FX[k],b=buf(s);f(b);return nivel(b,pk)}const[s,pk,f]=LP[k];return laco(s,f,pk)};
+/* ---- gravações ---- D guarda as ondas já decodificadas a R Hz */
+const DD=typeof SOM_DADOS==='undefined'?{}:SOM_DADOS,D={};
+/* soma a gravação n em b: t começo, v volume, o={r velocidade, rev ao contrário, a entrada, d duração, de início na gravação} */
+function gr(b,t,n,v=1,o={}){const s=D[n];if(!s)return;const q=o.r||1,i0=t*R|0,ini=(o.de||0)*R,tot=Math.min((s.length-ini-1)/q,(o.d||99)*R),fi=Math.min(R*.03,tot/3),ai=Math.max(1,(o.a||0)*R);
+ for(let i=0;i<tot&&i0+i<b.length;i++){if(i0+i<0)continue;const p=ini+(o.rev?(tot-1-i):i)*q,k=p|0,f=p-k;b[i0+i]+=(s[k]+((s[k+1]||0)-s[k])*f)*v*Math.min(1,i/ai)*Math.min(1,(tot-i)/fi)}}
+const nota=(b,t,m,v,o={})=>{const g=[37,49,61,73].reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a);gr(b,t,'pn'+g,v,Object.assign({r:Math.pow(2,(m-g)/12)},o))};
+const corda=(b,t,m,v,o={})=>{const g=[36,57,69,76].reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a);gr(b,t,'co'+g,v,Object.assign({r:Math.pow(2,(m-g)/12),a:.9},o))};
+/* efeitos com gravação. Quem não está aqui fica na síntese: radio, holo, cultivo */
+const RE={
+ tick:[.13,.17,.1,b=>{gr(b,0,'clique',1);tom(b,0,.05,1150,.16,{to:800,q:7})}],
+ dial:[.09,.14,.08,b=>gr(b,0,'girar',1)],
+ get:[2,.32,.4,b=>{gr(b,0,'trava',1);gr(b,.02,'pano',.5);nota(b,.12,69,.34);nota(b,.26,76,.3)}],
+ inv:[1.5,.24,.5,b=>{gr(b,0,'pano',.5);nota(b,0,57,.7,{rev:1,d:1.3});nota(b,0,64,.5,{rev:1,d:1.3})}],
+ ok:[2.8,.44,.45,b=>{gr(b,0,'alav',.9,{de:.08});gr(b,0,'pm2',.6);gr(b,.01,'estrondo',.3,{d:.5,r:1.6});nota(b,.05,57,.42);nota(b,.1,64,.4);nota(b,.17,69,.36);nota(b,.27,76,.28)}],
+ bad:[3,.62,.5,b=>{gr(b,0,'estrondo',1);gr(b,.03,'qmetal',.55);gr(b,.02,'qeletr',.4);for(let i=0;i<3;i++)tom(b,.7+i*.34,.24,466,.1,{p:[[1,1,.2],[3,.3,.2]],q:1.2});corda(b,0,37,.4,{d:2.8,a:.05})}],
+ vent:[3.2,.42,.4,b=>{gr(b,0,'porta',.55);gr(b,0,'alav',.5);gr(b,.18,'lvapor',.9,{d:2.5,a:.05,r:.85});for(let i=.18*R|0;i<b.length;i++)b[i]*=Math.pow(Math.max(0,1-(i/R-.18)/3),1.3)+.0;gr(b,2.2,'casco2',.25,{r:.6})}],
+ power:[4.4,.5,.5,b=>{gr(b,0,'alav',1);gr(b,.05,'estrondo',.5,{r:.8});gr(b,.3,'lreator',.55,{a:2.2,d:3.9});gr(b,1,'clique',.5);gr(b,1.35,'clique',.5,{r:.9});gr(b,1.7,'clique',.55,{r:1.1});nota(b,.9,45,.5);nota(b,1.2,57,.36);nota(b,1.5,64,.34);nota(b,1.8,69,.3);corda(b,1,57,.25,{d:3.2})}],
+ lose:[4,.3,.7,b=>{[[76,0],[72,.4],[69,.85],[64,1.4]].forEach(([m,t],i)=>nota(b,t,m-.35*i,.6-.08*i,{r:Math.pow(2,(m-.35*i-(m>66?73:61))/12)*1}));nota(b,1.2,57,.6,{rev:1,d:2.2});corda(b,.6,45,.18,{d:3.2});gr(b,2.1,'respira',.16,{de:1.2,d:1.1,r:.9})}],
+ steps:[4.9,.4,.6,b=>{for(let i=0;i<8;i++)gr(b,4.9-(1.2+i*.42)-.01,'pm'+(i*5%6),.8+.2*ru(),{r:.94+ru()*.1});inv(b)}],
+ laugh:[3.3,.3,.95,b=>{gr(b,.1,'riso2',.55,{r:.92});gr(b,.75,'riso',.9,{r:1.12});gr(b,1.5,'riso2',.3,{r:.8});inv(b)}],
+ door:[1.4,.34,.4,b=>gr(b,0,'porta',1,{r:1.08})],
+ final:[11,.42,.8,b=>{[[0,[45,52,57,60,64],69],[2.6,[41,48,57,60,65],72],[5.2,[43,50,55,59,67],74],[7.6,[48,55,60,64,67],76]].forEach(([t,c,m])=>{c.forEach((n,i)=>nota(b,t+i*.16,n,.42));nota(b,t+1.3,m,.4);corda(b,t,c[0],.3,{d:3.3,a:1});corda(b,t,c[3],.22,{d:3.3,a:1.2})})}],
+ casco:[3.6,.26,1,b=>{const k=ru()*4|0;gr(b,0,'casco'+k,1,{r:.42+ru()*.16,a:.15});gr(b,.1+ru(),'casco'+((k+1)%4),.35,{r:.36,a:.2});tom(b,0,1.6,62,.3,{to:50,q:3,at:.2})}],
+ pulso:[1,.5,.08,b=>gr(b,0,'coracao',1,{de:.25,d:.95})],
+ gota:[.55,.14,1,b=>gr(b,0,'gota',1)],
+ inverton:[3.4,.6,.8,b=>{gr(b,0,'estrondo',.9,{rev:1,d:1.9});gr(b,.2,'respira',.3,{rev:1,d:1.7});nota(b,0,49,.8,{rev:1,d:1.9});nota(b,0,56,.6,{rev:1,d:1.9});nota(b,0,61,.5,{rev:1,d:1.9});gr(b,1.9,'alav',.8);tom(b,1.9,1.4,46,.7,{to:30,q:3});corda(b,1.7,38,.4,{d:1.6,a:.05})}],
+ invertoff:[3,.55,.8,b=>{gr(b,0,'alav',.7,{rev:1});gr(b,.85,'estrondo',.7);gr(b,.86,'porta',.35);gr(b,1,'susto',.5);nota(b,.9,61,.5);nota(b,.98,65,.4);nota(b,1.08,68,.4)}],
+ alav:[.95,.45,.35,b=>gr(b,0,'alav',1)],
+ vidro:[1.35,.26,.25,b=>gr(b,0,'caneta',1)],
+ bomba:[3.6,.42,.3,b=>{gr(b,0,'clique',.7);gr(b,.1,'lbomba',.6,{a:1.4,d:3.3});gr(b,.9,'bolhas',.7);gr(b,1.4,'lagua',.5,{a:.8,d:2.2})}],
+ clarao:[4.2,.78,.9,b=>{gr(b,0,'estrondo',1,{r:.6});gr(b,0,'qvidro',.35,{r:.7});gr(b,0,'qfogo',.5,{r:.6});gr(b,.02,'lvapor',.6,{d:2.6,r:.7});for(let i=0;i<b.length;i++)b[i]*=Math.exp(-i/R*.9);nota(b,0,85,.3);nota(b,0,49,.6);inv(b)}],
+ bat:[1.4,.55,.1,b=>gr(b,0,'coracao',1)],
+ resp:[3.1,.24,.1,b=>gr(b,0,'respira',1)],
+ susto:[.66,.26,.3,b=>gr(b,0,'susto',1)],
+ faisca:[.5,.34,.3,b=>gr(b,0,'faisca',1,{r:.9+ru()*.2})],
+ bolha:[2.4,.24,.3,b=>gr(b,0,'bolhas',1)],
+ pano:[.6,.14,.08,b=>gr(b,0,'pano',1)],
+ passoinv:[.36,.32,.6,b=>gr(b,0,'pm'+(ru()*6|0),1,{rev:1})]};
+for(let i=0;i<6;i++){RE['m'+i]=[.36,.2,.26,b=>gr(b,0,'pm'+i,1)];RE['w'+i]=[.3,.22,.12,b=>gr(b,0,'pw'+i,1)];RE['i'+i]=[.36,.2,.4,b=>gr(b,0,'pm'+i,1,{rev:1})]}
+for(const m of QUEBRA)RE['q'+m]=[2.1,.46,.4,b=>gr(b,0,'q'+m,1)];
+/* camadas: [gravação, volume da gravação, volume da síntese por baixo] */
+const LR={tec:['ltec',.8,.35],corr:['lcorr',.8,.3],cama:['lcama',.8,.35],frio:['lfrio',.8,.3],vasto:['lvasto',.75,.45],reator:['lreator',.75,.5],fogo:['lfogo',1,0],vapor:['lvapor',1,0],furo:['lfuro',1,0],crio:['lcrio',.6,.7],hid:['lagua',.55,.6],bomba:['lbomba',.8,.2]};
+let pronto=false;
+function synth(k,so){if(FX[k]){const[s,pk,,f]=pronto&&!so&&RE[k]||FX[k],b=buf(s);f(b);return nivel(b,pk)}
+ const[s,pk,f]=LP[k],l=!so&&LR[k],g=l&&D[l[0]];if(!g)return laco(s,f,pk);const t=g.length/R-.56;return laco(Math.min(t,8),a=>{for(let i=0;i<a.length;i++)a[i]=g[i]*l[1];if(l[2]){const q=laco(s,f,pk);for(let i=0;i<a.length;i++)a[i]+=q[i%q.length]*l[2]}},pk)}
 
 /* ---- WebAudio ---- */
-let C=null,mas,amb,ecoP,ecoG,sP,sG,ligado=true,pausa=false,cache={},L={},pes=0,susto=25,bat=0,hAnt=-1,ult={},nVivos=0;
+let C=null,ger,mas,amb,ambF,mus,sM,ecoP,ecoG,sP,sG,ligado=true,pausa=false,cache={},L={},pes=0,susto=25,bat=0,hAnt=-1,ult={},nVivos=0,volE=1,volM=1,invt=false;
 const G=(v,to)=>{const q=C.createGain();q.gain.value=v;if(to)q.connect(to);return q};
 const ab=(d,n=1)=>{const b=C.createBuffer(n,d.length,R);b.getChannelData(0).set(d);return b};
 function pega(k){return cache[k]||(cache[k]=ab(synth(k)))}
@@ -497,45 +689,102 @@ function pega(k){return cache[k]||(cache[k]=ab(synth(k)))}
 /* (o convolver exige a mesma taxa do contexto) */
 function impulso(s,brilho){const R=C.sampleRate,n=s*R|0,b=C.createBuffer(2,n,R);brilho*=24000/R;for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0,e=0;for(let i=0;i<n;i++){const x=i/n;lp+=(rb()-lp)*(brilho*(1-x*.75));d[i]=lp*Math.pow(1-x,2.6)*(1+.35*Math.sin(TP*(310+c*17)*i/R)*Math.exp(-x*5))}for(let j=0;j<9;j++){const i=(.004+j*.0067*(1+ru()*.4)+c*.0013)*R|0;if(i<n)d[i]+=(j%2?-.5:.5)*(1-j/10)}for(let i=0;i<n;i++)e+=d[i]*d[i];e=Math.sqrt(e);for(let i=0;i<n;i++)d[i]/=e*1.3}return b}
 function init(){if(C){retoma();return}if(!ligado)return;try{C=new(window.AudioContext||window.webkitAudioContext)();
-  mas=G(0);const lim=C.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.22;const sai=G(.8,C.destination);mas.connect(lim);lim.connect(sai);amb=G(0,mas);
-  ecoP=C.createConvolver();ecoP.normalize=false;ecoP.buffer=impulso(.75,.55);ecoG=C.createConvolver();ecoG.normalize=false;ecoG.buffer=impulso(2.3,.38);sP=G(.8);sG=G(.15);sP.connect(ecoP);sG.connect(ecoG);ecoP.connect(mas);ecoG.connect(mas);
-  mas.gain.setTargetAtTime(.9,C.currentTime,.25);C.onstatechange=()=>{if(C.state==='interrupted'&&!document.hidden)setTimeout(retoma,300)};
-  /* o resto é calculado aos poucos, para não travar o primeiro toque */
-  const fila=[...Object.keys(LP),...Object.keys(FX)];(function prox(){const k=fila.shift();if(!k)return;try{LP[k]?camada(k):pega(k)}catch{}setTimeout(prox,16)})();retoma()}catch{C=null}}
-function camada(k){if(L[k])return;const s=C.createBufferSource(),q=G(0,amb);s.buffer=pega(k);s.loop=true;s.connect(q);if(k==='fogo'||k==='furo'||k==='vapor'||k==='volta'){const e=G(.25,sP);q.connect(e)}s.start(0,ru()*s.buffer.duration*.9);L[k]={s,g:q.gain,v:-1}}
+  ger=G(0);const lim=C.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=6;lim.attack.value=.004;lim.release.value=.22;const sai=G(.8,C.destination);ger.connect(lim);lim.connect(sai);mas=G(volE,ger);mus=G(0,ger);
+  ambF=C.createBiquadFilter();ambF.type='lowpass';ambF.frequency.value=16000;ambF.connect(mas);amb=G(0,ambF);
+  ecoP=C.createConvolver();ecoP.normalize=false;ecoP.buffer=impulso(.75,.55);ecoG=C.createConvolver();ecoG.normalize=false;ecoG.buffer=impulso(2.8,.36);sP=G(.8);sG=G(.15);sP.connect(ecoP);sG.connect(ecoG);ecoP.connect(mas);ecoG.connect(mas);
+  /* a trilha usa o eco longo, mas entra no próprio barramento */
+  sM=G(.55);const ecoM=C.createConvolver();ecoM.normalize=false;ecoM.buffer=impulso(4.2,.28);sM.connect(ecoM);ecoM.connect(mus);
+  ger.gain.setTargetAtTime(.9,C.currentTime,.25);C.onstatechange=()=>{if(C.state==='interrupted'&&!document.hidden)setTimeout(retoma,300)};
+  const ks=Object.keys(DD);if(ks.length)decodifica(ks);else prepara();
+  /* enquanto decodifica, o essencial já toca pela síntese */
+  if(ks.length){const q=['tick','m0','m1','m2','m3','w0','w1','w2','w3','get'];(function p(){const k=q.shift();if(k&&!pronto){pega(k);setTimeout(p,12)}})()}retoma()}catch(e){C=null}}
+/* base64 -> MP3 -> onda a R Hz. Forma com callback, para Safari antigo */
+function decodifica(ks){let n=0;(function prox(){const k=ks[n++];if(!k){pronto=true;const pre=cache;cache={};for(const l in L)troca(l);prepara();for(const q in pre)if(LP[q])delete pre[q];return}
+  let ab_;try{const t=atob(DD[k]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);ab_=u.buffer}catch{return setTimeout(prox,0)}
+  let foi=false;const segue=b=>{if(foi)return;foi=true;try{if(b)D[k]=ajusta(k,b.getChannelData(0),b.sampleRate)}catch{}DD[k]='';setTimeout(prox,2)};
+  try{const p=C.decodeAudioData(ab_,segue,()=>segue(null));p&&p.then&&p.then(segue,()=>segue(null))}catch{segue(null)}})()}
+function ajusta(k,s,sr){const q=sr/R,n=s.length/q|0,d=new Float32Array(n);for(let i=0;i<n;i++){const p=i*q,a=p|0;d[i]=q===1?s[i]:s[a]+((s[a+1]||0)-s[a])*(p-a)}
+  /* o MP3 acrescenta silêncio na frente: nos laços corta fixo, nos golpes corta até o primeiro som */
+  if(/^(l[a-z]{3}|co\d)/.test(k))return d.slice(.07*R|0,n-(.03*R|0));let m=0;for(const x of d)m=Math.max(m,Math.abs(x));let i=0;while(i<n&&Math.abs(d[i])<m*.012)i++;return d.slice(Math.max(0,i-40))}
+/* calcula o resto aos poucos, para não travar */
+function prepara(){const fila=[...Object.keys(LP),...Object.keys(FX)];(function prox(){const k=fila.shift();if(!k){if(pronto)for(const n in D)if(n[0]==='l'&&!/lvapor|lreator|lbomba|lagua/.test(n))delete D[n];return}try{LP[k]?camada(k):pega(k)}catch{}setTimeout(prox,14)})()}
+function fonte(k,rev){const s=C.createBufferSource();let b=pega(k);if(rev){b=cache['<'+k]||(cache['<'+k]=ab(Float32Array.from(b.getChannelData(0)).reverse()))}s.buffer=b;s.loop=true;return s}
+function camada(k){if(L[k])return;const s=fonte(k,invt),q=G(0,amb);s.connect(q);if(/fogo|furo|vapor|volta|bomba/.test(k)){const e=G(.25,sP);q.connect(e)}s.start(0,ru()*s.buffer.duration*.9);L[k]={s,q,g:q.gain,v:-1,rv:invt}}
+/* troca a onda de uma camada sem perder o volume (gravação pronta, ou mundo invertido) */
+function troca(k){const l=L[k];if(!l)return;const s=fonte(k,invt);s.playbackRate.value=l.s.playbackRate.value;s.connect(l.q);s.start(0,ru()*s.buffer.duration*.9);try{l.s.stop()}catch{}l.s.disconnect();l.s=s;l.rv=invt}
 /* muda o ganho só quando vale a pena: menos eventos por quadro */
-function vol(k,v,tc=.35){const l=L[k];if(!l)return;if(Math.abs(l.v-v)<.004&&!(v===0&&l.v!==0))return;l.v=v;l.g.setTargetAtTime(v,C.currentTime,tc)}
+function vol(k,v,tc=.35){const l=L[k];if(!l)return;if(v>0&&l.rv!==invt&&k!=='volta')troca(k);if(Math.abs(l.v-v)<.004&&!(v===0&&l.v!==0))return;l.v=v;l.g.setTargetAtTime(v,C.currentTime,tc)}
 function retoma(){if(C&&ligado&&!pausa&&C.state!=='running'){const p=C.resume();p&&p.catch&&p.catch(()=>{})}}
-function toca(k,v=1,r=1){if(!C||!ligado||!FX[k]||C.state!=='running')return;const n=C.currentTime;if(n-(ult[k]||-1)<(k==='dial'?.05:.02)||nVivos>14)return;ult[k]=n;
- const s=C.createBufferSource(),q=G(v,mas),e=G(FX[k][2],sP);s.buffer=pega(k);s.playbackRate.value=r;s.connect(q);q.connect(e);const e2=G(FX[k][2],sG);q.connect(e2);nVivos++;s.onended=()=>{nVivos--;for(const x of[s,q,e,e2])x.disconnect()};s.start()}
-const fx=k=>{try{toca(k,1,k==='tick'||k==='dial'?.96+Math.random()*.08:1)}catch{}};
-const SALA={dorm:'cama',eng:'tec',carga:'tec',corr:'tec','':'tec',lab:'frio',cry:'frio',ponte:'vasto',obs:'vasto',esc:'vasto'};
+/* o = {pan:-1..1, d:0 perto..1 longe} */
+function toca(k,v=1,r=1,o){if(!C||!ligado||!FX[k]||C.state!=='running')return;const n=C.currentTime;if(n-(ult[k]||-1)<(k==='dial'?.05:.02)||nVivos>16)return;ult[k]=n;
+ const s=C.createBufferSource(),nos=[s],lg=o&&o.d||0,ec=(pronto&&RE[k]||FX[k])[2]*(1+lg*1.5);let b=pega(k);if(invt&&/^(door|casco|gota|faisca|bad|vent|bomba|alav)$/.test(k))b=cache['<'+k]||(cache['<'+k]=ab(Float32Array.from(b.getChannelData(0)).reverse()));s.buffer=b;s.playbackRate.value=r;let u=s;
+ const liga=x=>{u.connect(x);nos.push(x);u=x};if(lg>.05){const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=9000*Math.pow(.09,lg);liga(f)}if(o&&o.pan&&C.createStereoPanner){const p=C.createStereoPanner();p.pan.value=cl(o.pan,-1,1);liga(p)}
+ const q=G(v*(1-.72*lg),mas);liga(q);const e=G(ec,sP),e2=G(ec,sG);q.connect(e);q.connect(e2);nos.push(e,e2);nVivos++;s.onended=()=>{nVivos--;for(const x of nos)x.disconnect()};s.start()}
+const fx=(k,o)=>{try{toca(k,o&&o.v||1,k==='tick'||k==='dial'?.94+Math.random()*.12:/^(door|alav|vidro|faisca)$/.test(k)?.95+Math.random()*.1:1,o)}catch{}};
+/* ---- inversão: a gravação da quebra corre para trás, presa ao progresso ---- */
+let Q=null;
+function quebra(h,mat,dt){const k='q'+(FX['q'+mat]?mat:'metal');
+ if(h>=0&&!Q){const s=C.createBufferSource(),q=G(0,mas),e=G(.35,sP),e2=G(.5,sG),b=cache['<'+k]||(cache['<'+k]=ab(Float32Array.from(pega(k).getChannelData(0)).reverse()));s.buffer=b;s.connect(q);q.connect(e);q.connect(e2);const p0=h*b.duration;s.start(0,p0);q.gain.setTargetAtTime(1,C.currentTime,.03);Q={s,q,e,e2,k,p:p0,d:b.duration,h,vel:0}}
+ else if(h>=0){Q.p+=Q.s.playbackRate.value*dt;const v=(h-Q.h)/Math.max(.001,dt);Q.vel+=(v-Q.vel)*Math.min(1,dt*8);Q.h=h;const r=cl(Q.d*Q.vel+(h*Q.d-Q.p)*2.5,.15,3);Q.s.playbackRate.value=r}
+ else if(Q){const x=Q,n=C.currentTime;Q=null;x.q.gain.cancelScheduledValues(n);x.q.gain.setTargetAtTime(0,n,x.h>.93?.06:.03);x.s.stop(n+.4);x.s.onended=()=>{for(const y of[x.s,x.q,x.e,x.e2])y.disconnect()};
+  /* soltou antes da hora: o objeto desaba de novo, agora para a frente */
+  if(x.h<.93&&x.h>.08){const s=C.createBufferSource(),q=G(.2+.5*x.h,mas),e=G(.3,sP);s.buffer=pega(x.k);s.playbackRate.value=1.15;s.connect(q);q.connect(e);s.start();s.onended=()=>{s.disconnect();q.disconnect();e.disconnect()}}}}
+/* ---- trilha: progressões próprias, piano e cordas gravados, sorteio de notas ---- 
+   bar segundos por acorde, dens notas de piano por acorde, oit oitavas do piano, p e c volumes, ac acordes em notas MIDI */
+const TR={
+ solidao:{bar:8.5,dens:3,p:.5,c:.2,ac:[[38,45,53,57,64],[34,41,50,57,60],[36,43,52,55,62],[33,40,48,52,59]],alta:[69,72,74,76,64]},
+ tensao:{bar:5,dens:5,p:.42,c:.34,base:1,ac:[[38,39,50,57],[38,45,51,56],[37,38,49,56],[36,42,51,55]],alta:[62,63,68,57]},
+ descoberta:{bar:6.5,dens:6,p:.46,c:.24,sobe:1,ac:[[41,48,57,64,67],[43,50,59,64,66],[45,52,59,64,71],[38,45,57,61,66]],alta:[69,71,73,76,78]},
+ tripulacao:{bar:7.5,dens:5,p:.52,c:.26,ac:[[43,50,59,62,66],[40,47,55,62,66],[36,48,55,59,64],[38,45,57,60,66]],alta:[71,74,76,78,69]},
+ inverso:{bar:6.5,dens:5,p:.6,c:.28,rev:1,ac:[[33,40,48,52,59],[36,43,52,55,62],[34,41,50,57,60],[38,45,53,57,64]],alta:[76,74,72,69,64]},
+ final:{bar:6.5,dens:8,p:.56,c:.38,ac:[[41,48,57,60,64],[43,50,59,62,67],[45,52,60,64,67],[36,43,55,64,67]],alta:[72,74,76,79,71]}};
+let tr={m:null,i:0,t:0,cord:[],notas:[]};
+const ondaNota=(pre,g)=>{const k=pre+g;if(cache[k])return cache[k];if(D[k])return pre==='co'?(cache[k]=ab(laco(Math.min(3.4,D[k].length/R-.56),a=>{for(let i=0;i<a.length;i++)a[i]=D[k][i]},.6))):(cache[k]=ab(D[k]));
+ const f=440*Math.pow(2,(g-69)/12);if(pre==='co')return cache[k]=ab(laco(3,a=>{for(let i=0;i<a.length;i++){const t=i/R;let y=0;for(let h=1;h<7;h++)y+=Math.sin(TP*f*h*t*(h%2?1:1.0015))/(h*h);a[i]=y*(1+.12*Math.sin(TP*5*t/1))}},.5));const b=buf(3.4);tom(b,0,3.4,f,1,{p:[[1,1,1],[2,.42,1.5],[3,.18,2.2],[4,.08,3]],q:4});return cache[k]=ab(nivel(b,.8))};
+function tecla(m,t,v,rev){const g=[37,49,61,73].reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a),s=C.createBufferSource(),q=G(0,mus),r=Math.pow(2,(m-g)/12);let b=ondaNota('pn',g);q.connect(sM);if(rev){const k='<pn'+g;b=cache[k]||(cache[k]=ab(Float32Array.from(b.getChannelData(0).subarray(0,2.4*R|0)).reverse()));q.gain.setValueAtTime(v,t);q.gain.setTargetAtTime(0,t+2.38/r,.02)}else{q.gain.setValueAtTime(v,t);q.gain.setTargetAtTime(0,t+2.6,.9)}
+ s.buffer=b;s.playbackRate.value=r;s.connect(q);s.onended=()=>{s.disconnect();q.disconnect()};s.start(t);s.stop(t+5)}
+function arco(m,t,d,v){const g=[36,57,69,76].reduce((a,c)=>Math.abs(c-m)<Math.abs(a-m)?c:a),s=C.createBufferSource(),q=G(0,mus),b=ondaNota('co',g);q.connect(sM);s.buffer=b;s.loop=true;s.playbackRate.value=Math.pow(2,(m-g)/12)*(1+(Math.random()-.5)*.003);s.connect(q);q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+Math.min(2.6,d*.4));q.gain.setValueAtTime(v,t+d-1);q.gain.linearRampToValueAtTime(0,t+d+2);s.onended=()=>{s.disconnect();q.disconnect()};s.start(t,Math.random()*b.duration);s.stop(t+d+2.1);return q}
+function musica(st){const n=C.currentTime;if(!st.mood||!TR[st.mood]||(!pronto&&Object.keys(DD).length)){if(tr.m){tr.m=null;mus.gain.setTargetAtTime(0,n,1.3)}return}
+ const alvo=volM*(st.talk?.42:1)*(st.inMenu?.55:1)*.52;if(tr.v!==alvo||!tr.m){tr.v=alvo;mus.gain.setTargetAtTime(alvo,n,st.talk?.35:1.2)}
+ if(tr.m!==st.mood){/* ~4 s: as cordas velhas saem enquanto as novas entram */for(const q of tr.cord)try{q.gain.cancelScheduledValues(n);q.gain.setTargetAtTime(0,n,1.3)}catch{}tr.cord=[];tr.notas=[];tr.t=n+(tr.m?1.2:.4);tr.m=st.mood;tr.i=Math.random()*4|0}
+ const T=TR[tr.m];if(tr.t<n-1)tr.t=n+.2;
+ if(n>tr.t-.3){const c=T.ac[tr.i++%T.ac.length],t=tr.t,B=T.bar*(.96+Math.random()*.08);tr.cord=[arco(c[0],t,B,T.c),arco(c[c.length>4?2:1]+(T.base?0:0),t+.3,B,T.c*.6)];if(c.length>3)tr.cord.push(arco(c[3]+(tr.m==='final'||tr.m==='descoberta'?12:0),t+.8,B-.8,T.c*.42));
+  /* piano: baixo do acorde, depois notas do acorde e da região alta, com silêncios */
+  const fila=[[0,c[0]+12,.8]];for(let i=1;i<T.dens;i++){if(Math.random()<.22)continue;const x=T.sobe?c[1+(i-1)%(c.length-1)]+(i>4?12:0):Math.random()<.45?T.alta[Math.random()*T.alta.length|0]:c[1+Math.random()*(c.length-1)|0]+(Math.random()<.4?12:0);fila.push([(i+(Math.random()-.5)*.35)*B/T.dens,x,.45+Math.random()*.4])}
+  if(T.base)for(let i=0;i<4;i++)fila.push([i*B/4+.02,c[0]+12,.3]);for(const[d,m,v]of fila)tr.notas.push([t+Math.max(0,d),m,v*T.p]);tr.t=t+B}
+ /* agenda só o que está por vir, para a troca de clima não deixar notas velhas */
+ for(let i=tr.notas.length;i--;)if(tr.notas[i][0]<n+.25){const[t,m,v]=tr.notas[i];tr.notas.splice(i,1);tecla(m,Math.max(n+.01,t),v,T.rev)}}
+const SALA={dorm:'cama',eng:'tec',carga:'tec',corr:'corr','':'corr',lab:'frio',cry:'frio',ponte:'vasto',obs:'vasto',esc:'vasto',cam:'tec',hid:'hid'};
 function tick(dt,st){if(!C||!ligado||C.state!=='running')return;const n=C.currentTime,N=st.near||{},z=k=>N[k]||0,viva=st.step>=3&&st.fuseOk!==false;
  const am=st.fora?0:st.inMenu?.3:1;if(tick.am!==am){tick.am=am;amb.gain.setTargetAtTime(am,n,st.fora?.5:.3)}
- if(st.fora){hAnt=-1;return}
+ musica(st);if(st.fora){hAnt=-1;if(Q)quebra(-1,'',dt);return}
+ /* mundo ao contrário: camadas invertidas, abafadas e um pouco mais lentas */
+ if(!!st.inv!==invt){invt=!!st.inv;ambF.frequency.setTargetAtTime(invt?950:16000,n,.4);for(const k in L){if(k==='volta')continue;if(L[k].v>.001)troca(k);L[k].s.playbackRate.setTargetAtTime(invt?.82:1,n,.5)}}
  /* sala: fundo próprio e tamanho do eco */
- const sa=SALA[st.room]||'tec';for(const k of['tec','cama','frio','vasto'])vol(k,k===sa?(viva?.2:.11):0,.7);
+ const sa=SALA[st.room]||'tec';for(const k of['tec','corr','cama','frio','vasto','hid'])vol(k,k===sa?(viva?.2:.11):0,.7);
  if(tick.sa!==st.room){tick.sa=st.room;const g=st.room==='esc'?1:sa==='vasto'?.45:st.room==='corr'||st.room==='carga'?.3:.12;sG.gain.setTargetAtTime(g,n,.4);sP.gain.setTargetAtTime(st.room==='dorm'?.4:.75,n,.4)}
- vol('reator',viva?.03+.3*z('reator'):0,.5);vol('fogo',.55*z('fogo'));vol('vapor',Math.min(.3,.3*z('duct')+.1*z('tanque')+.16*z('he')));vol('furo',.26*z('furo'));vol('contador',Math.min(.5,.5*z('agua')+.25*z('fuse')));vol('crio',.34*z('crio'));
- /* inversão: sobe com o progresso; cancelada, desce */
- const h=st.hold==null?-1:st.hold,v=L.volta;if(v){if(h>=0){vol('volta',.1+.26*h,.06);v.s.playbackRate.setTargetAtTime(.55+1.25*h,n,.05)}else if(hAnt>=0){vol('volta',0,hAnt>.93?.05:.22);v.s.playbackRate.setTargetAtTime(hAnt>.93?2.1:.3,n,.18)}}hAnt=h;
+ vol('bomba',st.near&&.3*z('bomba'));vol('reator',viva?.03+.3*z('reator'):0,.5);vol('fogo',.55*z('fogo'));vol('vapor',Math.min(.3,.3*z('duct')+.1*z('tanque')+.16*z('he')));vol('furo',.26*z('furo'));vol('contador',Math.min(.5,.5*z('agua')+.25*z('fuse')));vol('crio',.34*z('crio'));
+ /* inversão: a quebra volta atrás e um brilho sobe por baixo; cancelada, tudo desaba */
+ const h=st.hold==null?-1:st.hold,v=L.volta;quebra(h,st.mat,dt);if(v){if(h>=0){vol('volta',pronto?.03+.1*h:.1+.26*h,.06);v.s.playbackRate.setTargetAtTime(.55+1.25*h,n,.05)}else if(hAnt>=0){vol('volta',0,hAnt>.93?.05:.22);v.s.playbackRate.setTargetAtTime(hAnt>.93?2.1:.3,n,.18)}}hAnt=h;
  /* passos no ritmo das pernas */
- const pe=Math.floor((st.wphase||0)/Math.PI);if(st.moving>.05&&!st.inMenu){if(pe!==pes)toca((st.floor==='madeira'?'w':'m')+(pe&3),.35+.65*Math.min(1,st.moving),.95+Math.random()*.1)}pes=pe;
+ const pe=Math.floor((st.wphase||0)/Math.PI);if(st.moving>.05&&!st.inMenu){if(pe!==pes){let p;do p=Math.random()*6|0;while(p===tick.p);tick.p=p;toca((invt?'i':st.floor==='madeira'?'w':'m')+p,.35+.65*Math.min(1,st.moving),.93+Math.random()*.14,{pan:pe&1?.12:-.12})}}pes=pe;
  if(st.inMenu)return;
- if((susto-=dt)<0){susto=16+Math.random()*26;toca(Math.random()<.7?'casco':'gota',.25+Math.random()*.35,.8+Math.random()*.4)}
+ if((susto-=dt)<0){susto=16+Math.random()*26;{const c=Math.random()<.72;if(c&&pronto)delete cache.casco,delete cache['<casco'];toca(c?'casco':'gota',.35+Math.random()*.4,.85+Math.random()*.3,{pan:Math.random()*1.6-.8,d:.3+Math.random()*.4})}}
  if(st.s>=80&&(bat-=dt)<0){bat=1.5-(Math.min(100,st.s)-80)*.03;toca('pulso',.5+(st.s-80)*.02)}}
-return{init,fx,tick,synth,nomes:{fx:Object.keys(FX),laco:Object.keys(LP)},get ctx(){return C},get saida(){return mas},
- on(b){ligado=!!b;if(ligado){if(C){retoma();mas.gain.setTargetAtTime(.9,C.currentTime,.08)}}else if(C){mas.gain.setTargetAtTime(0,C.currentTime,.03);setTimeout(()=>{if(!ligado)C.suspend().catch(()=>{})},250)}},
+return{init,fx,tick,synth,moods:Object.keys(TR),materiais:QUEBRA,nomes:{fx:Object.keys(FX),laco:Object.keys(LP)},gravados:Object.keys(RE),get pronto(){return pronto},get ctx(){return C},get saida(){return ger},
+ /* volumes de 0 a 1, separados */
+ vol(o){if(o.efeitos!=null){volE=cl(o.efeitos,0,1);if(C)mas.gain.setTargetAtTime(volE,C.currentTime,.08)}if(o.musica!=null){volM=cl(o.musica,0,1);if(C&&tr.m)mus.gain.setTargetAtTime(volM*.52,C.currentTime,.08),tr.v=-1}return{musica:volM,efeitos:volE}},
+ on(b){ligado=!!b;if(ligado){if(C){retoma();ger.gain.setTargetAtTime(.9,C.currentTime,.08)}}else if(C){ger.gain.setTargetAtTime(0,C.currentTime,.03);setTimeout(()=>{if(!ligado)C.suspend().catch(()=>{})},250)}},
  suspend(){pausa=true;if(C&&C.state==='running')C.suspend().catch(()=>{})},resume(){pausa=false;retoma()}}
 })();
-/* ponte entre o jogo e o motor de som */
 function audio(){if(snd)Som.init()}
 function sfx(k){if(snd)Som.fx(k)}
 const sSt={near:{}},sRoom={};
-function somTick(dt){if(!snd)return;const q=sSt,N=q.near,here=roomOf();q.fora=mode!=='play';if(q.fora){Som.tick(dt,q);return}
+const MATS={foto:'vidro',fogo:'fogo',tanque:'agua',agua:'agua',ar:'gas',duct:'gas',he:'gelo',capa:'gelo',planta:'planta',fuse:'eletr',luz:'eletr',bomba:'agua',tele:'vidro',filtro:'gas',cama:'vidro'};
+function somTick(dt){if(!snd)return;const q=sSt,N=q.near,here=roomOf();q.fora=mode!=='play';if(q.fora){q.mood='solidao';Som.tick(dt,q);return}
  const pt=(k,on)=>{const o=B[k];if(!on){N[k]=0;return}let m=sRoom[k];if(m==null){m='';for(const j in ROOMS)if(inR(o.x,o.y,ROOMS[j],4))m=j;sRoom[k]=m}const d=clamp(1-gap(o)/300,0,1);N[k]=d*d*(m===here?1:.4)};
- for(const k of['fogo','tanque','duct','fuse'])pt(k,!S.ok[k]);pt('furo',S.step>=3&&!S.ok.furo);pt('agua',!S.ok.agua);pt('he',S.step>=6&&!S.ok.he);pt('reator',S.step>=3);pt('crio',!!S.fl.frio);
- const mx=joy.x||joy.y?Math.hypot(joy.x,joy.y):1;q.room=here;q.step=S.step;q.s=S.s;q.moving=P.w?Math.min(1,mx):0;q.wphase=P.w;q.floor=here==='dorm'?'madeira':'metal';q.fuseOk=!!S.ok.fuse;q.hold=holding&&tgt?tgt.u:-1;q.see=!!S.fl.see;q.inMenu=!!busy()&&!(cur&&cur.l);
+ for(const k of['fogo','tanque','duct','fuse'])pt(k,!S.ok[k]);pt('furo',S.step>=3&&!S.ok.furo);pt('agua',!S.ok.agua);pt('he',S.step>=6&&!S.ok.he);pt('reator',S.step>=3);pt('crio',!!S.fl.frio);pt('bomba',!!S.ok.bomba);
+ const mx=joy.x||joy.y?Math.hypot(joy.x,joy.y):1;q.room=here;q.step=S.step;q.s=S.s;q.moving=P.w?Math.min(1,mx):0;q.wphase=P.w;q.floor=here==='dorm'?'madeira':'metal';q.fuseOk=!!S.ok.fuse;q.hold=holding&&tgt?tgt.u:-1;q.see=!!S.fl.see;q.inMenu=!!busy()&&!(cur&&cur.l);q.talk=!!(cur&&cur.l)||!!talk.id;q.inv=inv.on;q.mat=tgt?MATS[tgt.id]||'metal':'metal';q.mood=S.step>8?'final':inv.on?'inverso':cur||S.fl.see&&S.step===7?'tripulacao':S.step<3?'solidao':S.s>80||!S.ok.fogo?'tensao':S.step===8?'tensao':'descoberta';
  for(const k in DOORS){const d=DOORS[k];if(d.a>.02&&!d.som){d.som=1;sfx('door')}else if(d.a<=0)d.som=0}
  Som.tick(dt,q)}
 
@@ -546,7 +795,7 @@ const box=(c,x,y,w,h,f,r)=>{c.fillStyle=f;rr(c,x,y,w,h,r);c.fill()};
 const shade=(h,a)=>{const n=parseInt(h.slice(1,7),16),f=i=>{const v=n>>i&255;return Math.round(a>0?v+(255-v)*a:v*(1+a))};return`rgb(${f(16)},${f(8)},${f(0)})`};
 let sd=11;const sr=()=>(sd=sd*16807%2147483647)/2147483647;
 const MS=.05,WH=28,map=mk(1000*MS,1440*MS);
-const FL={ponte:'#8d9a9c',dorm:'#a79e8e',lab:'#aebdbb',eng:'#808d8c',carga:'#8c9088',corr:'#98a5a4',esc:'#84939a',cry:'#a9c0c8',obs:'#6f7a86'};
+const FL={ponte:'#8d9a9c',dorm:'#a79e8e',lab:'#aebdbb',eng:'#808d8c',carga:'#8c9088',corr:'#98a5a4',esc:'#84939a',cry:'#a9c0c8',obs:'#6f7a86',cam:'#66747d',hid:'#7f8f7c'};
 function drawMap(){const c=map.getContext('2d');sd=11;c.setTransform(MS,0,0,MS,0,0);c.clearRect(0,0,1000,1440);
  const grad=(x0,y0,x1,y1,...st)=>{const q=c.createLinearGradient(x0,y0,x1,y1);st.forEach((a,i)=>q.addColorStop(i/(st.length-1),a));return q};
  // motores
@@ -560,7 +809,7 @@ function drawMap(){const c=map.getContext('2d');sd=11;c.setTransform(MS,0,0,MS,0
  for(let i=0;i<420;i++){const x=sr()*1000,y=sr()*1440;c.fillStyle=sr()<.5?'#ffffff09':'#00000016';c.fillRect(x,y,8+sr()*46,8+sr()*26)}c.strokeStyle='#00000045';c.lineWidth=1;for(let y=20;y<1400;y+=58){c.beginPath();c.moveTo(0,y+.5);c.lineTo(1000,y+.5);c.stroke();c.fillStyle='#ffffff12';c.fillRect(0,y+1,1000,1)}
  c.fillStyle='#00000050';for(let x=12;x<1000;x+=19)for(let y=26;y<1400;y+=58)c.fillRect(x,y,1.8,1.8);c.restore();
  const tex=(x,y,w,h,n)=>{for(let i=0;i<n;i++){c.fillStyle=sr()<.55?'#00000014':'#ffffff14';c.fillRect(x+sr()*w,y+sr()*h,.6+sr()*1.5,.6+sr()*1.5)}for(let i=0;i<n/70;i++){c.strokeStyle=sr()<.6?'#00000016':'#ffffff1c';c.lineWidth=.6;const a=x+sr()*w,b=y+sr()*h;c.beginPath();c.moveTo(a,b);c.lineTo(a+sr()*40-20,b+sr()*16-8);c.stroke()}};
- const order=['ponte','cry','obs','corr','dorm','lab','eng','carga','esc'];
+ const order=['ponte','cry','obs','corr','dorm','lab','eng','carga','cam','hid','esc'];
  for(const k of order){const[x,y,w,h,n]=ROOMS[k],f=FL[k];
   box(c,x-7,y-WH-7,w+14,h+WH+14,'#070d10',9);box(c,x-5,y-WH-5,w+10,h+WH+10,grad(x,0,x+w,0,'#5c7077','#34464d','#22323a'),8);
   // parede do fundo, vista de frente
@@ -783,9 +1032,9 @@ arca(o){const s=OB.set(o),g=s.add(new THREE.Group()),cr=new THREE.MeshStandardMa
   for(const x of[-1.2,1.2])for(const z of[-.5,.5])it.push([cyl(.1,.12,.12,14),MAT.steel,x,1.02,z],[cyl(.05,.05,.05,10),MAT.mint,x,1.13,z]);for(const x of[-1.5,-.95,.95,1.5])it.push([bevel(.1,.46,1.72,.03),MAT.metal,x,.13,0]);g.add(OB.merge(it));
   const cs=[];for(let i=0;i<9;i++)cs.push([new THREE.OctahedronGeometry(.16+(i*37%5)*.02),cr,-.7+i*.175,.84,Math.sin(i*2.3)*.28,i,i*2,0,1,1.5,1]);const crys=OB.merge(cs);g.add(crys);g.add(mesh(bevel(1.95,.24,1.3,.1),MAT.glass,0,.86,0,false));
   const ice=[];for(let i=0;i<14;i++){const a=i*2.4;ice.push([new THREE.DodecahedronGeometry(.09+(i%4)*.03),MAT.ice,-1.5+i*.23,.66+(i%3)*.12,(i%2?.78:-.7)+Math.sin(a)*.06,a,a,0,1.3,.45,1])}for(let i=0;i<8;i++)ice.push([new THREE.ConeGeometry(.035,.26,5),MAT.ice,-1.3+i*.37,.5,.86,3.14]);const ic=OB.merge(ice);g.add(ic);
-  const gl=glowSprite('#8ff5e6',2.6,.28);gl.position.y=1;g.add(gl);const F=OB.flow(g,7,()=>new THREE.Sprite(OB.smokeMat('#dff5f8',.2))),th=glowSprite('#bffbf0',3.2,0);th.position.y=.05;g.add(th);
-  return{group:s.group,update(u,dt,T,c){const hot=c.S.step===7&&!c.S.fl.frio?1:0;cr.emissiveIntensity=(hot?.45:1)+Math.sin(T*1.2)*.12;ic.scale.y=hot?.8:1;for(let i=0;i<7;i++){const k=obFr(T*.16+i/7),f=F[i];f.position.set(-1.5+i*.5,.55-k*.5,.9+k*.4);f.scale.setScalar(.35+k*.7);f.material.opacity=Math.sin(k*3.14)*.2}
-    if(c.arkT>0){const k=1-c.arkT;g.position.y=k*k*11;g.rotation.y=k*k*.5;th.material.opacity=Math.min(1,k*5)*.9}else{g.position.y=0;g.rotation.y=0;th.material.opacity=0;g.visible=c.S.step<8}}}},
+  const gl=glowSprite('#8ff5e6',2.6,.28);gl.position.y=1;g.add(gl);const pu=s.add(new THREE.Mesh(new THREE.CircleGeometry(1,30),obM.puddle));pu.rotation.x=-1.57;pu.position.set(0,.014,1);pu.visible=false;const F=OB.flow(g,7,()=>new THREE.Sprite(OB.smokeMat('#dff5f8',.2))),th=glowSprite('#bffbf0',3.2,0);th.position.y=.05;g.add(th);
+  return{group:s.group,update(u,dt,T,c){const hot=c.S.step===7&&!c.S.fl.frio?1:0;cr.emissiveIntensity=(hot?.45:1)+Math.sin(T*1.2)*.12;const mt=c.melt||0;cr.emissiveIntensity*=1-mt*.75;crys.scale.set(1-mt*.25,1-mt*.82,1-mt*.3);crys.position.y=mt*.6;ic.visible=mt<.9;ic.scale.set(1-mt*.05,(hot?.8:1)*(1-mt*.95),1);ic.position.y=mt*.12;gl.material.opacity=.28*(1-mt*.8);pu.visible=mt>.02;pu.scale.set(.4+mt*2,.2+mt*.95,1);for(let i=0;i<7;i++){const k=obFr(T*.16+i/7),f=F[i];f.position.set(-1.5+i*.5,.55-k*.5,.9+k*.4);f.scale.setScalar(.35+k*.7+mt*.5);if(mt>.02)f.position.y=.9+k*1.5*mt-k*.5*(1-mt);f.material.opacity=Math.sin(k*3.14)*(.2+mt*.25)}
+    if(c.arkT>0){const k=1-c.arkT;g.position.y=k*k*11;g.rotation.y=k*k*.5;th.material.opacity=Math.min(1,k*5)*.9}else{g.position.y=0;g.rotation.y=0;th.material.opacity=0;g.visible=!c.arkGone}}}},
 nav(o){const s=OB.set(o),s1=OB.screen((c,w,h)=>{OB.lines(c,w,h,9,'#7ff0d6')}),s2=OB.screen((c,w,h)=>{c.strokeStyle='#7ff0d6';c.lineWidth=3;for(const r of[24,44,66]){c.beginPath();c.ellipse(w/2,h/2,r*1.5,r,0,0,7);c.stroke()}c.fillStyle='#7ff0d6';c.beginPath();c.arc(w/2,h/2,14,0,7);c.fill();c.fillStyle='#ff8a70';c.fillRect(w*.72,h*.3,9,9)}),s3=OB.screen((c,w,h)=>{c.fillStyle='#ff8a70';for(let i=0;i<12;i++){const k=20+(i*47%80);c.fillRect(20+i*18,h-20-k,11,k)}OB.lines(c,w,h*.3,2,'#ffb199')});
   const it=[[bevel(3.9,.1,1.05,.03),MAT.black],[bevel(3.7,.62,.6,.06),MAT.steel,0,.08,-.1],[bevel(3.95,.09,.95,.03),MAT.dark,0,.68,0]];[[-1.27,0,s1],[0,0,s2],[1.27,0,s3]].forEach(([x,a,m])=>it.push([bevel(1.18,.07,.7,.025),MAT.dark,x,.82,-.14,.5,a],[OB.pl(1.06,.58),m,x+Math.sin(a)*.05,.925,-.12,-1.07,a]));
   for(let i=0;i<9;i++)it.push([cyl(.026,.03,.035,10),[MAT.mint,MAT.warm,MAT.red][i%3],-1.5+i*.375,.77,.37]);for(const x of[-.65,.65])it.push([bevel(.1,.05,.2,.02),MAT.black,x,.77,.3],[cyl(.018,.018,.2,8),MAT.metal,x,.8,.3,.3],[sph(.045,12),MAT.orange,x,.99,.36]);it.push([bevel(3.6,.03,.02,.006),MAT.mint,0,.5,.21]);for(let i=0;i<5;i++)it.push([bevel(.5,.3,.02,.008),MAT.dark,-1.45+i*.72,.14,.205]);s.fix(it);
@@ -820,12 +1069,67 @@ he(o){const s=OB.set(o,.55);s.fix([[bevel(1.6,.12,1.05,.03),MAT.dark],[cyl(.035,
   return{group:s.group,update(u){s.pose(u)}}},
 crio(o){const s=OB.set(o),led=new THREE.MeshStandardMaterial({color:'#0b2a26',emissive:'#7ff0d6',emissiveIntensity:.2,roughness:.4}),it=[[bevel(2.25,.14,1,.03),MAT.black],[bevel(2.15,.55,.92,.05),MAT.steel,0,.12,0],[bevel(.5,.95,.8,.05),MAT.white,.8,.3,0],[bevel(.32,.16,.02,.006),OB.screen((c,w,h)=>{c.fillStyle='#9ff3dc';c.font='600 64px Saira,sans-serif';c.fillText('0,001 K',16,105)}),.8,.95,.405],[bevel(.36,.05,.02,.008),led,.8,.8,.405],[bevel(1.2,.16,.02,.005),OB.label('CRIORREFRIGERADOR',400,56,'#e9efec','#22303a',34),-.35,.3,.465],[cyl(.035,.035,1.1,8),MAT.copper,.6,1.36,-.25,0,0,1.57],[cyl(.035,.035,.3,8),MAT.copper,-.72,1.06,-.25],[cyl(.035,.035,.3,8),MAT.copper,-.08,1.06,-.25]];const F=[];for(const x of[-.72,-.08]){it.push([cyl(.27,.27,.4,24),MAT.dark,x,.66,0],[OB.tor(.26,.025,24),MAT.metal,x,1.07,0,1.57],[cyl(.24,.24,.01,24),MAT.black,x,1.05,0]);const f=OB.merge([0,1,2,3,4].map(i=>[bevel(.2,.02,.08,.006),MAT.metal,Math.cos(i*1.257)*.12,0,Math.sin(i*1.257)*.12,.35,-i*1.257,0]));f.position.set(x,1.075,0);s.add(f);F.push(f)}s.fix(it);let v=0;
   return{group:s.group,update(u,dt,T,c){v+=((c.S.fl.frio?14:.6)-v)*Math.min(1,dt*.8);F[0].rotation.y+=v*dt;F[1].rotation.y-=v*dt;led.emissiveIntensity=c.S.fl.frio?2:.25+.2*Math.sin(T*2)}}},
+/* ---------- terceiro ato ---------- */
+portal(o){const s=OB.set(o),g=s.group,Y=1.3;
+  s.fix([[bevel(3.2,.16,1.1,.04),MAT.dark],[bevel(2.5,.05,1.16,.02),OB.warn(),0,.015,0],[bevel(1.9,.06,.9,.02),MAT.steel,0,.16,0],[OB.tor(1.2,.11,64),MAT.steel,0,Y,0],[OB.tor(1.2,.05,64),MAT.copper,0,Y,.1],[OB.tor(1.2,.05,64),MAT.copper,0,Y,-.1],[OB.tor(1.07,.016,64),MAT.mint,0,Y,.07],[OB.tor(1.07,.016,64),MAT.mint,0,Y,-.07]]);
+  const it=[];for(const k of[-1,1]){it.push([bevel(.36,2.15,.62,.05),MAT.white,k*1.42,.16,0],[bevel(.38,.3,.64,.03),MAT.dark,k*1.42,.16,0],[bevel(.38,.07,.64,.02),MAT.orange,k*1.42,1.95,0]);for(let i=0;i<6;i++)it.push([OB.tor(.13,.032,18),MAT.copper,k*1.42,.66+i*.19,.34],[OB.tor(.13,.032,18),MAT.copper,k*1.42,.66+i*.19,-.34]);for(const z of[-.34,.34])it.push([cyl(.075,.075,1.2,12),MAT.black,k*1.42,.55,z]);it.push([cyl(.05,.05,.5,10),MAT.rubber,k*1.3,2.25,.1,0,0,k*.9],[cyl(.04,.04,.5,10),MAT.copper,k*1.3,2.25,-.12,0,0,k*.9])}
+  for(let i=0;i<14;i++){const a=i/14*6.283;if(Math.abs(Math.cos(a))>.93)continue;it.push([bevel(.15,.19,.36,.025),MAT.dark,Math.cos(a)*1.3,Y+Math.sin(a)*1.3-.09,0]);it.push([OB.bolt,MAT.metal,Math.cos(a)*1.3,Y+Math.sin(a)*1.3,.18,1.57])}
+  s.fix(it);const pn=OB.label('CÂMARA DE INVERSÃO',512,64,'#d9ece7','#1b282d',40);for(const z of[-1,1])s.fix([[OB.pl(1.3,.16),pn,0,2.72,z*.19,0,z>0?0:Math.PI,0],[bevel(1.4,.24,.17,.03),MAT.dark,0,2.6,z*.1]]);
+  const sc=OB.screen((c,w,h)=>{OB.lines(c,w,h,6,'#9ff3dc')},128,128,1.3);for(const z of[-1,1])s.fix([[OB.pl(.22,.22),sc,1.42,1.78,z*.318,0,z>0?0:Math.PI,0]]);
+  const rings=[.98,.84,.68].map((r,i)=>{const R=OB.merge([[OB.tor(r,.022,56),MAT.metal],...[0,1,2].map(j=>{const a=j*2.094+i;return[bevel(.13,.07,.07,.015),i===1?MAT.orange:MAT.steel,Math.cos(a)*r,Math.sin(a)*r-.035,0]})]);R.position.y=Y;s.add(R);return R});
+  const vm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},k:{value:0}},vertexShader:'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p;uniform float t,k;void main(){float r=length(p)/1.05,a=atan(p.y,p.x);float w=sin(a*3.+r*9.-t*2.2)*.5+.5,v=sin(a*7.-r*17.-t*3.7)*.5+.5,c=smoothstep(.97,1.,sin(r*26.+t*5.));float e=smoothstep(1.,.82,r),m=.16+.5*w*w*v+.22*c+.5*pow(r,6.);vec3 q=mix(vec3(.35,1.,.84),vec3(1.,.66,.3),k);gl_FragColor=vec4(q*m*e*.75+vec3(.8)*pow(max(0.,1.-r),5.)*.4,1.);}'});
+  const ve=new THREE.Mesh(new THREE.CircleGeometry(1.05,48),vm);ve.position.y=Y;ve.renderOrder=3;s.add(ve);let ph=0,k=0;
+  return{group:g,update(u,dt,T,c){const d=c.inv?-1:1;ph+=dt*d;k+=((c.inv?1:0)-k)*Math.min(1,dt*3);vm.uniforms.t.value=ph;vm.uniforms.k.value=k;rings[0].rotation.set(Math.sin(ph*.5)*.1,Math.sin(ph*.4)*.16,ph*.5);rings[1].rotation.set(0,Math.sin(ph*.6+1)*.22,-ph*.8);rings[2].rotation.set(Math.sin(ph*.7)*.26,0,ph*1.2)}}},
+chave(o){const s=OB.set(o),lm=new THREE.MeshStandardMaterial({color:'#2a0b06',emissive:'#ff5a3c',emissiveIntensity:1,roughness:.4}),L=o.id==='ch1';
+  s.fix([[bevel(.84,.08,.74,.02),MAT.dark],[bevel(.5,.86,.42,.05),MAT.white,0,.08,0],[bevel(.52,.14,.44,.02),OB.warn(),0,.1,0],[bevel(.66,.14,.56,.04),MAT.steel,0,.92,0],[bevel(.05,.1,.42,.015),MAT.metal,-.1,1.05,0],[bevel(.05,.1,.42,.015),MAT.metal,.1,1.05,0],[cyl(.045,.045,.3,14),MAT.black,-.15,1.11,0,0,0,-1.57],[OB.pl(.34,.12),OB.label(L?'CHAVE A':'CHAVE B',256,90,'#1c282c','#d9a23f',58),0,.72,.213],[OB.pl(.34,.12),OB.label(L?'CHAVE A':'CHAVE B',256,90,'#1c282c','#d9a23f',58),0,.72,-.213,0,Math.PI],[cyl(.035,.035,.9,8),MAT.rubber,-.3,.05,-.2],[OB.tor(.16,.014,24),lm,0,.52,.214]]);
+  for(const x of[-.26,.26])for(const z of[-.21,.21])s.fix([[OB.bolt,MAT.metal,x,1.06,z]]);
+  const h=OB.merge([[bevel(.07,.62,.09,.02),MAT.metal,0,0,0],[cyl(.05,.05,.34,14),MAT.rubber,-.17,.62,0,0,0,-1.57],[cyl(.056,.056,.03,14),MAT.orange,-.185,.62,0,0,0,-1.57],[cyl(.056,.056,.03,14),MAT.orange,.155,.62,0,0,0,-1.57]]);h.position.y=1.11;s.add(h);const gl=glowSprite('#7ff0d6',1.2,0);gl.position.y=.6;gl.position.z=.3;s.add(gl);let a=0;
+  return{group:s.group,update(u,dt,T,c){a+=((c.held?1:0)-a)*Math.min(1,dt*9);h.rotation.x=lerp(-.75,.95,a);lm.emissive.setHex(a>.5?0x7ff0d6:0xff5a3c);lm.emissiveIntensity=a>.5?2.6:.7+.5*Math.sin(T*3);gl.material.opacity=a*.5}}},
+vidro(o){const s=OB.set(o),W_=o.w*U,H_=1.25,y0=.72;
+  s.fix([[bevel(W_,.07,.4,.02),MAT.dark],[bevel(.07,1.98,.08,.02),MAT.steel,-W_/2+.035,.05,0],[bevel(.07,1.98,.08,.02),MAT.steel,W_/2-.035,.05,0],[bevel(W_,.07,.09,.02),MAT.steel,0,1.98,0],[bevel(W_-.1,.06,.14,.015),MAT.metal,0,.64,0],[cyl(.014,.014,.14,8),MAT.orange,-.2,.715,.04,0,.5,1.57],[cyl(.014,.014,.14,8),MAT.mint,.12,.715,.03,0,-.3,1.57],[bevel(.13,.04,.06,.01),MAT.cloth,.4,.7,.03]]);
+  const gl=new THREE.Mesh(new THREE.BoxGeometry(W_-.14,H_,.025),MAT.glass);gl.position.y=y0+H_/2-.01;s.add(gl);
+  const D={vidro1:['Noa, comece','pelo fim.','Eu respondo antes.','Iara'],vidro2:['Cuide delas','mais um dia.','Ou menos um.','Tomé'],vidro3:['Olhe para o Sol','por mim.','Até ontem,','Davi']}[o.id];
+  const cv_=document.createElement('canvas');cv_.width=512;cv_.height=384;const tx=srgb(new THREE.CanvasTexture(cv_)),c2=cv_.getContext('2d');
+  const wr=L=>{c2.clearRect(0,0,512,384);c2.textBaseline='middle';c2.lineJoin='round';L.slice(0,4).forEach((t,i)=>{c2.save();c2.translate(26+i*5,50+i*94);c2.rotate(-.025);let z=52;do{c2.font='italic 500 '+z+'px "Bradley Hand","Segoe Print","Comic Neue","Saira Semi Condensed",cursive';z-=3}while(c2.measureText(t).width>465&&z>18);c2.shadowColor='#7ff0d6';c2.shadowBlur=12;c2.fillStyle='#dffcf4';c2.fillText(t,0,0);c2.restore()});tx.needsUpdate=true};wr(D);
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{m:{value:tx},w:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D m;uniform float w;void main(){vec4 c=texture2D(m,v);float l=floor((1.-v.y)*4.),p=(l+v.x)/4.,e=1.-w;float s=1.-smoothstep(e-.012,e+.004,p),h=(1.-smoothstep(0.,.02,abs(p-e)))*step(.002,w)*step(w,.998);gl_FragColor=vec4(c.rgb*c.a*(s*1.15+h*2.),1.);}'});
+  for(const k of[1,-1]){const p=new THREE.Mesh(OB.pl(W_-.2,H_-.1),m);p.position.set(0,y0+H_/2,k*.02);if(k<0)p.rotation.y=Math.PI;p.renderOrder=3;s.add(p)}let last=null;
+  /* write: 0 = texto inteiro, 1 = apagado; some do fim para o começo. ctx.text (opcional) troca a frase, linhas separadas por quebra */
+  return{group:s.group,update(u,dt,T,c){if(c.text&&c.text!==last){last=c.text;wr(last.split('\n'))}m.uniforms.w.value=c.write||0}}},
+bomba(o){const s=OB.set(o,.5);s.fix([[bevel(1.2,.1,1,.03),MAT.dark],[bevel(.5,.06,.8,.02),OB.warn(),-.3,.09,0],[cyl(.07,.07,1.25,14),MAT.teal,.48,.1,-.38],[cyl(.07,.07,1,14),MAT.teal,.5,1.3,-.38,0,0,1.57],[cyl(.1,.1,.07,14),MAT.metal,.48,.55,-.38]]);
+  s.pc(-.28,.14,0,[[cyl(.3,.3,.72,24),MAT.white],[cyl(.32,.32,.06,24),MAT.steel,0,.05,0],[cyl(.32,.32,.06,24),MAT.steel,0,.6,0],[sph(.3,20),MAT.white,0,.72,0,0,0,0,1,.5,1],...[0,1,2,3,4,5].map(i=>[bevel(.03,.44,.05,.008),MAT.metal,Math.cos(i*1.047)*.31,.13,Math.sin(i*1.047)*.31,0,-i*1.047,0])],{x:-.35,z:.25,rx:1.2,ry:.3,rz:.1});
+  s.pc(-.28,1,0,[[cyl(.1,.13,.14,14),MAT.orange],[cyl(.018,.018,.2,8),MAT.metal,0,.1,0]],{x:.1,z:.75});
+  s.pc(.2,.14,.05,[[cyl(.21,.21,.3,22),MAT.steel,0,.25,-.15,1.57],[cyl(.15,.15,.34,22),MAT.dark,0,.25,-.17,1.57],[OB.tor(.21,.025,22),MAT.copper,0,.25,.15]],{x:.45,z:.5});
+  const wh=s.pc(.2,.39,.24,[[OB.tor(.13,.018,22),MAT.orange],[bevel(.24,.025,.02,.005),MAT.orange,0,-.012,0],[bevel(.025,.24,.02,.005),MAT.orange,0,-.12,0]],{x:-.05,z:.85,rx:1.5});
+  s.pc(.48,.9,.05,[[cyl(.055,.055,.42,12),MAT.copper,0,0,-.42,1.57],[cyl(.08,.08,.05,12),MAT.metal,0,0,0,1.57]],{x:.75,z:.15});
+  s.pc(.5,.14,.32,[[bevel(.28,.62,.16,.03),MAT.white],[cyl(.09,.09,.02,20),MAT.black,0,.46,.08,1.57],[bevel(.012,.07,.012,.003),MAT.red,0,.46,.1,0,0,.5]],{x:.55,z:.7,rx:1.45,rz:.2});
+  const P_=s.add(new THREE.Mesh(new THREE.CircleGeometry(.9,26),obM.puddle));P_.rotation.x=-1.57;P_.position.set(.25,.013,.45);
+  return{group:s.group,update(u,dt,T){s.pose(u);P_.visible=u<.98;P_.scale.set((1-u)*1.15+.01,(1-u)*.7+.01,1);if(u>=1)wh.rotation.z=T*3}}},
+luz(o){const s=OB.set(o,.55),W_=.28,lm=new THREE.MeshStandardMaterial({color:'#2a2230',emissive:'#ff9ae2',emissiveIntensity:.02,roughness:.35});/* face para oeste (-X) */
+  s.fix([[bevel(.1,2.3,1.85,.03),MAT.dark,W_,.1,0],[cyl(.035,.035,2.3,8),MAT.copper,W_-.05,.1,-.98],[bevel(.3,.1,1.85,.02),MAT.steel,W_-.08,0,0]]);
+  for(let i=0;i<4;i++)s.pc(W_-.1,.28+i*.52,0,[[bevel(.1,.46,1.7,.02),MAT.white],...[-.6,-.36,-.12,.12,.36,.6].map(z=>[bevel(.03,.36,.18,.012),lm,-.05,.05,z]),[bevel(.03,.03,1.66,.006),MAT.metal,-.06,.215,0]],{x:-.25-s.r()*.5,z:-.7+i*.5,rx:(s.r()-.5)*.6,ry:s.r()*2,rz:1.35+s.r()*.3});
+  const gl=glowSprite('#ffb8ea',3.2,0);gl.position.set(-.3,1.3,0);s.add(gl);
+  return{group:s.group,update(u,dt,T,c){s.pose(u);const k=u>=1?1:u>.85?(Math.sin(T*40)>.2?.5:.05):.02;lm.emissiveIntensity=k*2.1;gl.material.opacity=k*.28}}},
+canteiro(o){const s=OB.set(o),W_=o.w*U,D_=o.h*U;
+  s.fix([[bevel(W_,.5,D_,.05),MAT.dark],[bevel(W_-.02,.07,D_-.02,.03),MAT.white,0,.48,0],[bevel(W_-.24,.05,D_-.24,.02),obM.soil,0,.52,0],[bevel(W_+.01,.05,D_+.01,.02),MAT.teal,0,.2,0],[cyl(.04,.04,W_-.2,10),MAT.copper,W_/2-.1,.62,-D_/2+.16,0,0,1.57],[OB.pl(.9,.2),OB.label('HORTA DO TOMÉ',360,80,'#26332c','#d8dccb',42),0,.32,D_/2+.008],...[-1.35,-.68,0,.68,1.35].map(x=>[cyl(.016,.016,1.25,6),MAT.metal,x,.56,0]),[cyl(.012,.012,W_-.3,6),MAT.metal,W_/2-.15,1.5,0,0,0,1.57],[cyl(.012,.012,W_-.3,6),MAT.metal,W_/2-.15,1.1,0,0,0,1.57]]);
+  /* 3 fileiras x 8 mudas: uma instância por folha */
+  const lg=new THREE.SphereGeometry(1,8,5);lg.scale(.11,.014,.05);lg.translate(.1,0,0);const n=24*6,lm=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.7}),I=new THREE.InstancedMesh(lg,lm,n),st=new THREE.InstancedMesh(cyl(.011,.015,1,6),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.8}),24),fr=new THREE.InstancedMesh(sph(.045,10),new THREE.MeshStandardMaterial({color:'#d9483a',roughness:.3}),16);I.castShadow=true;s.group.add(I,st,fr);I.frustumCulled=st.frustumCulled=fr.frustumCulled=false;
+  const Q=new THREE.Object3D(),C0=new THREE.Color('#7d6a42'),C1=new THREE.Color(),col=new THREE.Color(),pl=[];Q.rotation.order='YXZ';for(let j=0;j<3;j++)for(let i=0;i<8;i++)pl.push({x:-1.36+i*.39+(s.r()-.5)*.08,z:-.42+j*.42+(s.r()-.5)*.05,h:.3+(2-j)*.16+s.r()*.12,a:s.r()*6,t:s.r()*.3});let last=-1;
+  const pose=G=>{let L=0,F=0;pl.forEach((p,k)=>{let v=(G-p.t)/.7;v=v<0?0:v>1?1:v;v=v*v*(3-2*v);const h=p.h*(.45+.55*v),b=(1-v)*.75;Q.position.set(p.x,.56,p.z);Q.rotation.set(b*.6,p.a,b*.5);Q.scale.set(1,h,1);Q.updateMatrix();st.setMatrixAt(k,Q.matrix);st.setColorAt(k,col.copy(C0).lerp(C1.set('#5b8f4e'),v));const tx_=Math.sin(b*.55)*h;for(let i=0;i<6;i++){const a=p.a+i*2.4,f=.3+i*.14;Q.position.set(p.x+Math.cos(p.a)*tx_*f*-.6,.56+h*f*Math.cos(b*.6),p.z+Math.sin(p.a)*tx_*f*.6);Q.rotation.set(0,a,lerp(-1.25,.35,v));const z=lerp(.7,1.35-i*.1,v);Q.scale.set(z,lerp(.6,1,v),lerp(.45,1.25,v));Q.updateMatrix();I.setMatrixAt(L,Q.matrix);I.setColorAt(L++,col.copy(C0).lerp(C1.set(['#3f8a4a','#5fa75a','#86bd63'][(i+k)%3]),v))}if(k<16){Q.position.set(p.x+.07,.56+h*.72,p.z+.06);Q.rotation.set(0,0,0);Q.scale.setScalar(Math.max(.001,(v-.6)/.4));Q.updateMatrix();fr.setMatrixAt(F++,Q.matrix)}});for(const m of[I,st,fr]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}};pose(0);
+  return{group:s.group,update(u,dt,T,c){const G=c.garden||0;if(Math.abs(G-last)>.004){last=G;pose(G)}}}},
+holo(o){const s=OB.set(o),hm=new THREE.MeshBasicMaterial({color:'#4fe0c6',transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}),lm=new THREE.LineBasicMaterial({color:'#9ff3dc',transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false});
+  const sc=OB.screen((c,w,h)=>{c.strokeStyle='#2f8f80';c.lineWidth=1.5;for(let i=0;i<17;i++){c.beginPath();c.moveTo(i*w/16,0);c.lineTo(i*w/16,h);c.stroke()}for(let i=0;i<10;i++){c.beginPath();c.moveTo(0,i*h/9);c.lineTo(w,i*h/9);c.stroke()}},512,288,.8),p2=OB.screen((c,w,h)=>OB.lines(c,w,h,7,'#7ff0d6'),192,96,1.2);
+  const tb=new THREE.PlaneGeometry(2,1.02);tb.rotateX(-Math.PI/2);s.fix([[bevel(1.5,.12,.8,.03),MAT.dark],[bevel(1.1,.62,.55,.08),MAT.steel,0,.1,0],[bevel(2.28,.16,1.28,.05),MAT.white,0,.72,0],[bevel(2.3,.04,1.3,.015),MAT.mint,0,.775,0],[bevel(2.12,.03,1.14,.01),MAT.black,0,.875,0],[tb,sc,0,.908,0],[bevel(.55,.05,.2,.015),MAT.dark,-.6,.72,.66,.5],[OB.pl(.48,.15),p2,-.6,.786,.69,-1.07],[bevel(.55,.05,.2,.015),MAT.dark,.6,.72,-.66,-.5],[OB.pl(.48,.15),p2,.6,.786,-.69,-1.07,Math.PI]]);for(const x of[-1,1])for(const z of[-1,1])s.fix([[cyl(.03,.04,.05,10),MAT.mint,x*1.02,.9,z*.52]]);
+  /* miniatura da nave: proa para -X */
+  const H=new THREE.Group(),k=.044,V=[],it=[];for(const r in ROOMS){const[x,y,w,h]=ROOMS[r],a=[(y*U-17)*k,(x*U-12.5)*k,h*U*k,w*U*k],q=new THREE.BoxGeometry(a[2]*.97,.1,a[3]*.97);q.translate(a[0]+a[2]/2,.05,a[1]+a[3]/2);it.push([q,hm]);const e=new THREE.EdgesGeometry(q);V.push(...e.attributes.position.array)}H.add(OB.merge(it));const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(V,3));H.add(new THREE.LineSegments(lg,lm));const R_=B.reator||{x:190,y:806},hot=glowSprite('#ff6a4d',.3,.9);hot.position.set((R_.y*U-17)*k,.06,(R_.x*U-12.5)*k);H.add(hot);const wv=[0,1,2].map(()=>{const r=new THREE.Mesh(OB.tor(1,.006,48),new THREE.MeshBasicMaterial({color:'#ffb199',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));r.rotation.x=1.57;r.position.copy(hot.position);H.add(r);return r});H.position.y=1.2;s.add(H);
+  const bm=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,.3,4,1,true),new THREE.MeshBasicMaterial({color:'#4fe0c6',transparent:true,opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));bm.rotation.y=.785;bm.scale.set(1.25,1,.72);bm.position.y=1.06;s.add(bm);
+  /* a onda entra no reator em vez de sair: anéis que encolhem (só depois da análise) */
+  return{group:s.group,update(u,dt,T,c){const fo=!!c.S.fl.font;H.position.y=1.2+Math.sin(T*.9)*.02;H.rotation.y=Math.sin(T*.25)*.14;lm.opacity=.62+.12*Math.sin(T*7)*Math.sin(T*1.3);hot.visible=fo;hot.material.opacity=.55+.4*Math.sin(T*4);for(let i=0;i<3;i++){const q=1-obFr(T*.3+i/3);wv[i].visible=fo;wv[i].scale.setScalar(.03+q*.5);wv[i].material.opacity=(1-q)*.7}}}},
 halo(o){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:'#7ff0d6',transparent:true,opacity:.3,blending:THREE.AdditiveBlending,depthWrite:false}),R=[0,1].map(()=>{const r=new THREE.Mesh(OB.tor(1,.012,48),m);r.rotation.x=1.57;g.add(r);return r}),a=o.w*U*.62,b=o.h*U*.62;
   return{group:g,update(u,dt,T,c){for(let i=0;i<2;i++){const k=obFr(T*.35*(c.target?-3:1)+i/2);R[i].position.y=.08+k*1.7;R[i].scale.set(a,b,1)}m.opacity=.22+.1*Math.sin(T*2)+(c.target?.5*u+.2:0)}}}
 };
 /* corpo da sonda; também serve para a sonda em movimento */
 function obProbe3D(){const it=[[sph(.29,24),MAT.white],[cyl(.3,.3,.09,26),MAT.dark,0,-.045,0],[cyl(.302,.302,.02,26),MAT.mint,0,-.01,0],[cyl(.1,.1,.03,16),MAT.mint,0,0,.27,1.57],[cyl(.13,.13,.02,16),MAT.steel,0,0,.265,1.57]];for(let i=0;i<4;i++){const a=i*1.571+.4;it.push([cyl(.012,.018,.3,8),MAT.metal,Math.cos(a)*.27,.06,Math.sin(a)*.27,Math.sin(a)*1.2,0,-Math.cos(a)*1.2],[sph(.03,8),MAT.orange,Math.cos(a)*.55,.168,Math.sin(a)*.55])}it.push([cyl(.02,.02,.2,8),MAT.metal,0,.26,0],[cyl(.11,.02,.05,16),MAT.metal,0,.45,0]);const g=new THREE.Group();g.add(OB.merge(it));return g}
-function buildObject3D(o){const k=o.tab?'tablet':o.cr!=null?'berco':o.id==='nucleo'||o.id==='cama'?'halo':o.id;const f=OBM[k];if(!f)return{group:new THREE.Group(),update(){}};const r=f(o);r.group.name=o.id;return r}
+function buildObject3D(o){const k=o.tab?'tablet':o.cr!=null?'berco':o.id==='nucleo'||o.id==='cama'?'halo':/^ch[12]$/.test(o.id)?'chave':/^vidro/.test(o.id)?'vidro':o.id;const f=OBM[k];if(!f)return{group:new THREE.Group(),update(){}};const r=f(o);r.group.name=o.id;return r}
 /* ---------- Personagens, sonda, espaço e casco ---------- */
 /* junta várias formas numa malha só, com cor por vértice: menos chamadas de desenho */
 const acM4=new THREE.Matrix4(),acQ=new THREE.Quaternion(),acE=new THREE.Euler();
@@ -964,12 +1268,12 @@ const wallT=srgb(tex3(512,640,wallC)),wallB=tex3(256,320,(c,w,h)=>{c.fillStyle='
 const roofT=srgb(wtex(512,(c,w)=>{c.fillStyle='#7d8f94';c.fillRect(0,0,w,w);for(let i=0;i<26;i++){const v=110+Math.random()*50|0;c.fillStyle=`rgba(${v},${v+14},${v+18},.6)`;c.fillRect((Math.random()*8|0)*64,(Math.random()*8|0)*64,64*(1+Math.random()*2|0),64)}c.strokeStyle='#1d2a2e99';c.lineWidth=2;for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*64,0);c.lineTo(i*64,w);c.moveTo(0,i*64);c.lineTo(w,i*64);c.stroke()}spk(c,6000,w,.05)}));
 const aoT=tex3(64,64,c=>{const q=c.createLinearGradient(0,0,0,64);q.addColorStop(0,'#000000b8');q.addColorStop(.35,'#0000004a');q.addColorStop(1,'#0000');c.fillStyle=q;c.fillRect(0,0,64,64)}),aoM=new THREE.MeshBasicMaterial({map:aoT,transparent:true,depthWrite:false});
 const planeUV=(w,d,s)=>{const q=new THREE.PlaneGeometry(w,d);q.rotateX(-Math.PI/2);const u=q.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w/s,u.getY(i)*d/s);return q};
-const HW=2.7,WT=.3,WTint={ponte:'#9fb0b8',dorm:'#d2bfa4',lab:'#dbe8e6',eng:'#a9b3ab',carga:'#aeb3a4',corr:'#b9c7c6',esc:'#9dafb8',cry:'#c2dbe4',obs:'#8b95a8'};
-const FLR={dorm:[woodT,2.6,null,'#c9b8a0',.7,.0],lab:[tileT,2,null,'#dfe8e6',.35,.1]},R3D={};
+const HW=2.7,WT=.3,WTint={ponte:'#9fb0b8',dorm:'#d2bfa4',lab:'#dbe8e6',eng:'#a9b3ab',carga:'#aeb3a4',corr:'#b9c7c6',esc:'#9dafb8',cry:'#c2dbe4',obs:'#8b95a8',cam:'#6d7a88',hid:'#7f9c86'};
+const FLR={dorm:[woodT,2.6,null,'#c9b8a0',.7,.0],lab:[tileT,2,null,'#dfe8e6',.35,.1],hid:[tileT,2,null,'#8ba392',.28,.1]},R3D={};
 const textPlane=(t,w,h,col,px=90)=>{const q=srgb(tex3(1024,Math.round(1024*h/w),(c,W_,H_)=>{c.fillStyle=col;c.font=`500 ${px}px Saira,"Avenir Next",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,W_/2,H_/2)}));const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:q,transparent:true,depthWrite:false}));return m};
 const stripM={};
 function seg(mat,len,vert){const G=new THREE.BoxGeometry(vert?WT:len,1,vert?len:WT);G.translate(0,.5,0);const u=G.attributes.uv,n=G.attributes.normal;for(let i=0;i<u.count;i++)if(Math.abs(n.getY(i))<.5)u.setXY(i,u.getX(i)*(Math.abs(n.getX(i))>.5===vert?len/2:.15),u.getY(i));else u.setXY(i,.02,.02);const m=new THREE.Mesh(G,mat);m.castShadow=m.receiveShadow=true;return m}
-for(const k in ROOMS){const[x,y,w,h,name]=ROOMS[k].map((v,i)=>i<4?v*U:v),grp=new THREE.Group(),F=FLR[k]||[plateT,2,plateB,{eng:'#9aa6a2',carga:'#a2a698',esc:'#93a2a8',cry:'#b4cdd6',obs:'#7b8596',ponte:'#8797a0',corr:'#a4b2b1'}[k],.5,.45];sc3.add(grp);
+for(const k in ROOMS){const[x,y,w,h,name]=ROOMS[k].map((v,i)=>i<4?v*U:v),grp=new THREE.Group(),F=FLR[k]||[plateT,2,plateB,{eng:'#9aa6a2',carga:'#a2a698',esc:'#93a2a8',cry:'#b4cdd6',obs:'#7b8596',ponte:'#8797a0',corr:'#a4b2b1',cam:'#566270'}[k],.5,.45];sc3.add(grp);
  const fl=new THREE.Mesh(planeUV(w,h,F[1]),new THREE.MeshStandardMaterial({map:F[0],color:F[3],roughness:F[4],metalness:F[5],roughnessMap:F[2]?null:scuff,bumpMap:F[2],bumpScale:F[2]?1.2:0}));fl.position.set(x+w/2,0,y+h/2);fl.receiveShadow=true;grp.add(fl);
  const wm=new THREE.MeshStandardMaterial({map:wallT,bumpMap:wallB,bumpScale:1.5,color:WTint[k],roughness:.62,metalness:.25}),sides=[];
  // lados: n, s, w, e; cada um com vãos de porta
@@ -982,8 +1286,8 @@ for(const k in ROOMS){const[x,y,w,h,name]=ROOMS[k].map((v,i)=>i<4?v*U:v),grp=new
  // rodapé sombreado: dá peso aos cantos
  for(const[px,pz,L,ry]of[[x+w/2,y+.35,w,0],[x+w/2,y+h-.35,w,Math.PI],[x+.35,y+h/2,h,Math.PI/2],[x+w-.35,y+h/2,h,-Math.PI/2]]){const G=new THREE.PlaneGeometry(L,.7);G.rotateX(-Math.PI/2);const m=new THREE.Mesh(G,aoM);m.position.set(px,.012,pz);m.rotation.y=ry;m.renderOrder=1;grp.add(m)}
  // fita de luz no alto da parede do fundo
- const sm=stripM[k]=new THREE.MeshStandardMaterial({color:'#0c1214',emissive:k==='dorm'?'#ffd7a0':k==='eng'||k==='carga'?'#ffe2b8':'#c8f4f4',emissiveIntensity:0});const st3=new THREE.Mesh(new THREE.BoxGeometry(w-.6,.06,.05),sm);st3.position.set(x+w/2,2.42,y+.04);if(k!=='ponte'&&k!=='obs')grp.add(st3);
- if(name&&k!=='ponte'&&k!=='obs'){const sg=textPlane(name,2.2,.36,'#20343a',120);sg.position.set(k==='dorm'?x+6.1:k==='eng'?x+1.35:k==='esc'?x+2.4:x+w/2,2.05,y+.03);grp.add(sg);sides[0].sign=sg}
+ const sm=stripM[k]=new THREE.MeshStandardMaterial({color:'#0c1214',emissive:k==='dorm'?'#ffd7a0':k==='eng'||k==='carga'?'#ffe2b8':k==='hid'?'#e9ffd9':k==='cam'?'#a9c4ff':'#c8f4f4',emissiveIntensity:0});const st3=new THREE.Mesh(new THREE.BoxGeometry(w-.6,.06,.05),sm);st3.position.set(x+w/2,2.42,y+.04);if(k!=='ponte'&&k!=='obs')grp.add(st3);
+ if(name&&k!=='ponte'&&k!=='obs'){const sg=textPlane(name,2.2,.36,'#20343a',120);sg.position.set(k==='dorm'?x+6.1:k==='eng'?x+1.35:k==='esc'?x+2.4:k==='hid'?x+3.7:x+w/2,2.05,y+.03);grp.add(sg);sides[0].sign=sg}
  // teto: some quando alguém entra
  const rf=new THREE.Group(),rm_=new THREE.MeshStandardMaterial({map:roofT,roughness:.6,metalness:.55,color:'#8fa2a8',transparent:true}),pl=new THREE.Mesh(planeUV(w+WT*2,h+WT*2,4),rm_);pl.receiveShadow=true;rf.add(pl);const deco=[];for(let i=0;i<4;i++){const m=mesh(bevel(.6+Math.random()*1.2,.18+Math.random()*.2,.5+Math.random()*.9,.05),rm_,(Math.random()-.5)*(w-2),0,(Math.random()-.5)*(h-2));rf.add(m)}if(name){const t3=textPlane(name,Math.min(w*.8,4.6),.8,'#dfe9e6',104);t3.rotation.x=-Math.PI/2;t3.position.set(0,.42,0);t3.material.opacity=.85;rf.add(t3)}
  rf.position.set(x+w/2,HW,y+h/2);sc3.add(rf);R3D[k]={grp,sides,rf,rm:rm_,open:0,x,y,w,h,strip:sm,st3}}
@@ -997,7 +1301,13 @@ const flat=(mat,x,z,w,d,y=.015)=>{const m=new THREE.Mesh(planeUV(w,d,1),mat);m.p
  for(const x of[11.25,13.75]){const s=new THREE.Mesh(new THREE.BoxGeometry(.05,.02,16.6),stripM.corr);s.position.set(x,.02,16.5);R3D.corr.grp.add(s)}
  // canos na Engenharia e na Carga
  for(const[k,x0,x1,z]of[['eng',2.1,4.3,17.14],['eng',7.9,9.9,17.14],['carga',17.3,20.8,17.14]])for(let i=0;i<3;i++){const c=mesh(cyl(.06+i*.015,.06+i*.015,x1-x0,12),[MAT.copper,MAT.metal,MAT.orange][i],x0,2.15-i*.2,z);c.rotation.z=-Math.PI/2;c.userData.hi=1;R3D[k].grp.add(c)}
- // ventilador no piso do corredor
+ // Câmara: marcas circulares no piso, duas setas em sentidos opostos
+ {const mk_=srgb(tex3(512,512,c=>{c.translate(256,256);c.strokeStyle='#9ff3dcd0';c.lineWidth=5;for(const r of[238,214,120]){c.beginPath();c.arc(0,0,r,0,TAU);c.stroke()}c.lineWidth=3;for(let i=0;i<72;i++){const a=i*TAU/72,r=i%6?204:190;c.beginPath();c.moveTo(Math.cos(a)*r,Math.sin(a)*r);c.lineTo(Math.cos(a)*212,Math.sin(a)*212);c.stroke()}for(const[r,s,q]of[[166,1,'#9ff3dce0'],[144,-1,'#ffb46ee0']]){c.strokeStyle=c.fillStyle=q;c.lineWidth=7;c.beginPath();c.arc(0,0,r,s>0?.3:3.4,s>0?2.7:5.9);c.stroke();const a=s>0?2.72:3.38,X=Math.cos(a)*r,Y=Math.sin(a)*r;c.save();c.translate(X,Y);c.rotate(a+(s>0?Math.PI/2:-Math.PI/2));c.beginPath();c.moveTo(20,0);c.lineTo(-6,-13);c.lineTo(-6,13);c.fill();c.restore()}})),m=new THREE.Mesh(planeUV(3.5,3.5,3.5),new THREE.MeshStandardMaterial({map:mk_,transparent:true,roughness:.6,emissive:'#ffffff',emissiveMap:mk_,emissiveIntensity:.16,depthWrite:false}));m.position.set(3.5,.014,31);m.receiveShadow=true;m.renderOrder=1;R3D.cam.grp.add(m);
+  for(let i=0;i<4;i++){const c=mesh(cyl(.05,.05,6.4,10),i%2?MAT.copper:MAT.rubber,1.12,1.7+i*.14,26.3);c.rotation.x=Math.PI/2;c.userData.hi=1;R3D.cam.grp.add(c)}}
+ // Hidroponia: canos de irrigação, umidade no piso e vasos no rodapé
+ {for(let i=0;i<3;i++){const c=mesh(cyl(.055,.055,4.7,12),[MAT.teal,MAT.copper,MAT.teal][i],19.15,2.32-i*.17,26.15);c.rotation.z=-Math.PI/2;c.userData.hi=1;R3D.hid.grp.add(c)}for(const z of[28.9,29.9,30.9]){const c=mesh(cyl(.03,.03,.5,8),MAT.teal,23.86,1.9,z);c.userData.hi=1;R3D.hid.grp.add(c)}
+  const wet=new THREE.MeshStandardMaterial({color:'#1c2c28',roughness:.06,metalness:.3,transparent:true,opacity:.26,depthWrite:false});for(const[x,z,a,b]of[[20.2,31.2,1,.55],[22.4,28.1,.7,.4],[19.9,28.9,.5,.35]]){const q=new THREE.Mesh(new THREE.CircleGeometry(1,28),wet);q.rotation.x=-Math.PI/2;q.position.set(x,.013,z);q.scale.set(a,b,1);q.receiveShadow=true;q.renderOrder=1;R3D.hid.grp.add(q)}
+  const lf=new THREE.InstancedMesh((()=>{const q=new THREE.SphereGeometry(1,8,5);q.scale(.13,.02,.06);q.translate(.12,0,0);return q})(),new THREE.MeshStandardMaterial({color:'#5d8a58',roughness:.8}),54);let n=0;const q=new THREE.Object3D();for(const[x,z]of[[21.4,32.72],[22.4,32.72],[23.3,32.72]]){const t=mesh(bevel(.55,.3,.3,.04),MAT.white,x,.0,z);R3D.hid.grp.add(t);for(let i=0;i<18;i++){q.position.set(x+(Math.random()-.5)*.35,.34+Math.random()*.34,z-.02);q.rotation.set(0,Math.random()*TAU,Math.random()*.9-.3);q.scale.setScalar(.8+Math.random()*.7);q.updateMatrix();lf.setMatrixAt(n++,q.matrix)}}lf.castShadow=true;R3D.hid.grp.add(lf)}
  }
 const fan=new THREE.Group();{const b=mesh(cyl(.45,.45,.05,28),MAT.black,0,0,0,false);fan.add(b);const h=new THREE.Group();for(let i=0;i<5;i++){const a=mesh(new THREE.BoxGeometry(.36,.012,.13),MAT.metal,0,.06,0,false);a.geometry.translate(.2,0,0);a.rotation.set(.35,i*TAU/5,0);h.add(a)}fan.add(h);fan.userData.h=h;fan.position.set(12.5,.005,14);R3D.corr.grp.add(fan)}
 /* cápsulas, caixas e cadeira do piloto */
@@ -1013,7 +1323,7 @@ const D3={};for(const k in DOORS){const r=DOORS[k].r.map(v=>v*U),v=r[3]>r[2],L=v
  const ld=mesh(new THREE.BoxGeometry(.06,.3,.03),new THREE.MeshStandardMaterial({color:'#111',emissive:'#ff5a3c',emissiveIntensity:2}),L/2+.05,1.2,T_*.48+.01,false),ld2=ld.clone();ld2.position.z*=-1;G.add(ld,ld2);
  const pn=[-1,1].map(s=>{const p=new THREE.Group(),b=mesh(bevel(L/2-.02,2.3,.16,.04),std('#a9b8b6',.5,.45));p.add(b);p.add(mesh(new THREE.BoxGeometry(L/2-.25,.5,.18),MAT.dark,0,1.45,0,false));p.add(mesh(new THREE.BoxGeometry(L/2-.16,.07,.18),MAT.yellow,0,.55,0,false));p.userData.s=s;G.add(p);return p});sc3.add(G);D3[k]={G,pn,ld,ld2,L,jam,h:1}}
 /* luzes de emergência */
-const LAMPS=[[240,362,'dorm'],[760,362,'lab'],[240,682,'eng'],[760,682,'carga'],[500,322,'corr'],[443,640,'corr'],[500,985,'corr'],[330,160,'ponte'],[500,1042,'esc'],[180,82,'cry'],[730,240,'obs']],CEIL=[['dorm',175,470,1],['dorm',315,500,1],['lab',690,470],['lab',830,480],['eng',175,800,1],['eng',310,830,1],['carga',690,810,1],['carga',835,810,1],['corr',500,400],['corr',500,620],['corr',500,850],['ponte',420,160],['ponte',580,160],['esc',390,1180],['esc',610,1180],['cry',180,170],['obs',820,170]];
+const LAMPS=[[240,362,'dorm'],[760,362,'lab'],[240,682,'eng'],[760,682,'carga'],[500,322,'corr'],[443,640,'corr'],[500,985,'corr'],[330,160,'ponte'],[500,1042,'esc'],[180,82,'cry'],[730,240,'obs'],[60,1042,'cam'],[940,1042,'hid']],CEIL=[['dorm',175,470,1],['dorm',315,500,1],['lab',690,470],['lab',830,480],['eng',175,800,1],['eng',310,830,1],['carga',690,810,1],['carga',835,810,1],['corr',500,400],['corr',500,620],['corr',500,850],['ponte',420,160],['ponte',580,160],['esc',390,1180],['esc',610,1180],['cry',180,170],['obs',820,170],['cam',140,1110],['cam',140,1250],['hid',830,1130,1],['hid',870,1250]];
 const redM=new THREE.MeshStandardMaterial({color:'#2a0b06',emissive:'#ff4a2e',emissiveIntensity:2});for(const[x,y,k]of LAMPS){const m=mesh(bevel(.34,.14,.12,.03),redM,x*U,2.16,y*U+.06,false);m.userData.hi=1;R3D[k].grp.add(m)}
 const hemi=new THREE.HemisphereLight('#bfe0ea','#3a4a4c',.1),key=new THREE.DirectionalLight('#eaf6ff',.1),spot=new THREE.SpotLight('#f4fbff',40,13,.78,.95,1.35),sun=new THREE.DirectionalLight('#9fe6dc',.14);
 key.castShadow=spot.castShadow=true;key.shadow.mapSize.set(1024,1024);spot.shadow.mapSize.set(512,512);{const c=key.shadow.camera;c.left=c.bottom=-9;c.right=c.top=9;c.near=1;c.far=26}key.shadow.bias=-.0006;key.shadow.normalBias=.03;spot.shadow.bias=-.002;spot.shadow.camera.near=.2;
@@ -1026,6 +1336,8 @@ const M3={};for(const o of O){const m=buildObject3D(o);m.group.position.set(o.x*
 const LOOK=AC_CREW;
 const hero=buildHuman3D(LOOK.noa);sc3.add(hero.group);
 const crewG=['iara','tome','davi'].map(n=>{const h=buildHuman3D(LOOK[n]);h.fx=ghostify(h);h.group.visible=false;sc3.add(h.group);return h});let crewS=null,heroG=null;
+/* eu do passado, com contorno âmbar */
+const past3=buildHuman3D(AC_CREW.noa);{const om=new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position+normal*.022,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(1.,.62,.24,.85);}'}),L=[];past3.group.traverse(m=>{if(m.isMesh)L.push(m)});for(const m of L){const k=new THREE.Mesh(m.geometry,om);k.castShadow=false;m.add(k)}const gl=glowSprite('#ffa24a',2.6,.22);gl.position.y=.9;past3.group.add(gl)}past3.group.visible=false;sc3.add(past3.group);
 const prb=buildProbe3D();prb.group.visible=false;sc3.add(prb.group);
 const fps=[];for(let i=0;i<12;i++){const f=buildFootprint3D();f.visible=false;sc3.add(f);fps.push(f)}
 /* trilha da sonda */
@@ -1066,7 +1378,7 @@ function update(dt){if(mode!=='play'){somTick(dt);return}
  for(let i=timers.length;i--;){const t=timers[i];if((t[0]-=dt)<=0){timers.splice(i,1);t[1]()}}
  // energia: o reator recarrega, o duto rompido desperdiça
  if(S.step>=3&&!S.ok.fogo&&!busy()&&S.s<90){const q=S.s|0;S.s+=.5*dt;if((S.s|0)!==q)hud()}
- if(S.step>=3&&S.ok.fuse&&S.ok.fogo&&S.e<100&&!holding){const q=S.e|0;S.e=Math.min(100,S.e+(S.ok.duct?3:1)*dt);if((S.e|0)!==q)hud()}
+ if(S.step>=3&&S.ok.fuse&&S.ok.fogo&&S.e<100&&!holding&&!conta.on){const q=S.e|0;S.e=Math.min(100,S.e+(S.ok.duct?3:1)*dt);if((S.e|0)!==q)hud()}
  // andar
  let x=joy.x,y=joy.y;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;
  [x,y]=turn(x,y);if(keys.z)cam.yaw+=dt*1.6;if(keys.x)cam.yaw-=dt*1.6;if(busy())x=y=0;else if(P.path&&P.path.length){const q=P.path[0],dx=q[0]-P.x,dy=q[1]-P.y,d=Math.hypot(dx,dy);if(d<5)P.path.shift();else{x=dx/d;y=dy/d}}
@@ -1090,23 +1402,24 @@ function update(dt){if(mode!=='play'){somTick(dt);return}
  if(S.step>=6){em(B.capa,7,()=>part(B.capa.x+18,B.capa.y+rnd(-50,50),rnd(8,30),rnd(4,16),1.2,rnd(9,15),'#cfeef455'));em(B.he,9,()=>part(B.he.x+rnd(-24,24),B.he.y+14,rnd(-14,14),rnd(12,40),1.1,rnd(9,16),'#dff5f866'))}
  em(B.agua,26,()=>part(900,rnd(425,535),rnd(-420,-300),rnd(-40,40),.75,1.6,'#d8c4ff'));
  for(let i=PT.length;i--;){const p=PT[i];p.l-=dt;if(p.l<=0){PT.splice(i,1);continue}if(p.h){const k=Math.min(1,dt/p.l);p.x+=(p.h.x-p.x)*k*.8+p.vx*dt*p.l;p.y+=(p.h.y-p.y)*k*.8+p.vy*dt*p.l}else{p.x+=p.vx*dt;p.y+=p.vy*dt}}
- stepGhosts(dt);if(!busy())stepProbe(dt);if(rel&&rel.t>0)rel.t-=dt/4;if(arkT>0){arkT-=dt/2.5;if(arkT<=0)B.arca.gonea=true}
+ stepInv(dt);think(room);stepGhosts(dt);if(!busy())stepProbe(dt);if(rel&&rel.t>0)rel.t-=dt/4;if(arkT>0){arkT-=dt/2.5;if(arkT<=0)B.arca.gonea=true}
  if(ventT>0)ventT-=dt;shake=Math.max(0,shake-dt*1.6);flash=Math.max(0,flash-dt*2.2);
  for(const k in DOORS){const d=DOORS[k],r=d.r,c=Math.hypot(P.x-r[0]-r[2]/2,P.y-r[1]-r[3]/2);d.a=clamp(d.a+(d.open()&&c<92?1:-1)*dt*5,0,1)}
  for(const k in ROOMS){const w=S.step<3?.12:!S.ok.fuse?.38:S.step===3&&(k==='lab'||k==='carga')?.72:1;lit[k]+=(w-lit[k])*Math.min(1,dt*1.8)}
  if(goal()[0]!==lastG||((ROOMS[roomOf()]||[])[4]||'Corredor')!==lastR)hud(holding?tgt:0);
  const A1=near(useful),B1=has('inv')&&near(canInv,52),lk=!A1&&Object.values(DOORS).some(d=>!d.open()&&inR(P.x,P.y,d.r,34));
- const v=A1?(isOk(A1)?A1.verb||'Examinar':'Examinar'):lk?'Examinar':'Interagir';if($('ba').textContent!==v)$('ba').textContent=v;$('ba').classList.toggle('on',!!A1||lk);bi.classList.toggle('on',!!B1);foc=B1||A1;
+ const v=A1?(conta.on&&A1.ark?'Despejar':inv.on&&A1.id==='portal'?'Sair':key3===A1.id?'Soltar':isOk(A1)?A1.verb||'Examinar':'Examinar'):lk?'Examinar':'Interagir';if($('ba').textContent!==v)$('ba').textContent=v;$('ba').classList.toggle('on',!!A1||lk);bi.classList.toggle('on',!!B1);foc=B1||A1;
  if((saveT+=dt)>6){saveT=0;save()}
  somTick(dt)}
 let saveT=0,foc=null;
 
 /* ---------- Desenho por quadro (3D) ---------- */
 const TO=new THREE.Object3D(),Y3={};let env0=-1,fT=0;
-const ctx3={S:null,target:false,nearP:0,on:false,arkT:0,powered:false};
+let oT=0,invK=0,ghPh=0;const gw3=[0,0,0],cH0=new THREE.Color('#bfe0ea'),cH1=new THREE.Color('#7088ff'),cK0=new THREE.Color('#eaf6ff'),cK1=new THREE.Color('#aebcff');
+const ctx3={inv:false,held:false,write:0,garden:0,text:null,arkGone:false,melt:0,S:null,target:false,nearP:0,on:false,arkT:0,powered:false};
 function pick(list,n,out){/* os n mais próximos do jogador */out.length=0;for(const l of list){const d=Math.hypot(l.x-P.x,l.y-P.y);let i=out.length;while(i>0&&out[i-1].d>d)i--;if(i<n){l.d=d;out.splice(i,0,l);if(out.length>n)out.pop()}}return out}
 const LA=LAMPS.map(([x,y,k])=>({x,y:y+14,k,d:0})),CE=CEIL.map(([k,x,y,w])=>({x,y,k,w,d:0})),pa=[],pb=[];
-function draw(){const play=mode==='play',dt=Math.min(.05,Math.max(.001,T-fT));fT=T;
+function draw(){const play=mode==='play',dt=Math.min(.05,Math.max(.001,T-fT));fT=T;const iv=play&&inv.on;oT+=iv?-dt:dt;invK+=((iv?1:0)-invK)*Math.min(1,dt*4);
  const px=P.x*U,pz=P.y*U,room=roomOf(),em=S.step<3||!S.ok.fuse,pu=.55+.45*Math.sin(T*1.9),lv=play?lit[room||'corr']??.1:.8;
  // câmera
  if(play){const tn=Math.tan(cam3.fov*Math.PI/360),want=clamp(Math.max(4.3/(tn*cam3.aspect),8.6),8.6,17)*cam.zoom;cam.d+=(want-cam.d)*Math.min(1,dt*6);const k=Math.min(1,dt*7);cam.tx+=(px-cam.tx)*k;cam.tz+=(pz-cam.tz)*k;if(Math.hypot(px-cam.tx,pz-cam.tz)>6){cam.tx=px;cam.tz=pz}
@@ -1121,21 +1434,24 @@ function draw(){const play=mode==='play',dt=Math.min(.05,Math.max(.001,T-fT));fT
  // portas
  for(const k in D3){const d=D3[k],q=DOORS[k],a=ease(q.a),no=k==='dorm'&&!S.ok.motor;let near_=play?0:1;for(const j in R3D){if(inR(q.r[0]+q.r[2]/2,q.r[1]+q.r[3]/2,ROOMS[j],24))near_=Math.max(near_,play?R3D[j].open:1)}d.h+=(lerp(.4,1,near_)-d.h)*Math.min(1,dt*8);const v=q.r[3]>q.r[2],cut=play&&near_>.5&&Math.abs(v?cx:cz)>.55?.55:1;
   for(const p of d.pn){p.visible=!no;p.position.x=p.userData.s*(d.L/4+a*(d.L/2-.06));p.scale.y=d.h*cut}for(const j of d.jam)j.scale.y=2.5*d.h*cut;d.ld.scale.y=d.ld2.scale.y=1;d.ld.position.y=d.ld2.position.y=1.2*d.h*cut;const c=q.open()?0x49e0b8:0xff4a2e;d.ld.material.emissive.setHex(c)}
- fan.userData.h.rotation.y+=dt*(S.step>=3?6:1);
+ fan.userData.h.rotation.y+=(iv?-dt:dt)*(S.step>=3?6:1);
  // objetos
- ctx3.S=S;ctx3.arkT=arkT;ctx3.powered=S.step>=3;for(const o of O){const m=M3[o.id];let vis=shown(o)&&!(o.ark&&o.gonea&&arkT<=0)&&(!play||R3D[m.room].open>.02);if(o.id==='sonda'){m.group.position.set(o.x*U,0,o.y*U);vis=vis&&S.step===5}if(o.ark&&arkT>0)vis=true;m.group.visible=vis;if(!vis)continue;ctx3.target=holding&&tgt===o;ctx3.nearP=1-clamp(Math.hypot(o.x-P.x,o.y-P.y)/200,0,1);ctx3.on=o.cr!=null&&S.step===5&&(probe.on===o.cr||S.fl.caught===o.cr);m.update(clamp(o.u,0,1),dt,T,ctx3)}
+ ctx3.S=S;ctx3.arkT=arkT;ctx3.powered=S.step>=3;ctx3.inv=iv;ctx3.garden=typeof garden3==='function'?garden3():0;ctx3.arkGone=!!B.arca.gonea;ctx3.melt=typeof melt3==='function'?melt3():0;for(const o of O){const m=M3[o.id];let vis=(o.ark?!o.gonea||arkT>0:shown(o))&&(!play||R3D[m.room].open>.02);if(o.id.length===2&&o.id[0]==='c'){m.group.position.set(o.x*U,0,o.y*U);m.room=roomAt(o.x,o.y)}if(o.id==='sonda'){m.group.position.set(o.x*U,0,o.y*U);vis=vis&&S.step===5}if(o.ark&&arkT>0)vis=true;m.group.visible=vis;if(!vis)continue;ctx3.target=holding&&tgt===o;ctx3.nearP=1-clamp(Math.hypot(o.x-P.x,o.y-P.y)/200,0,1);ctx3.on=o.cr!=null&&S.step===5&&(probe.on===o.cr||S.fl.caught===o.cr);ctx3.held=typeof held3==='function'?!!held3(o.id):false;ctx3.write=typeof vidW==='function'?vidW(o.id):0;ctx3.text=typeof vidT==='function'?vidT(o.id):null;m.update(clamp(o.u,0,1),dt,oT,ctx3)}
  // gente
  const mv_=P.w?1:0;let me=hero;if(me3){if(!heroG){heroG=buildHuman3D(LOOK.noa);heroG.fx=ghostify(heroG);sc3.add(heroG.group)}me=heroG;hero.group.visible=false;heroG.fx.setAlpha(.95)}else if(heroG)heroG.group.visible=false;
  Y3.hold=(Y3.hold||0)+((holding?1:0)-(Y3.hold||0))*Math.min(1,dt*10);Y3.sp=(Y3.sp||0)+(mv_-(Y3.sp||0))*Math.min(1,dt*9);if(P.w)Y3.ph=P.w;const ps={phase:Y3.ph||0,speed:Y3.sp,hold:Y3.hold,hasInv:has('inv'),T};me.group.visible=play;me.group.position.set(px,0,pz);me.group.rotation.y=-P.a+(me3?Math.PI:0);me.update(dt,ps);
- if(back3){if(!crewS)crewS=['iara','tome','davi'].map((n,i)=>{const h=buildHuman3D(LOOK[n]);sc3.add(h.group);return h});[[-46,-20],[44,-26],[4,-58]].forEach(([x,y],i)=>{const h=crewS[i];h.group.visible=play;h.group.position.set(px+x*U,0,pz+y*U);h.group.rotation.y=-Math.atan2(-y,-x);h.update(dt,{phase:0,speed:0,hold:0,hasInv:false,T:T+i*2})})}else if(crewS)crewS.forEach(h=>h.group.visible=false);
- crewG.forEach((h,i)=>{const q=GH[i],v=play&&q&&!back3;h.group.visible=!!v;if(!v)return;const k=roomAt(q.x,q.y),o=Math.max(R3D[k].open,.12);h.group.position.set(q.x*U,0,q.y*U);h.group.rotation.y=-q.a;h.fx.setAlpha((.62+.16*Math.sin(T*2+i*2))*o);h.update(dt,{phase:q.w,speed:busy()&&S.step<9?0:.8,hold:0,hasInv:false,T})});
+ {const q=inv.ghost,v=play&&q.vis;past3.group.visible=!!v;if(v){past3.group.position.set(q.x*U,0,q.y*U);past3.group.rotation.y=-q.a;const mv=q.w!==ghPh;ghPh=q.w;past3.update(dt,{phase:q.w,speed:mv&&q.w?1:0,hold:0,hasInv:has('inv'),T})}}
+ if(!crewS&&(back3||solid[0]||solid[1]||solid[2]))crewS=['iara','tome','davi'].map(n=>{const h=buildHuman3D(LOOK[n]);sc3.add(h.group);return h});
+ /* parados (q.pin ou fase constante) não marcham */const gs=i=>{const q=GH[i];if(!q)return 0;const mv=q.w!==gw3[i]&&!q.pin;gw3[i]=q.w;return mv&&!(busy()&&S.step<9)?.8:0},gsp=play?[gs(0),gs(1),gs(2)]:[0,0,0];
+ if(back3){if(!crewS)crewS=['iara','tome','davi'].map((n,i)=>{const h=buildHuman3D(LOOK[n]);sc3.add(h.group);return h});[[-46,-20],[44,-26],[4,-58]].forEach(([x,y],i)=>{const h=crewS[i];h.group.visible=play;h.group.position.set(px+x*U,0,pz+y*U);h.group.rotation.y=-Math.atan2(-y,-x);h.update(dt,{phase:0,speed:0,hold:0,hasInv:false,T:T+i*2})})}else if(crewS)crewS.forEach((h,i)=>{const q=GH[i],v=play&&q&&solid[i]&&R3D[roomAt(q.x,q.y)].open>.02;h.group.visible=!!v;if(!v)return;h.group.position.set(q.x*U,0,q.y*U);h.group.rotation.y=-q.a;h.update(dt,{phase:q.w,speed:gsp[i],hold:0,hasInv:false,T:T+i*2})});
+ crewG.forEach((h,i)=>{const q=GH[i],v=play&&q&&!back3&&!solid[i];h.group.visible=!!v;if(!v)return;const k=roomAt(q.x,q.y),o=Math.max(R3D[k].open,.12);h.group.position.set(q.x*U,0,q.y*U);h.group.rotation.y=-q.a;h.fx.setAlpha((.62+.16*Math.sin(T*2+i*2))*o);h.update(dt,{phase:q.w,speed:gsp[i],hold:0,hasInv:false,T})});
  // pegadas que somem quando o pé chega
  fps.forEach((f,i)=>{const q=FP[i];f.visible=!!q&&play;if(!q)return;f.position.set(q.x*U,.02,q.y*U);f.rotation.y=-q.a;f.material.opacity=clamp(q.t>0?.9:.9*(1+q.t/.6),0,1)});
  // sonda e trilha
  let n=0;prb.group.visible=false;if(play&&S.step===5&&S.fl.caught==null&&S.fl.esc){const p=PATHS[probe.i],t=probe.t;for(let i=1;i<p.length&&n<138;i++)if(i/(p.length-1)>t){const k=p[i],q=p[i-1],a=Math.atan2(k[1]-q[1],k[0]-q[0]);for(const s of[-1,1]){TO.position.set((k[0]-Math.sin(a)*s*5)*U,.016,(k[1]+Math.cos(a)*s*5)*U);TO.rotation.set(0,-a,0);TO.scale.setScalar(1);TO.updateMatrix();trail.setMatrixAt(n,TO.matrix);TO.position.y=.018;TO.scale.set(1.3,1,.35);TO.updateMatrix();trail2.setMatrixAt(n++,TO.matrix)}}if(t>=0){const q=probePos(t);prb.group.visible=true;prb.group.position.set(q[0]*U,0,q[1]*U);prb.update(dt,T,true)}}
  if(play&&rel&&rel.t>0){probe.i=rel.i;const q=probePos(rel.t);prb.group.visible=true;prb.group.position.set(q[0]*U,0,q[1]*U);prb.update(dt,T,false)}trail.count=trail2.count=n;if(n)trail.instanceMatrix.needsUpdate=trail2.instanceMatrix.needsUpdate=true;
  // partículas
- n=0;if(play)for(const p of PT){if(n>=PN)break;if(R3D[roomAt(p.x,p.y)].open<.3)continue;const big=p.s>8,r=p.l/p.m,c=col3(p.c);if(p.y0==null){p.y0=p.y;p.r0=Math.random()}let y,z=p.y;if(p.h)y=lerp(.75,.3+p.r0*1.9,r);else if(p.vy<-25&&Math.abs(p.vx)<12){y=.5+(p.y0-p.y)*U*1.35;z=p.y0}else y=.75+p.r0*.35+(big?(1-r)*.5:0);pP[n*3]=p.x*U;pP[n*3+1]=y;pP[n*3+2]=z*U;pC[n*4]=c[0];pC[n*4+1]=c[1];pC[n*4+2]=c[2];pC[n*4+3]=c[3]*clamp(r*1.6,0,1)*(big?.8:1);pS[n*2]=p.s*U*(big?2.4+(1-r)*3:2.6);pS[n*2+1]=big?0:1;n++}
+ n=0;if(play)for(const p of PT){if(n>=PN)break;if(R3D[roomAt(p.x,p.y)].open<.3)continue;const big=p.s>8,r=p.l/p.m,c=col3(p.c);if(p.y0==null){p.y0=p.y;p.r0=Math.random()}const e=iv&&!p.h?2*p.l-p.m:0,X=p.x+p.vx*e,Y=p.y+p.vy*e;let y,z=Y;if(p.h)y=lerp(.75,.3+p.r0*1.9,r);else if(p.vy<-25&&Math.abs(p.vx)<12){y=.5+(p.y0-Y)*U*1.35;z=p.y0}else y=.75+p.r0*.35+(big?(1-r)*.5:0);pP[n*3]=X*U;pP[n*3+1]=y;pP[n*3+2]=z*U;pC[n*4]=c[0];pC[n*4+1]=c[1];pC[n*4+2]=c[2];pC[n*4+3]=c[3]*clamp(r*1.6,0,1)*(big?.8:1);pS[n*2]=p.s*U*(big?2.4+(1-r)*3:2.6);pS[n*2+1]=big?0:1;n++}
  pgo.setDrawRange(0,n);for(const k of['position','col','sz'])pgo.attributes[k].needsUpdate=true;
  // luz
  const on=play?lv:.35;hemi.intensity=lerp(.3,.75,on);key.intensity=play?lerp(.22,1.7,on):1.6;key.position.set(px-3.5,13,pz-4.5);key.target.position.set(px,0,pz);if(!play){key.position.set(2,20,4);key.target.position.set(12.5,0,16.5)}key.shadow.camera.right!==(play?9:22)&&(Object.assign(key.shadow.camera,play?{left:-9,bottom:-9,right:9,top:9,far:26}:{left:-22,bottom:-22,right:22,top:22,far:50}),key.shadow.camera.updateProjectionMatrix());
@@ -1144,6 +1460,7 @@ function draw(){const play=mode==='play',dt=Math.min(.05,Math.max(.001,T-fT));fT
  const h=holding&&tgt;pts[1].color.set('#7ff0d6');if(h){pts[1].position.set(tgt.x*U,1.3,tgt.y*U);pts[1].intensity=12+Math.sin(T*9)*2}else if(S.step>=3&&R3D.eng.open>.02){pts[1].position.set(B.reator.x*U,1.5,B.reator.y*U);pts[1].intensity=7+Math.sin(T*3)}else pts[1].intensity=0;
  pick(LA,2,pa);for(let i=0;i<2;i++){const l=pa[i],p=pts[2+i];p.color.set('#ff4a2e');p.position.set(l.x*U,1.95,l.y*U);p.distance=7;p.intensity=play&&em&&R3D[l.k].open>.05?(2.5+pu*4.5)*R3D[l.k].open:0}pts[6].color.set('#cfe6ea');pts[6].position.set(px+Math.sin(cam.yaw)*1.1,2.5,pz+Math.cos(cam.yaw)*1.1);pts[6].distance=5;pts[6].intensity=play?lerp(7,3,on):0;redM.emissiveIntensity=em?.5+pu*2.6:.06;
  pick(CE,2,pb);for(let i=0;i<2;i++){const l=pb[i],p=pts[4+i];p.color.set(l.w?'#ffcf96':'#cdeff2');p.position.set(l.x*U,2.3,l.y*U);p.distance=7;p.intensity=play?9*Math.max(0,lit[l.k]-.15)*R3D[l.k].open:0}
+ if(invK>.002||hemi.userData.i){hemi.userData.i=invK>.002;hemi.color.copy(cH0).lerp(cH1,invK*.8);key.color.copy(cK0).lerp(cK1,invK*.8);R3.toneMappingExposure=1.18-.2*invK}
  const ei=play?lerp(.22,.7,on):.9;if(Math.abs(ei-env0)>.01){env0=ei;for(const m of mats)m.envMapIntensity=ei}
  if(hull.userData.radMat)hull.userData.radMat.emissiveIntensity=ventT>0?Math.min(1,ventT)*2.4:0;
  // bolha e moldura
@@ -1153,6 +1470,7 @@ function draw(){const play=mode==='play',dt=Math.min(.05,Math.max(.001,T-fT));fT
  hull.userData.update&&hull.userData.update(T);space.update(dt,T,cam3.position);R3.render(sc3,cam3);
  // camada 2D: nomes, seta e brilho
  g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,VW,VH);if(!play){const q=g.createLinearGradient(0,VH*.55,0,VH);q.addColorStop(0,'#05090c00');q.addColorStop(1,'#05090cd9');g.fillStyle=q;g.fillRect(0,VH*.55,VW,VH*.45);return}
+ if(invK>.01){const q=g.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.3,VW/2,VH/2,Math.max(VW,VH)*.62);q.addColorStop(0,'#ff9a4500');q.addColorStop(1,'#ff9a45');g.globalAlpha=invK*.42;g.fillStyle=q;g.fillRect(0,0,VW,VH);g.globalAlpha=invK*.12;g.fillStyle='#3a50d8';g.fillRect(0,0,VW,VH);g.globalAlpha=1}
  if(h){const s=proj(tgt.x*U,1.9+Math.max(tgt.w,tgt.h)*U*.4,tgt.y*U);tag(s[0],s[1],'Tempo local: '+tgt.back,C);const c=proj(tgt.x*U,.6,tgt.y*U);g.strokeStyle=C;g.lineWidth=3;g.beginPath();g.arc(c[0],c[1],46,-1.57,-1.57-TAU*tgt.u,true);g.stroke()}
  else if(f){const s=proj(f.x*U,f.flat||f.cup?.7:1.9,f.y*U),br=canInv(f);tag(s[0],s[1],(isOk(f)&&f.nk||f.n)+(br&&has('inv')?f.tagx||`  −${f.e} energia, +${f.s} entropia`:''),br?C:'#fff')}
  if(!busy())GH.forEach((q,i)=>{if(!back3&&Math.hypot(q.x-P.x,q.y-P.y)<95){const s=proj(q.x*U,2.1,q.y*U);tag(s[0],s[1],q.n,C)}});
@@ -1201,29 +1519,30 @@ function sUi(){const h=hits();[...$('stars').children].forEach((b,i)=>b.classNam
  band(50,SUN,3,'Sol, da memória da nave');band(232,ST[si].l.map(l=>l*(1+ST[si].z)/(1+zz())),ST[si].w,ST[si].n+', no telescópio');
  c.strokeStyle=h===7?'#9ff3dc':'#e9efec66';c.lineWidth=1.5;c.setLineDash([5,5]);for(const l of SUN){c.beginPath();c.moveTo(X(l),154);c.lineTo(X(l),232);c.stroke()}c.setLineDash([]);c.fillStyle='#a3b3b1';c.font='500 22px "Saira Semi Condensed",sans-serif';c.fillText('violeta',20,372);c.textAlign='right';c.fillText('vermelho',620,372);c.textAlign='left'}
 $('zv').oninput=()=>{sfx('dial');sUi()};const zn=d=>{$('zv').value=+$('zv').value+d;sUi()};$('zm').onclick=()=>zn(-10);$('zp').onclick=()=>zn(10);$('zx').onclick=()=>$('solm').hidden=true;
-$('zg').onclick=()=>{if(hits()!==7)return;$('solm').hidden=true;S.fl.sol=1;sfx('get');card('luz');hud();say([[N,'Sol encontrado. Agora sei para onde estamos virados.'],[V,'Tão pequeno. Devo ter conhecido gente ali.'],[N,'Quatro dias atrás, pelo menos. É a idade dessa luz. O painel de navegação está livre.']]);save()};
+$('zg').onclick=()=>{if(hits()!==7)return;$('solm').hidden=true;S.fl.sol=1;sfx('get');card('luz');hud();say([[N,'Sol encontrado. Agora sei para onde estamos virados.'],[V,'Tão pequeno. Devo ter conhecido gente ali.'],[N,'Quatro dias atrás, pelo menos. É a idade dessa luz.'],[N,'A Maré vem deste lugar, Noa. De onde estamos. Ainda não descobri de quando.'],[V,'De quando?'],[N,'O painel de navegação está livre.']]);save()};
 
 /* ---------- Menu, título e fim ---------- */
 function openMenu(){if(cur)return;stop();save();const d=$('diary');d.textContent='';const add=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;d.append(e)};
  $('ms').textContent='Som: '+(snd?'ligado':'desligado');if(S.it.length){add('h3','Com você');add('p',S.it.map(i=>ITEM[i]).join(', '))}
- add('h3','Lembranças: '+left().length+' de 12');Object.keys(MEM).forEach(k=>{const z=S.lost.includes(k);add('p',z?'Aqui havia uma coisa minha, não sei qual':MEM[k],z?'gone':'');if(k===S.fl.arkm)add('p','Guardada na arca','s')});
+ add('h3','Lembranças: '+left().length+' de '+Object.keys(MEM).length);Object.keys(MEM).forEach(k=>{const z=S.lost.includes(k);add('p',z?'Aqui havia uma coisa minha, não sei qual':MEM[k],z?'gone':'');if(k===S.fl.arkm)add('p','Guardada na arca','s')});
  if(S.logs.length){add('h3','Registros');S.logs.forEach(k=>{add('p',LOGS[k][0],'s');add('p',LOGS[k][1])})}
  if(S.cards.length){add('h3','O que a nave ensinou');S.cards.forEach(k=>{add('p',CARDS[k][0],'s');add('p',CARDS[k][1])})}
  if(!S.logs.length&&!S.cards.length)add('p','Ainda em branco. Os registros que você ler ficam aqui.','s');$('menu').hidden=false;$('menu').firstElementChild.scrollTop=0}
 $('mb').onclick=()=>{if(!busy())openMenu()};$('mr').onclick=()=>$('menu').hidden=true;
 $('ms').onclick=()=>{snd=!snd;try{localStorage.setItem(KEY+'-som',snd?'1':'0')}catch{}Som.on(snd);audio();$('ms').textContent='Som: '+(snd?'ligado':'desligado')};
+let trilha=1;try{trilha=localStorage.getItem(KEY+'-trilha')==='0'?0:1}catch{}Som.vol({musica:trilha});const muT=()=>$('mu').textContent='Trilha: '+(trilha?'ligada':'desligada');muT();$('mu').onclick=()=>{trilha=trilha?0:1;try{localStorage.setItem(KEY+'-trilha',''+trilha)}catch{}Som.vol({musica:trilha});muT()};
 $('mt').onclick=()=>{save();$('menu').hidden=true;toTitle()};
-function toTitle(){stop();mode='title';Q.length=timers.length=0;cur=null;$('ui').hidden=true;$('title').hidden=false;$('dlg').hidden=$('cardm').hidden=true;const s=load();$('tc').hidden=!s;$('tn').className=s?'big':'big p';$('tn').textContent='Novo jogo';const n=ends().length;$('te').textContent=n?`Finais vistos: ${n} de 3`:''}
-function start(s){S=s||fresh();[P.x,P.y]=S.p;P.a=1.57;P.path=null;cam.yaw=0;cam.tx=P.x*U;cam.tz=P.y*U;PT.length=Q.length=timers.length=0;cur=null;rel=null;arkT=ventT=shake=flash=0;tgt=null;Object.assign(probe,{i:Math.random()*3|0,t:-.4,on:-1});shownInv='-';sync();back3=me3=0;FP.length=0;gT=12;gInit();lastG=lastR='';for(const k in lit)lit[k]=S.step<3?0:.9;mode='play';$('title').hidden=true;$('ui').hidden=false;$('toast').className='';audio();hud();
+function toTitle(){stop();mode='title';Q.length=timers.length=0;cur=null;$('ui').hidden=true;$('title').hidden=false;$('dlg').hidden=$('cardm').hidden=true;const s=load();$('tc').hidden=!s;$('tn').className=s?'big':'big p';$('tn').textContent='Novo jogo';const n=ends().length;$('te').textContent=n?`Finais vistos: ${n} de 4`:''}
+function start(s){S=s||fresh();[P.x,P.y]=S.p;P.a=1.57;P.path=null;invReset();cam.yaw=0;cam.tx=P.x*U;cam.tz=P.y*U;PT.length=Q.length=timers.length=0;cur=null;rel=null;arkT=ventT=shake=flash=0;tgt=null;Object.assign(probe,{i:Math.random()*3|0,t:-.4,on:-1});shownInv='-';sync();back3=me3=0;FP.length=0;gT=12;gInit();lastG=lastR='';for(const k in lit)lit[k]=S.step<3?0:.9;mode='play';$('title').hidden=true;$('ui').hidden=false;$('toast').className='';audio();hud();
  if(S.step>=9)return ending();save();if(!s)say([[N,'Hibernação interrompida.'],[N,'Bom dia. O cadastro da tripulação está corrompido. Não sei o seu nome.'],[V,'Nem eu.'],[N,'Seu corpo está saudável demais. Parece novo.'],[N,'Há um armário neste quarto. Comece por ele.']])}
 $('tc').onclick=()=>start(load());
 $('tn').onclick=()=>{if(load()&&$('tn').textContent==='Novo jogo'){$('tn').textContent='Apagar o progresso e recomeçar';return}start(null)};
 const info=(t,ps,b,f)=>{$('ct').textContent=t;$('cx').textContent='';ps.forEach((p,i)=>{if(i)$('cx').append(document.createElement('br'),document.createElement('br'));$('cx').append(p)});$('cb').innerHTML='';const k=document.createElement('button');k.className='big p';k.textContent=b;k.onclick=()=>{$('cardm').hidden=true;if(mode==='title')$('title').hidden=false;f&&f()};$('cb').append(k);$('cardm').hidden=false;if(mode==='title')$('title').hidden=true};
 $('th').onclick=()=>info('Como jogar',['Ande com o polegar esquerdo. O botão claro interage. O botão verde inverte a entropia: segure até o objeto se refazer.','Cada inversão gasta energia e aumenta a entropia da nave. Em 100, outra coisa quebra. O radiador, na Engenharia, baixa a entropia.','As inversões importantes também custam uma lembrança. O diário mostra o que resta.','A ordem importa: examine antes de inverter.','Arraste o dedo fora do joystick para girar a câmera. Use dois dedos para aproximar.','No computador: WASD ou clique para andar, E para interagir, segure Q para inverter, arraste para girar.'],'Entendi');
-function ends(add){let a=[];try{a=JSON.parse(localStorage.getItem(KEY+'-fins2'))||[];if(add&&!a.includes(add)){a.push(add);localStorage.setItem(KEY+'-fins2',JSON.stringify(a))}}catch{}return a}
+function ends(add){let a=[];try{a=JSON.parse(localStorage.getItem(KEY+'-fins3'))||[];if(add&&!a.includes(add)){a.push(add);localStorage.setItem(KEY+'-fins3',JSON.stringify(a))}}catch{}return a}
 function ending(){const m=Math.floor(S.time/60),s=Math.round(S.time%60),E=ENDS[S.fl.end]||ENDS.seguir,n=ends(S.fl.end||'seguir').length||1;S.step=9;mode='end';sfx('final');try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}$('ui').hidden=true;
- info('Fim: '+E[0],[E[1],S.fl.end==='seguir'?(left().length?'O que você ainda lembra: '+left().map(k=>MEM[k]).join(' '):'Nenhuma lembrança antiga sobrou. Só as que você fez acordado.'):'A arca segue em volta de Umbra'+(S.fl.arkm?', com uma lembrança sua que nada apaga.':', gelada, guardando um mundo inteiro.'),`${m} min ${s} s, ${Math.round(S.tot)} de entropia somada, ${S.fails} ${S.fails===1?'falha':'falhas'} em cadeia. Finais vistos: ${n} de 3.`],'Voltar ao título',toTitle);
- const b=document.createElement('button');b.className='big';b.textContent='Voltar à escolha final';b.onclick=()=>{$('cardm').hidden=true;S.step=8;delete S.fl.end;S.lost=S.keep||S.lost;delete S.ok.nucleo;delete S.ok.cama;S.e=100;if(!has('sonda'))S.it.push('sonda');S.p=[500,900];start(S)};$('cb').append(b)}
+ info('Fim: '+E[0],[E[1],S.fl.end==='conta'?'De tudo o que havia antes, nada sobrou. Do que veio depois de acordar, nada se perdeu.':S.fl.end==='seguir'?(left().length?'O que você ainda lembra: '+left().map(k=>MEM[k]).join(' '):'Nenhuma lembrança antiga sobrou. Só as que você fez acordado.'):S.fl.end==='todos'?'Havia outro jeito. Ele é mais lento.':'A arca segue fria. Se um dia o clarão vier, ela espera.',`${m} min ${s} s, ${Math.round(S.tot)} de entropia somada, ${S.fails} ${S.fails===1?'falha':'falhas'} em cadeia. Finais vistos: ${n} de 4.`],'Voltar ao título',toTitle);
+ const b=document.createElement('button');b.className='big';b.textContent='Voltar à escolha final';b.onclick=()=>{$('cardm').hidden=true;S.step=8;delete S.fl.end;S.lost=S.keep||S.lost;delete S.ok.nucleo;delete S.ok.cama;S.e=100;S.s=20;S.fl.arkm=S.keepA||0;B.arca.gonea=false;if(!has('sonda'))S.it.push('sonda');S.p=[500,900];start(S)};$('cb').append(b)}
 
 /* ---------- Laço ---------- */
 function frame(n){/* se o aparelho engasgar, desenha em resolução menor */const rw=n-last;if(mode==='play'&&rw<200){slow+=rw;if(++cnt>=90){if(slow/cnt>23&&maxD>1){maxD-=.5;resize()}else if(slow/cnt>30&&key.shadow.mapSize.x>512){key.shadow.mapSize.set(512,512);key.shadow.map&&key.shadow.map.dispose();key.shadow.map=null;spot.castShadow=false}slow=cnt=0}}const dt=Math.min(.05,(n-last)/1000||0);last=n;T+=dt;update(dt);orbTick(dt);draw();requestAnimationFrame(frame)}
@@ -1231,7 +1550,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();sav
 /* o iOS pode interromper o áudio (ligação, Siri): qualquer toque retoma */
 for(const n of['pointerup','touchend'])addEventListener(n,()=>{if(snd&&Som.ctx)Som.resume()},{passive:true});
 resize();toTitle();requestAnimationFrame(frame);
-window.EZ={cam,R3,R3D,sc3,M3,GH,FP,left,keys,get S(){return S},P,B,probe,goTo,busy,get mode(){return mode}};
+window.EZ={cam,R3,R3D,sc3,M3,inv,rec,conta,talk,solid,hp,GH,FP,left,keys,get S(){return S},P,B,probe,goTo,busy,get mode(){return mode}};
 }catch(e){console.error(e);falta3d('Este navegador não abriu o 3D. A versão 2D funciona em qualquer celular.');throw e}
 </script>
 </body>

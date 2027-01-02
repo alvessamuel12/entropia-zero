@@ -24,8 +24,9 @@ O jogo é o `index.html`, em um arquivo só, com CSS e JavaScript embutidos. Tex
 - `inv`, `rec`, `stepInv()`: inverter a si mesmo. `conta`, `pull()`, `dump()`: final em que se traz um por um
 - `ENDS`, `finale()`: os quatro finais
 - `buildObject3D()`, `EX`, `buildHuman3D()`, `buildSpace3D()`, `R3D`, `draw()`: o 3D. 40 px do mapa = 1 metro (`U`)
+- `fp`, `setFp()`, `fpB()`, `fpO`, `hand`: primeira pessoa. O giro (`cam.yaw`) é o mesmo nas duas visões. Em `draw()`, `F` indica primeira pessoa
 - `Som`, `sfx()`, `somTick()`: som
 
 ## Antes de concluir uma mudança
 
-Jogue do começo ao fim em 390x664 e 750x342, sem erros no console, e abra os quatro finais: reator, Esclusa, Câmara e, com todos os registros, a foto e a planta, a cápsula do Dormitório. O botão Capítulos, no título, encurta o teste.
+Jogue do começo ao fim em 390x664 e 750x342, nas duas câmeras e sem erros no console, e abra os quatro finais: reator, Esclusa, Câmara e, com todos os registros, a foto e a planta, a cápsula do Dormitório. O botão Capítulos, no título, encurta o teste.

@@ -14,7 +14,8 @@ São cinco capítulos salvos e quatro finais. Nenhum relógio corre contra quem 
 | Interagir | Botão claro | E |
 | Inverter entropia | Segurar o botão verde | Segurar Q |
 | Girar a câmera | Arrastar fora do joystick | Arrastar com o mouse, ou Z e X |
-| Aproximar | Pinça com dois dedos | Roda do mouse |
+| Aproximar (visão de cima) | Pinça com dois dedos | Roda do mouse |
+| Trocar para primeira pessoa | Botão do olho | Botão do olho |
 
 - Cada inversão gasta energia e aumenta a entropia da nave. Em 100, outro sistema quebra.
 - O jogo avisa, antes de você confirmar, quando um conserto vai ter consequência.

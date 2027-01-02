@@ -14,8 +14,12 @@ Duas versões do mesmo jogo: `index.html` (2D) e `3d.html` (3D), cada uma em um 
 
 - `ROOMS`, `DOORS`, `DECOR`: mapa e colisão
 - `LOGS`, `CARDS`: história e explicações científicas
+- `inv`, `rec`, `stepInv()`, `hold3()`: inverter a si mesmo e cooperar com o próprio passado
+- `conta`, `pull()`, `dump()`: o final em que se traz a tripulação um por um
+- `TK`, `openTalk()`: conversas em que a resposta vem antes da pergunta. A primeira opção da lista é a certa; a tela embaralha
+- `openHolo()`: triangulação da origem do clarão. `RL`: pensamentos por sala
 - `MEM`, `lose()`: lembranças que as inversões apagam (`S.lost`)
-- `ENDS`, `finale()`: os três finais
+- `ENDS`, `finale()`: os quatro finais
 - `GR`, `stepGhosts()`, `drawGhosts()`: tripulação invertida, pegadas e sons
 - `CEIL`, `LAMPS`, `drawMap()`, `spr()`: luz, cenário e volume das peças
 - `O`: objetos, com custo de energia (`e`), entropia (`s`), textos e efeito do conserto (`done`)
@@ -36,8 +40,9 @@ Duas versões do mesmo jogo: `index.html` (2D) e `3d.html` (3D), cada uma em um 
 
 ## Som, nas duas versões
 
+- `sons.js`: gravações CC0 em base64, `SOM_DADOS`. Sem ele, o jogo usa síntese
 - `Som`: motor de áudio. `sfx(nome)` toca um efeito; `somTick(dt)` cuida do ambiente
 
 ## Antes de concluir uma mudança
 
-Jogue do início ao fim em 390x664 e 750x342, sem erros no console. Teste também consertar o reator antes do incêndio: ele deve quebrar de novo. Abra os três finais: reator, Esclusa e, com todos os registros, a foto e a planta, a cápsula do Dormitório.
+Jogue do início ao fim em 390x664 e 750x342, sem erros no console. Teste também consertar o reator antes do incêndio: ele deve quebrar de novo. Abra os quatro finais: reator, Esclusa e, com todos os registros, a foto e a planta, a cápsula do Dormitório.

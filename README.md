@@ -1,13 +1,13 @@
 # Entropia Zero
 
-Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos. Cada inversão importante apaga uma lembrança sua. São sete missões e três finais, um deles secreto.
+Jogo de ficção científica visto de cima, em português, feito primeiro para celular. Você acorda sem memória numa nave silenciosa e conserta o que quebrou invertendo a entropia dos objetos. Cada inversão importante apaga uma lembrança sua. São dez missões e quatro finais.
 
 Há duas versões, com a mesma história e o mesmo progresso salvo, e nenhuma etapa de build:
 
 - `index.html`: 2D, sem bibliotecas. Roda em qualquer celular.
 - `3d.html`: 3D com [Three.js](https://threejs.org) r160 (licença MIT), carregado pelo jsDelivr. Precisa de internet para abrir.
 
-Todo o som é gerado no navegador. As fontes vêm do Google Fonts.
+O som mistura gravações reais (`sons.js`, todas CC0, com origem em `CREDITOS-SOM.md`) e síntese no navegador. As fontes vêm do Google Fonts.
 
 **Jogue:** [Versão 2D](https://alvessamuel12.github.io/entropia-zero/) · [Versão 3D](https://alvessamuel12.github.io/entropia-zero/3d.html)
 
